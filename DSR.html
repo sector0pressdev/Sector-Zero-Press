@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BR — Créations spéciales &amp; Bureautique — Sector Zero Press</title>
+  <link rel="icon" type="image/jpeg" href="ressources/logo.jpg" />
+  <style>
+    :root {
+      --bg:#0d141b; --surface:#14202b; --surface-deep:#0b1117; --border:#263645;
+      --text:#eef3f7; --muted:#9fb0bf; --accent:#f0a830; --accent-ink:#0d141b;
+      --badge-bg:#2b1d0b; --badge-ink:#fde6b8; --radius:10px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1020px; margin:0 auto; padding:32px 20px 88px; }
+
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:26px; }
+    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
+    .brand h1 { margin:3px 0 0; font-size:1.65rem; }
+    .tag { color:var(--accent); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+    header > p { margin:12px 0 0; color:var(--muted); font-size:0.95rem; line-height:1.55; }
+
+    .site-nav, .top-nav { display:flex; flex-wrap:wrap; gap:8px; }
+    .top-nav { margin-top:14px; }
+    .site-nav a {
+      padding:8px 13px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
+      background:var(--surface); color:var(--text); border:1px solid var(--border);
+    }
+    .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .site-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .site-nav a:hover { border-color:var(--accent); }
+    .top-nav a {
+      padding:6px 11px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;
+      background:var(--surface); color:var(--muted); border:1px solid var(--border);
+    }
+    .top-nav a:hover { color:var(--text); border-color:var(--accent); }
+
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:20px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-btn {
+      padding:7px 13px; border-radius:8px; border:1px solid var(--border);
+      background:var(--surface); color:var(--muted); font-weight:600; font-size:0.88rem; cursor:pointer;
+    }
+    .filter-btn[aria-pressed="true"], .filter-btn:hover { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .search-input {
+      flex:1 1 220px; max-width:300px; padding:8px 12px; border-radius:8px;
+      border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.92rem;
+    }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:26px; }
+    .app-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      padding:18px; display:flex; flex-direction:column; gap:10px;
+    }
+    .app-card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .app-card h2 { margin:0; font-size:1.18rem; }
+    .app-card p { margin:0; color:var(--muted); font-size:0.92rem; line-height:1.55; flex:1; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:0.8rem; color:var(--badge-ink); }
+    .pill { background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:2px 9px; }
+    .card-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+    .btn {
+      padding:8px 13px; border-radius:7px; border:0; font-weight:700; font-size:0.88rem; cursor:pointer;
+      background:var(--accent); color:var(--accent-ink); text-decoration:none; display:inline-flex; align-items:center;
+    }
+    .btn.secondary { background:var(--border); color:var(--text); }
+    .btn.secondary:hover { border-color:var(--accent); }
+
+    .inspector {
+      background:var(--surface); border:1px solid var(--accent); border-radius:var(--radius);
+      padding:22px; line-height:1.65; margin-bottom:24px;
+    }
+    .inspector-head {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
+      border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;
+    }
+    .inspector-head h2 { margin:4px 0 0; font-size:1.3rem; }
+    .spec-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin:14px 0; }
+    .spec-box { background:var(--surface-deep); border:1px solid var(--border); border-radius:8px; padding:12px; }
+    .spec-box strong { display:block; color:var(--accent); font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; }
+    .spec-box span { color:#d7e2ec; font-size:0.92rem; }
+    .status { margin-top:10px; font-size:0.88rem; color:var(--badge-ink); min-height:1.2em; }
+    code { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:0.88em; color:var(--badge-ink); }
+
+    footer {
+      margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+      color:var(--muted); font-size:0.88rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
+          <div>
+            <div class="tag">SZ // BR — Créations spéciales</div>
+            <h1>Applications &amp; Bureautique</h1>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="index.html">Jeux</a>
+          <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a href="br.html" aria-current="page">BR Bureau</a>
+          <a href="articles.html">Articles &amp; News</a>
+          <a href="notes.html">Notes techniques</a>
+        </nav>
+      </div>
+      <nav class="top-nav" aria-label="Accès rapide">
+        <a href="#catalogue-br">Outils BR</a>
+        <a href="#inspecteur-br">Fiche technique</a>
+        <a href="index.html#qui-sommes-nous">Qui sommes-nous ?</a>
+        <a href="index.html#contact-fiche">Contact</a>
+      </nav>
+      <p>
+        Outils bureautiques autonomes, calculateurs et utilitaires d'atelier signés <strong>MET-AII</strong>
+        (hors catalogue ludique).
+      </p>
+    </header>
+
+    <main>
+      <div class="controls" id="catalogue-br">
+        <div class="filters" role="group" aria-label="Filtrer les applications bureautiques">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">Tout</button>
+          <button type="button" class="filter-btn" data-cat="facturation" aria-pressed="false">Devis &amp; Facturation</button>
+          <button type="button" class="filter-btn" data-cat="archives" aria-pressed="false">Archives &amp; DAT</button>
+          <button type="button" class="filter-btn" data-cat="edition" aria-pressed="false">Édition</button>
+        </div>
+        <input type="search" id="search-br" class="search-input" placeholder="Rechercher un outil..." aria-label="Rechercher un outil" />
+      </div>
+
+      <section class="grid" id="br-grid" aria-label="Applications bureautiques"></section>
+
+      <section class="inspector" id="inspecteur-br" aria-live="polite">
+        <div class="inspector-head">
+          <div>
+            <div class="tag" id="insp-code">BR-001 // FICHE</div>
+            <h2 id="insp-title">Chargement...</h2>
+          </div>
+          <span class="pill" id="insp-status">Prêt</span>
+        </div>
+        <p id="insp-desc" style="margin:0;color:#d7e2ec;"></p>
+        <div class="spec-grid">
+          <div class="spec-box">
+            <strong>Format</strong>
+            <span id="insp-format">—</span>
+          </div>
+          <div class="spec-box">
+            <strong>Stockage</strong>
+            <span id="insp-storage">—</span>
+          </div>
+          <div class="spec-box">
+            <strong>Export</strong>
+            <span id="insp-export">—</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn" id="insp-link" href="index.html#contact-fiche">Demander l'accès / lien</a>
+          <button type="button" class="btn secondary" id="copy-ref-btn">Copier la référence BR</button>
+        </div>
+        <div class="status" id="insp-status-msg" role="status"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Sector Zero Press (MET-AII) — France, Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+      <span><a href="index.html">Jeux</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const BR_TOOLS = [
+      {
+        id: "devis-facture-html",
+        code: "BR-001",
+        title: "Calculateur Devis & Factures HTML5",
+        cat: "facturation",
+        badge: "Devis & Facturation",
+        summary: "Utilitaire monopage sans dépendance pour chiffrer des prestations, calculer les totaux et préparer un document propre.",
+        format: "HTML5 / CSS / JS autonome",
+        storage: "Local (navigateur, sans serveur)",
+        exportMode: "Impression / PDF navigateur",
+        url: "mailto:sector0press@gmail.com?subject=Acc%C3%A8s%20BR-001%20Calculateur%20Devis%20%26%20Factures",
+        cta: "Demander le fichier",
+        status: "Disponible"
+      },
+      {
+        id: "dat-index-builder",
+        code: "BR-002",
+        title: "Indexeur d'architecture DAT",
+        cat: "archives",
+        badge: "Archives & DAT",
+        summary: "Préparation d'inventaires de fichiers, contrôle d'incrémentation et vérification de cohérence pour répertoires DAT.",
+        format: "Schéma JSON / Manifeste",
+        storage: "Répertoire DAT local",
+        exportMode: "JSON / Journal texte",
+        url: "notes.html#spec-technique",
+        cta: "Voir l'architecture",
+        status: "En atelier"
+      },
+      {
+        id: "gabarit-fanzine-a4",
+        code: "BR-003",
+        title: "Folio & Mise en page Fanzine",
+        cat: "edition",
+        badge: "Édition",
+        summary: "Aide à la structuration de chapitres, cartes d'indices et fiches annexes pour publications indépendantes.",
+        format: "Modèle structuré",
+        storage: "Export manuel",
+        exportMode: "A4 / Lecture interactive",
+        url: "bibliointeractive.html",
+        cta: "Voir la bibliothèque",
+        status: "Prototype"
+      }
+    ];
+
+    let state = { cat: "all", query: "", activeId: BR_TOOLS[0].id };
+
+    function renderGrid() {
+      const grid = document.getElementById("br-grid");
+      const q = state.query.trim().toLowerCase();
+      const items = BR_TOOLS.filter((t) => {
+        const catOk = state.cat === "all" || t.cat === state.cat;
+        const textOk = !q || `${t.code} ${t.title} ${t.summary} ${t.badge}`.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      grid.innerHTML = items.map((t) => `
+        <article class="app-card ${t.id === state.activeId ? "active" : ""}">
+          <div class="meta-row">
+            <span class="tag">${t.code}</span>
+            <span class="pill">${t.badge}</span>
+          </div>
+          <h2>${t.title}</h2>
+          <p>${t.summary}</p>
+          <div class="card-actions">
+            <button type="button" class="btn select-tool" data-id="${t.id}">Inspecter</button>
+            <a class="btn secondary" href="${t.url}">${t.cta}</a>
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted);">Aucun outil ne correspond à ce filtre.</p>`;
+
+      grid.querySelectorAll(".select-tool").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeId = btn.dataset.id;
+          renderGrid();
+          renderInspector();
+          document.getElementById("inspecteur-br").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    function renderInspector() {
+      const tool = BR_TOOLS.find((t) => t.id === state.activeId) || BR_TOOLS[0];
+      document.getElementById("insp-code").textContent = `${tool.code} // ${tool.badge.toUpperCase()}`;
+      document.getElementById("insp-title").textContent = tool.title;
+      document.getElementById("insp-status").textContent = tool.status;
+      document.getElementById("insp-desc").textContent = tool.summary;
+      document.getElementById("insp-format").textContent = tool.format;
+      document.getElementById("insp-storage").textContent = tool.storage;
+      document.getElementById("insp-export").textContent = tool.exportMode;
+      const link = document.getElementById("insp-link");
+      link.href = tool.url;
+      link.textContent = tool.cta;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cat = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderGrid();
+      });
+    });
+
+    document.getElementById("search-br").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("copy-ref-btn").addEventListener("click", async () => {
+      const tool = BR_TOOLS.find((t) => t.id === state.activeId) || BR_TOOLS[0];
+      const msg = document.getElementById("insp-status-msg");
+      const text = `${tool.code} — ${tool.title} (Sector Zero Press)`;
+      try {
+        await navigator.clipboard.writeText(text);
+        msg.textContent = `Référence copiée : ${text}`;
+      } catch {
+        msg.textContent = text;
+      }
+    });
+
+    renderGrid();
+    renderInspector();
+  </script>
+
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('sector0press', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Soutenir',
+      'floating-chat.donateButton.background-color': '#323842',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+</body>
+</html>
