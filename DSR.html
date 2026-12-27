@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BR — Créations spéciales &amp; Bureautique — Sector Zero Press</title>
+  <title>DSR — Créations spéciales &amp; Bureautique — Sector Zero Press</title>
   <link rel="icon" type="image/jpeg" href="ressources/logo.jpg" />
   <style>
     :root {
@@ -98,21 +98,22 @@
         <div class="brand">
           <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
           <div>
-            <div class="tag">SZ // BR — Créations spéciales</div>
+            <div class="tag">SZ // DSR — Créations spéciales</div>
             <h1>Applications &amp; Bureautique</h1>
           </div>
         </div>
         <nav class="site-nav" aria-label="Navigation principale">
           <a href="index.html">Jeux</a>
           <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
-          <a href="br.html" aria-current="page">BR Bureau</a>
+          <a href="dsr.html" aria-current="page">DSR Bureau</a>
+          <a href="outils.html">Outils</a>
           <a href="articles.html">Articles &amp; News</a>
           <a href="notes.html">Notes techniques</a>
         </nav>
       </div>
       <nav class="top-nav" aria-label="Accès rapide">
-        <a href="#catalogue-br">Outils BR</a>
-        <a href="#inspecteur-br">Fiche technique</a>
+        <a href="#catalogue-dsr">Outils DSR</a>
+        <a href="#inspecteur-dsr">Fiche technique</a>
         <a href="index.html#qui-sommes-nous">Qui sommes-nous ?</a>
         <a href="index.html#contact-fiche">Contact</a>
       </nav>
@@ -123,22 +124,22 @@
     </header>
 
     <main>
-      <div class="controls" id="catalogue-br">
+      <div class="controls" id="catalogue-dsr">
         <div class="filters" role="group" aria-label="Filtrer les applications bureautiques">
           <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">Tout</button>
           <button type="button" class="filter-btn" data-cat="facturation" aria-pressed="false">Devis &amp; Facturation</button>
           <button type="button" class="filter-btn" data-cat="archives" aria-pressed="false">Archives &amp; DAT</button>
           <button type="button" class="filter-btn" data-cat="edition" aria-pressed="false">Édition</button>
         </div>
-        <input type="search" id="search-br" class="search-input" placeholder="Rechercher un outil..." aria-label="Rechercher un outil" />
+        <input type="search" id="search-dsr" class="search-input" placeholder="Rechercher un outil..." aria-label="Rechercher un outil" />
       </div>
 
-      <section class="grid" id="br-grid" aria-label="Applications bureautiques"></section>
+      <section class="grid" id="dsr-grid" aria-label="Applications bureautiques"></section>
 
-      <section class="inspector" id="inspecteur-br" aria-live="polite">
+      <section class="inspector" id="inspecteur-dsr" aria-live="polite">
         <div class="inspector-head">
           <div>
-            <div class="tag" id="insp-code">BR-001 // FICHE</div>
+            <div class="tag" id="insp-code">DSR-001 // FICHE</div>
             <h2 id="insp-title">Chargement...</h2>
           </div>
           <span class="pill" id="insp-status">Prêt</span>
@@ -160,7 +161,7 @@
         </div>
         <div class="card-actions">
           <a class="btn" id="insp-link" href="index.html#contact-fiche">Demander l'accès / lien</a>
-          <button type="button" class="btn secondary" id="copy-ref-btn">Copier la référence BR</button>
+          <button type="button" class="btn secondary" id="copy-ref-btn">Copier la référence DSR</button>
         </div>
         <div class="status" id="insp-status-msg" role="status"></div>
       </section>
@@ -168,15 +169,15 @@
 
     <footer>
       <span>Sector Zero Press (MET-AII) — France, Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span><a href="index.html">Jeux</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
+      <span><a href="index.html">Jeux</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
     </footer>
   </div>
 
   <script>
-    const BR_TOOLS = [
+    const DSR_TOOLS = [
       {
         id: "devis-facture-html",
-        code: "BR-001",
+        code: "DSR-001",
         title: "Calculateur Devis & Factures HTML5",
         cat: "facturation",
         badge: "Devis & Facturation",
@@ -184,13 +185,13 @@
         format: "HTML5 / CSS / JS autonome",
         storage: "Local (navigateur, sans serveur)",
         exportMode: "Impression / PDF navigateur",
-        url: "mailto:sector0press@gmail.com?subject=Acc%C3%A8s%20BR-001%20Calculateur%20Devis%20%26%20Factures",
+        url: "mailto:sector0press@gmail.com?subject=Acc%C3%A8s%20DSR-001%20Calculateur%20Devis%20%26%20Factures",
         cta: "Demander le fichier",
         status: "Disponible"
       },
       {
         id: "dat-index-builder",
-        code: "BR-002",
+        code: "DSR-002",
         title: "Indexeur d'architecture DAT",
         cat: "archives",
         badge: "Archives & DAT",
@@ -204,7 +205,7 @@
       },
       {
         id: "gabarit-fanzine-a4",
-        code: "BR-003",
+        code: "DSR-003",
         title: "Folio & Mise en page Fanzine",
         cat: "edition",
         badge: "Édition",
@@ -218,12 +219,12 @@
       }
     ];
 
-    let state = { cat: "all", query: "", activeId: BR_TOOLS[0].id };
+    let state = { cat: "all", query: "", activeId: DSR_TOOLS[0].id };
 
     function renderGrid() {
-      const grid = document.getElementById("br-grid");
+      const grid = document.getElementById("dsr-grid");
       const q = state.query.trim().toLowerCase();
-      const items = BR_TOOLS.filter((t) => {
+      const items = DSR_TOOLS.filter((t) => {
         const catOk = state.cat === "all" || t.cat === state.cat;
         const textOk = !q || `${t.code} ${t.title} ${t.summary} ${t.badge}`.toLowerCase().includes(q);
         return catOk && textOk;
@@ -249,13 +250,13 @@
           state.activeId = btn.dataset.id;
           renderGrid();
           renderInspector();
-          document.getElementById("inspecteur-br").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          document.getElementById("inspecteur-dsr").scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
       });
     }
 
     function renderInspector() {
-      const tool = BR_TOOLS.find((t) => t.id === state.activeId) || BR_TOOLS[0];
+      const tool = DSR_TOOLS.find((t) => t.id === state.activeId) || DSR_TOOLS[0];
       document.getElementById("insp-code").textContent = `${tool.code} // ${tool.badge.toUpperCase()}`;
       document.getElementById("insp-title").textContent = tool.title;
       document.getElementById("insp-status").textContent = tool.status;
@@ -276,13 +277,13 @@
       });
     });
 
-    document.getElementById("search-br").addEventListener("input", (e) => {
+    document.getElementById("search-dsr").addEventListener("input", (e) => {
       state.query = e.target.value;
       renderGrid();
     });
 
     document.getElementById("copy-ref-btn").addEventListener("click", async () => {
-      const tool = BR_TOOLS.find((t) => t.id === state.activeId) || BR_TOOLS[0];
+      const tool = DSR_TOOLS.find((t) => t.id === state.activeId) || DSR_TOOLS[0];
       const msg = document.getElementById("insp-status-msg");
       const text = `${tool.code} — ${tool.title} (Sector Zero Press)`;
       try {
