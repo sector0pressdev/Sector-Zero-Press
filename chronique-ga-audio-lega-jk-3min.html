@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GA #06 — Chronique Léga (3:00)</title>
+  <style>
+    :root {
+      --bg: #0a0b0e;
+      --panel: #14171c;
+      --ink: #e4e7ec;
+      --muted: #8f96a3;
+      --accent: #9e7b56;
+      --border: #262c36;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1d222b, var(--bg));
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .card {
+      width: min(660px, 92vw);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.68);
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      font-size: .82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 10px;
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h1 { margin: 0 0 12px; font-size: 1.35rem; font-weight: 600; }
+    blockquote {
+      margin: 0 0 16px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--accent);
+      background: rgba(0,0,0,.28);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.68;
+      font-size: 1.04rem;
+      min-height: 112px;
+    }
+    .progress-wrap {
+      height: 7px;
+      background: #1d222a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #685038, var(--accent));
+      transition: width .25s linear;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 18px;
+      margin-bottom: 18px;
+      font-family: system-ui, sans-serif;
+      font-size: .88rem;
+    }
+    .row { display: grid; grid-template-columns: 112px 1fr 44px; align-items: center; gap: 8px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; font-family: system-ui, sans-serif; }
+    button {
+      background: #1d232c;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.primary { background: var(--accent); color: #12100d; border-color: var(--accent); }
+    button:hover { filter: brightness(1.08); }
+    .status {
+      margin-top: 14px;
+      font-family: system-ui, sans-serif;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="meta">
+      <span id="sceneTag">GA #06 // Miroir I</span>
+      <span class="timer"><span id="elapsed">00:00</span> / 03:00</span>
+    </div>
+    <h1 id="sceneTitle"></h1>
+    <blockquote id="narrativeText"></blockquote>
+
+    <div class="progress-wrap" aria-label="Progression sur 3 minutes">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <label for="bed">Nappe sonore</label>
+        <input id="bed" type="range" min="0" max="1" step="0.01" value="0.46" />
+        <span id="bedVal">0.46</span>
+      </div>
+      <div class="row">
+        <label for="rate">Débit voix</label>
+        <input id="rate" type="range" min="0.72" max="1.15" step="0.02" value="0.88" />
+        <span id="rateVal">0.88</span>
+      </div>
+      <div class="row">
+        <label for="pitch">Gravité</label>
+        <input id="pitch" type="range" min="0.75" max="1.15" step="0.02" value="0.92" />
+        <span id="pitchVal">0.92</span>
+      </div>
+      <div class="row">
+        <label for="space">Panoramique</label>
+        <input id="space" type="range" min="-1" max="1" step="0.02" value="0.15" />
+        <span id="spaceVal">0.15</span>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button id="start3m" class="primary">Lancer la version léga (3:00)</button>
+      <button id="pause3m">Pause</button>
+      <button id="reset3m">Réinitialiser</button>
+      <button id="cueBtn">Cue miroir</button>
+    </div>
+    <div id="status" class="status">Version léga (180 s) : contre-courant modal, panoramique inversé et fondu final à 03:00.</div>
+  </div>
+
+  <script>
+    const TOTAL_SECONDS = 180;
+
+    // 4 actes miroir × 45 s = 180 s exactes
+    const ACTS = [
+      {
+        start: 0, end: 45,
+        tag: "GA #06 // Miroir I (00:00–00:45) — Fleuve",
+        title: "Le reflux du matin",
+        text: "Ce qui avait été écrit s’efface à contre-courant. Sur la berge, l’eau grise reprend le nom des pierres et laisse un silence plus large que la veille.",
+        mood: { freq: 73.42, fifth: 103.83, filter: 300, bed: 0.36, pan: 0.25 },
+        cue: "chime"
+      },
+      {
+        start: 45, end: 90,
+        tag: "GA #06 // Miroir II (00:45–01:30) — Halte",
+        title: "La table vide",
+        text: "Les voix se retirent sous les poutres. Il ne reste qu’une cendre tiède, l’odeur du suif et l’empreinte d’une carte que personne n’a voulu plier.",
+        mood: { freq: 82.41, fifth: 116.54, filter: 490, bed: 0.48, pan: -0.30 },
+        cue: "clink"
+      },
+      {
+        start: 90, end: 135,
+        tag: "GA #06 // Miroir III (01:30–02:15) — Crypte",
+        title: "La mémoire des strates",
+        text: "Sous l’escalier, le bourdon s’alourdit d’une quinte voilée. Chaque couche de calcaire garde un écho inverse, comme une réponse prononcée avant la question.",
+        mood: { freq: 65.41, fifth: 92.50, filter: 220, bed: 0.62, pan: 0.55 },
+        cue: "bell"
+      },
+      {
+        start: 135, end: 180,
+        tag: "GA #06 // Miroir IV (02:15–03:00) — Scriptorium",
+        title: "L’encre avant l’aube",
+        text: "La pluie revient sur l’ardoise. La plume s’immobilise au seuil du premier feuillet, rendant à la nuit ce qu’elle avait prêté.",
+        mood: { freq: 73.42, fifth: 110.0, filter: 340, bed: 0.44, pan: 0.0 },
+        cue: "chime"
+      }
+    ];
+
+    const GA_Lega = (() => {
+      let ctx, master, panner, bedGain, droneOsc, fifthOsc, noiseFilter;
+      let elapsed = 0;
+      let running = false;
+      let tickId = null;
+      let activeActIdx = -1;
+      let lastTimestamp = null;
+
+      function noiseBuffer(seconds = 4) {
+        const len = ctx.sampleRate * seconds;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (last + 0.025 * white) / 1.025;
+          last = data[i];
+          data[i] *= 2.6;
+        }
+        return buf;
+      }
+
+      async function ensureAudio() {
+        if (!ctx) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          master = ctx.createGain();
+          master.gain.value = 0.0001;
+          panner = ctx.createStereoPanner();
+          panner.connect(master);
+          master.connect(ctx.destination);
+
+          const src = ctx.createBufferSource();
+          src.buffer = noiseBuffer(5);
+          src.loop = true;
+
+          noiseFilter = ctx.createBiquadFilter();
+          noiseFilter.type = "bandpass";
+          noiseFilter.frequency.value = 300;
+          noiseFilter.Q.value = 2.0;
+
+          bedGain = ctx.createGain();
+          bedGain.gain.value = 0.46;
+          src.connect(noiseFilter);
+          noiseFilter.connect(bedGain);
+          bedGain.connect(panner);
+
+          droneOsc = ctx.createOscillator();
+          droneOsc.type = "triangle";
+          droneOsc.frequency.value = 73.42;
+
+          fifthOsc = ctx.createOscillator();
+          fifthOsc.type = "sine";
+          fifthOsc.frequency.value = 103.83;
+
+          const droneGain = ctx.createGain();
+          droneGain.gain.value = 0.15;
+          droneOsc.connect(droneGain);
+          fifthOsc.connect(droneGain);
+          droneGain.connect(panner);
+
+          src.start();
+          droneOsc.start();
+          fifthOsc.start();
+        }
+        if (ctx.state === "suspended") await ctx.resume();
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(0.72, ctx.currentTime, 0.4);
+      }
+
+      function cue(type) {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freqs = type === "bell"
+          ? [130.81, 261.63, 392.0]
+          : type === "clink"
+            ? [1740, 2320, 2980]
+            : [523.25, 783.99, 1046.5];
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now);
+          const dur = type === "clink" ? 0.25 : 4.6 / (1 + i * 0.65);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.11 / (i + 1), now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g);
+          g.connect(panner);
+          osc.start(now);
+          osc.stop(now + dur + 0.05);
+        });
+      }
+
+      function speakAct(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "fr-FR";
+        u.rate = parseFloat(document.getElementById("rate").value);
+        u.pitch = parseFloat(document.getElementById("pitch").value);
+        const voice = window.speechSynthesis.getVoices().find(v => v.lang.startsWith("fr"));
+        if (voice) u.voice = voice;
+        window.speechSynthesis.speak(u);
+      }
+
+      function applyAct(idx, withVoice = true) {
+        activeActIdx = idx;
+        const act = ACTS[idx];
+        document.getElementById("sceneTag").textContent = act.tag;
+        document.getElementById("sceneTitle").textContent = act.title;
+        document.getElementById("narrativeText").textContent = act.text;
+
+        if (ctx) {
+          const t = ctx.currentTime;
+          droneOsc.frequency.setTargetAtTime(act.mood.freq, t, 1.2);
+          fifthOsc.frequency.setTargetAtTime(act.mood.fifth, t, 1.2);
+          noiseFilter.frequency.setTargetAtTime(act.mood.filter, t, 1.2);
+          bedGain.gain.setTargetAtTime(act.mood.bed, t, 0.9);
+          panner.pan.setTargetAtTime(act.mood.pan, t, 0.9);
+          document.getElementById("bed").value = act.mood.bed.toFixed(2);
+          document.getElementById("bedVal").textContent = act.mood.bed.toFixed(2);
+          document.getElementById("space").value = act.mood.pan.toFixed(2);
+          document.getElementById("spaceVal").textContent = act.mood.pan.toFixed(2);
+          cue(act.cue);
+        }
+        if (withVoice && running) speakAct(act.text);
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = String(Math.floor(s / 60)).padStart(2, "0");
+        const r = String(s % 60).padStart(2, "0");
+        return `${m}:${r}`;
+      }
+
+      function updateUI() {
+        document.getElementById("elapsed").textContent = formatMMSS(elapsed);
+        const pct = Math.min(100, (elapsed / TOTAL_SECONDS) * 100);
+        document.getElementById("progressBar").style.width = `${pct}%`;
+
+        if (ctx && running && elapsed >= TOTAL_SECONDS - 8) {
+          const rem = Math.max(0.0001, (TOTAL_SECONDS - elapsed) / 8);
+          master.gain.setTargetAtTime(0.72 * rem, ctx.currentTime, 0.25);
+        }
+      }
+
+      function loop() {
+        if (!running) return;
+        const now = performance.now();
+        elapsed += (now - lastTimestamp) / 1000;
+        lastTimestamp = now;
+
+        if (elapsed >= TOTAL_SECONDS) {
+          elapsed = TOTAL_SECONDS;
+          updateUI();
+          running = false;
+          clearInterval(tickId);
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          if (ctx) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.5);
+          document.getElementById("status").textContent = "Chronique léga de 3:00 terminée.";
+          return;
+        }
+
+        const idx = ACTS.findIndex(a => elapsed >= a.start && elapsed < a.end);
+        if (idx !== -1 && idx !== activeActIdx) {
+          applyAct(idx, true);
+        }
+        updateUI();
+      }
+
+      return {
+        init() {
+          applyAct(0, false);
+          updateUI();
+        },
+        async start() {
+          await ensureAudio();
+          running = true;
+          lastTimestamp = performance.now();
+          const idx = Math.min(ACTS.length - 1, Math.max(0, ACTS.findIndex(a => elapsed >= a.start && elapsed < a.end)));
+          if (activeActIdx !== idx) {
+            applyAct(idx, true);
+          } else {
+            cue(ACTS[idx].cue);
+            speakAct(ACTS[idx].text);
+          }
+          clearInterval(tickId);
+          tickId = setInterval(loop, 200);
+          document.getElementById("status").textContent = "Lecture léga 3:00 en cours…";
+        },
+        async pause() {
+          running = false;
+          clearInterval(tickId);
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          if (ctx && ctx.state === "running") await ctx.suspend();
+          document.getElementById("status").textContent = "En pause.";
+        },
+        async reset() {
+          running = false;
+          clearInterval(tickId);
+          elapsed = 0;
+          activeActIdx = -1;
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          if (ctx && ctx.state === "running") await ctx.suspend();
+          applyAct(0, false);
+          updateUI();
+          document.getElementById("status").textContent = "Réinitialisé à 00:00.";
+        },
+        triggerCurrentCue() {
+          if (!ctx) return;
+          cue(ACTS[Math.max(0, activeActIdx)].cue);
+        },
+        setBed(v) { if (ctx) bedGain.gain.setTargetAtTime(v, ctx.currentTime, 0.08); },
+        setSpace(v) { if (ctx) panner.pan.setTargetAtTime(v, ctx.currentTime, 0.08); }
+      };
+    })();
+
+    GA_Lega.init();
+
+    document.getElementById("start3m").addEventListener("click", () => GA_Lega.start());
+    document.getElementById("pause3m").addEventListener("click", () => GA_Lega.pause());
+    document.getElementById("reset3m").addEventListener("click", () => GA_Lega.reset());
+    document.getElementById("cueBtn").addEventListener("click", () => GA_Lega.triggerCurrentCue());
+
+    ["bed", "rate", "pitch", "space"].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => {
+        const v = parseFloat(el.value);
+        document.getElementById(id + "Val").textContent = v.toFixed(2);
+        if (id === "bed") GA_Lega.setBed(v);
+        if (id === "space") GA_Lega.setSpace(v);
+      });
+    });
+  </script>
+</body>
+</html>
