@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Outils hors jeux — Sector Zero Press</title>
+  <link rel="icon" type="image/jpeg" href="ressources/logo.jpg" />
+  <style>
+    :root {
+      --bg:#0d141b; --surface:#14202b; --surface-deep:#0b1117; --border:#263645;
+      --text:#eef3f7; --muted:#9fb0bf; --accent:#f0a830; --accent-ink:#0d141b;
+      --badge-bg:#2b1d0b; --badge-ink:#fde6b8; --radius:10px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1020px; margin:0 auto; padding:32px 20px 88px; }
+
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:26px; }
+    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
+    .brand h1 { margin:3px 0 0; font-size:1.65rem; }
+    .tag { color:var(--accent); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+    header > p { margin:12px 0 0; color:var(--muted); font-size:0.95rem; line-height:1.55; }
+
+    .site-nav, .top-nav { display:flex; flex-wrap:wrap; gap:8px; }
+    .top-nav { margin-top:14px; }
+    .site-nav a {
+      padding:8px 13px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
+      background:var(--surface); color:var(--text); border:1px solid var(--border);
+    }
+    .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .site-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .site-nav a:hover { border-color:var(--accent); }
+    .top-nav a {
+      padding:6px 11px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;
+      background:var(--surface); color:var(--muted); border:1px solid var(--border);
+    }
+    .top-nav a:hover { color:var(--text); border-color:var(--accent); }
+
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:20px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-btn {
+      padding:7px 13px; border-radius:8px; border:1px solid var(--border);
+      background:var(--surface); color:var(--muted); font-weight:600; font-size:0.88rem; cursor:pointer;
+    }
+    .filter-btn[aria-pressed="true"], .filter-btn:hover { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .search-input {
+      flex:1 1 220px; max-width:300px; padding:8px 12px; border-radius:8px;
+      border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.92rem;
+    }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:26px; }
+    .tool-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      padding:18px; display:flex; flex-direction:column; gap:10px;
+    }
+    .tool-card h2 { margin:0; font-size:1.15rem; }
+    .tool-card p { margin:0; color:var(--muted); font-size:0.92rem; line-height:1.55; flex:1; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:0.8rem; color:var(--badge-ink); }
+    .pill { background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:2px 9px; }
+    .card-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+    .btn {
+      padding:8px 13px; border-radius:7px; border:0; font-weight:700; font-size:0.88rem; cursor:pointer;
+      background:var(--accent); color:var(--accent-ink); text-decoration:none; display:inline-flex; align-items:center;
+    }
+    .btn.secondary { background:var(--border); color:var(--text); }
+    .btn.secondary:hover { border-color:var(--accent); }
+
+    .panel {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      padding:22px; margin-bottom:24px; line-height:1.6;
+    }
+    .panel.accent { border-color:var(--accent); }
+    .panel h2 { margin:4px 0 8px; font-size:1.25rem; }
+    .panel > p { margin:0 0 14px; color:var(--muted); font-size:0.92rem; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:12px; }
+    .panel input, .panel select, .panel textarea {
+      width:100%; padding:10px 12px; border-radius:7px; border:1px solid var(--border);
+      background:var(--surface-deep); color:var(--text); font-family:inherit; font-size:0.92rem;
+    }
+    .panel textarea { min-height:84px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; resize:vertical; }
+    .status { margin-top:10px; font-size:0.88rem; color:var(--badge-ink); min-height:1.2em; }
+    code { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:0.88em; color:var(--badge-ink); }
+
+    footer {
+      margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+      color:var(--muted); font-size:0.88rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
+          <div>
+            <div class="tag">SZ // Atelier — Hors jeux</div>
+            <h1>Outils &amp; Utilitaires</h1>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="index.html">Jeux</a>
+          <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a href="br.html">BR Bureau</a>
+          <a href="outils.html" aria-current="page">Outils</a>
+          <a href="articles.html">Articles &amp; News</a>
+          <a href="notes.html">Notes techniques</a>
+        </nav>
+      </div>
+      <nav class="top-nav" aria-label="Accès rapide">
+        <a href="#catalogue-outils">Catalogue</a>
+        <a href="#generateur-dat">Générateur DAT</a>
+        <a href="br.html">Créations BR</a>
+        <a href="index.html#contact-fiche">Contact</a>
+      </nav>
+      <p>
+        Utilitaires autonomes conçus par <strong>MET-AII</strong> (France, Rhône) pour le calcul, l'indexation
+        <code>DAT</code> et la préparation éditoriale — sans lien avec le catalogue ludique.
+      </p>
+    </header>
+
+    <main>
+      <div class="controls" id="catalogue-outils">
+        <div class="filters" role="group" aria-label="Filtrer les outils">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">Tout</button>
+          <button type="button" class="filter-btn" data-cat="calcul" aria-pressed="false">Calcul &amp; Finance</button>
+          <button type="button" class="filter-btn" data-cat="dat" aria-pressed="false">Archives &amp; DAT</button>
+          <button type="button" class="filter-btn" data-cat="edition" aria-pressed="false">Texte &amp; Édition</button>
+          <button type="button" class="filter-btn" data-cat="systeme" aria-pressed="false">Système</button>
+        </div>
+        <input type="search" id="search-outils" class="search-input" placeholder="Rechercher un outil..." aria-label="Rechercher un outil" />
+      </div>
+
+      <section class="grid" id="outils-grid" aria-label="Liste des outils"></section>
+
+      <section class="panel accent" id="generateur-dat" aria-labelledby="gen-title">
+        <div class="tag">Utilitaire intégré // Répertoire DAT</div>
+        <h2 id="gen-title">Générateur d'entrée &amp; cote DAT</h2>
+        <p>
+          Prépare une ligne d'incrémentation propre pour vos fichiers <code>DAT</code> ou notes d'atelier,
+          sans appel réseau.
+        </p>
+        <div class="form-grid">
+          <input type="text" id="dat-prefix" value="SZ-OUTIL" aria-label="Préfixe" placeholder="Préfixe (ex. SZ-OUTIL)" />
+          <input type="number" id="dat-num" value="001" min="1" aria-label="Numéro" placeholder="Numéro" />
+          <input type="text" id="dat-label" value="convertisseur-notes" aria-label="Identifiant" placeholder="Identifiant" />
+          <select id="dat-scope" aria-label="Domaine">
+            <option value="UTIL">UTIL (hors jeux)</option>
+            <option value="DAT">DAT (archive)</option>
+            <option value="BR">BR (bureau)</option>
+          </select>
+        </div>
+        <textarea id="dat-output" readonly aria-label="Sortie générée"></textarea>
+        <div class="card-actions" style="margin-top:10px;">
+          <button type="button" class="btn" id="gen-dat-btn">Générer</button>
+          <button type="button" class="btn secondary" id="copy-dat-btn">Copier la ligne</button>
+        </div>
+        <div class="status" id="dat-status" role="status"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Sector Zero Press (MET-AII) — France, Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+      <span><a href="index.html">Jeux</a> · <a href="br.html">BR Bureau</a> · <a href="notes.html">Notes</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const TOOLS = [
+      {
+        id: "devis-facture",
+        code: "UT-001",
+        title: "Calculateur Devis & Factures HTML5",
+        cat: "calcul",
+        badge: "Calcul & Finance",
+        summary: "Feuille monopage pour estimer des prestations, appliquer des taux et préparer une impression propre.",
+        href: "br.html",
+        cta: "Voir fiche BR"
+      },
+      {
+        id: "dat-manifest-lint",
+        code: "UT-002",
+        title: "Contrôleur de manifeste DAT",
+        cat: "dat",
+        badge: "Archives & DAT",
+        summary: "Vérifie la régularité des identifiants, l'ordre d'incrémentation et l'absence de doublons dans un répertoire DAT.",
+        href: "#generateur-dat",
+        cta: "Ouvrir générateur"
+      },
+      {
+        id: "nettoyeur-folio",
+        code: "UT-003",
+        title: "Préparateur de manuscrit & notes",
+        cat: "edition",
+        badge: "Texte & Édition",
+        summary: "Normalisation de chapitres, découpage en folios et export structuré pour relecture ou archivage.",
+        href: "bibliointeractive.html",
+        cta: "Voir bibliothèque"
+      },
+      {
+        id: "diagnostic-statique",
+        code: "UT-004",
+        title: "Checklist liens & chemins relatifs",
+        cat: "systeme",
+        badge: "Système",
+        summary: "Vérification rapide des ancres, favicons et embeds avant publication sur GitHub Pages.",
+        href: "notes.html#spec-technique",
+        cta: "Voir specs"
+      }
+    ];
+
+    let currentCat = "all";
+    let currentQuery = "";
+
+    function renderTools() {
+      const grid = document.getElementById("outils-grid");
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = TOOLS.filter((t) => {
+        const catOk = currentCat === "all" || t.cat === currentCat;
+        const textOk = !q || `${t.code} ${t.title} ${t.summary} ${t.badge}`.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      grid.innerHTML = filtered.map((t) => `
+        <article class="tool-card">
+          <div class="meta-row">
+            <span class="tag">${t.code}</span>
+            <span class="pill">${t.badge}</span>
+          </div>
+          <h2>${t.title}</h2>
+          <p>${t.summary}</p>
+          <div class="card-actions">
+            <a class="btn" href="${t.href}">${t.cta}</a>
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted);">Aucun outil ne correspond à ce filtre.</p>`;
+    }
+
+    function buildDatLine() {
+      const prefix = (document.getElementById("dat-prefix").value || "SZ-OUTIL").trim().toUpperCase();
+      const numRaw = parseInt(document.getElementById("dat-num").value, 10) || 1;
+      const num = String(Math.max(1, numRaw)).padStart(3, "0");
+      const label = (document.getElementById("dat-label").value || "module").trim().toLowerCase().replace(/\s+/g, "-");
+      const scope = document.getElementById("dat-scope").value;
+      const line = `${prefix}-${num} | scope=${scope} | id=${label} | origin=MET-AII-RHONE`;
+      document.getElementById("dat-output").value = line;
+      return line;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentCat = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderTools();
+      });
+    });
+
+    document.getElementById("search-outils").addEventListener("input", (e) => {
+      currentQuery = e.target.value;
+      renderTools();
+    });
+
+    document.getElementById("gen-dat-btn").addEventListener("click", () => {
+      buildDatLine();
+      document.getElementById("dat-status").textContent = "Ligne DAT mise à jour.";
+    });
+
+    document.getElementById("copy-dat-btn").addEventListener("click", async () => {
+      const line = buildDatLine();
+      const status = document.getElementById("dat-status");
+      try {
+        await navigator.clipboard.writeText(line);
+        status.textContent = "Ligne copiée dans le presse-papiers.";
+      } catch {
+        status.textContent = "Copie manuelle : sélectionnez la zone ci-dessus.";
+      }
+    });
+
+    renderTools();
+    buildDatLine();
+  </script>
+
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('sector0press', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Soutenir',
+      'floating-chat.donateButton.background-color': '#323842',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+</body>
+</html>
