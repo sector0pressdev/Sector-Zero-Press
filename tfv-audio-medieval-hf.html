@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TFV — Audio Formantique Médiéval</title>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --panel: #15161c;
+      --ink: #ebe7df;
+      --muted: #989ba6;
+      --accent: #b88b4a;
+      --border: #262933;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1f212b, var(--bg));
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: min(600px, 92vw);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 22px 60px rgba(0,0,0,.65);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.25rem; letter-spacing: .04em; }
+    p  { margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+    .controls { display: grid; gap: 14px; margin-bottom: 20px; }
+    .row { display: grid; grid-template-columns: 165px 1fr 48px; align-items: center; gap: 12px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      background: #20232d;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.primary { background: var(--accent); color: #14100a; border-color: var(--accent); }
+    button:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>TFV // Texture Formantique Médiévale</h1>
+    <p>Synthèse vocale à formants (A · O · U · I), ison en Ré et souffle de nef en temps réel.</p>
+
+    <div class="controls">
+      <div class="row">
+        <label for="morph">Morphing voyelles</label>
+        <input id="morph" type="range" min="0" max="3" step="0.01" value="1.15" />
+        <span id="morphVal">1.15</span>
+      </div>
+      <div class="row">
+        <label for="pitch">Fondamentale (Hz)</label>
+        <input id="pitch" type="range" min="65" max="165" step="0.5" value="110" />
+        <span id="pitchVal">110.0</span>
+      </div>
+      <div class="row">
+        <label for="breath">Souffle de pierre</label>
+        <input id="breath" type="range" min="0" max="1" step="0.01" value="0.28" />
+        <span id="breathVal">0.28</span>
+      </div>
+      <div class="row">
+        <label for="space">Spatialisation</label>
+        <input id="space" type="range" min="-1" max="1" step="0.02" value="0" />
+        <span id="spaceVal">0.00</span>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button id="toggle" class="primary">Démarrer TFV</button>
+      <button id="vowelA">Voyelle A</button>
+      <button id="vowelO">Voyelle O</button>
+      <button id="vowelU">Voyelle U</button>
+      <button id="vowelI">Voyelle I</button>
+    </div>
+  </div>
+
+  <script>
+    const TFV = (() => {
+      let ctx, master, panner, breathGain;
+      let f1Filter, f2Filter, f3Filter;
+      let oscMain, oscFifth;
+      let running = false;
+
+      // Formants approximatifs [F1, F2, F3] en Hz pour A, O, U, I
+      const VOWELS = [
+        [730, 1090, 2440], // A
+        [570,  840, 2410], // O
+        [300,  870, 2240], // U
+        [270, 2290, 3010]  // I
+      ];
+
+      function noiseBuffer(seconds = 3) {
+        const len = ctx.sampleRate * seconds;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.099046;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.16;
+        }
+        return buf;
+      }
+
+      function makeFormant(freq, q, gainVal) {
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = freq;
+        filter.Q.value = q;
+        const g = ctx.createGain();
+        g.gain.value = gainVal;
+        filter.connect(g);
+        g.connect(panner);
+        return filter;
+      }
+
+      function init() {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain();
+        master.gain.value = 0.72;
+
+        panner = ctx.createStereoPanner();
+        panner.connect(master);
+        master.connect(ctx.destination);
+
+        // Sources harmoniques vocales
+        const voiceBus = ctx.createGain();
+        voiceBus.gain.value = 0.55;
+
+        oscMain = ctx.createOscillator();
+        oscMain.type = "sawtooth";
+        oscMain.frequency.value = 110;
+
+        oscFifth = ctx.createOscillator();
+        oscFifth.type = "triangle";
+        oscFifth.frequency.value = 164.81;
+
+        const fifthGain = ctx.createGain();
+        fifthGain.gain.value = 0.35;
+
+        oscMain.connect(voiceBus);
+        oscFifth.connect(fifthGain);
+        fifthGain.connect(voiceBus);
+
+        // Filtres formants TFV
+        f1Filter = makeFormant(570, 7, 0.95);
+        f2Filter = makeFormant(840, 9, 0.65);
+        f3Filter = makeFormant(2410, 11, 0.32);
+
+        voiceBus.connect(f1Filter);
+        voiceBus.connect(f2Filter);
+        voiceBus.connect(f3Filter);
+
+        // Souffle / air de crypte
+        const nSrc = ctx.createBufferSource();
+        nSrc.buffer = noiseBuffer(4);
+        nSrc.loop = true;
+
+        const nBp = ctx.createBiquadFilter();
+        nBp.type = "bandpass";
+        nBp.frequency.value = 1450;
+        nBp.Q.value = 1.4;
+
+        breathGain = ctx.createGain();
+        breathGain.gain.value = 0.28;
+        nSrc.connect(nBp);
+        nBp.connect(breathGain);
+        breathGain.connect(panner);
+
+        oscMain.start();
+        oscFifth.start();
+        nSrc.start();
+      }
+
+      function lerpFormants(pos) {
+        if (!ctx) return;
+        const clamped = Math.max(0, Math.min(VOWELS.length - 1, pos));
+        const i0 = Math.floor(clamped);
+        const i1 = Math.min(VOWELS.length - 1, i0 + 1);
+        const t = clamped - i0;
+
+        const f1 = VOWELS[i0][0] + (VOWELS[i1][0] - VOWELS[i0][0]) * t;
+        const f2 = VOWELS[i0][1] + (VOWELS[i1][1] - VOWELS[i0][1]) * t;
+        const f3 = VOWELS[i0][2] + (VOWELS[i1][2] - VOWELS[i0][2]) * t;
+
+        const now = ctx.currentTime;
+        f1Filter.frequency.setTargetAtTime(f1, now, 0.08);
+        f2Filter.frequency.setTargetAtTime(f2, now, 0.08);
+        f3Filter.frequency.setTargetAtTime(f3, now, 0.08);
+      }
+
+      return {
+        async toggle() {
+          if (!ctx) init();
+          if (!running) {
+            await ctx.resume();
+            running = true;
+          } else {
+            await ctx.suspend();
+            running = false;
+          }
+          return running;
+        },
+        setMorph(pos) { lerpFormants(pos); },
+        setPitch(hz) {
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          oscMain.frequency.setTargetAtTime(hz, t, 0.06);
+          oscFifth.frequency.setTargetAtTime(hz * 1.498, t, 0.06);
+        },
+        setBreath(val) {
+          if (!ctx) return;
+          breathGain.gain.setTargetAtTime(val, ctx.currentTime, 0.08);
+        },
+        setSpace(val) {
+          if (!ctx) return;
+          panner.pan.setTargetAtTime(val, ctx.currentTime, 0.08);
+        }
+      };
+    })();
+
+    const morphEl = document.getElementById("morph");
+    const pitchEl = document.getElementById("pitch");
+    const breathEl = document.getElementById("breath");
+    const spaceEl = document.getElementById("space");
+
+    function sync() {
+      const m = parseFloat(morphEl.value);
+      const p = parseFloat(pitchEl.value);
+      const b = parseFloat(breathEl.value);
+      const s = parseFloat(spaceEl.value);
+
+      document.getElementById("morphVal").textContent = m.toFixed(2);
+      document.getElementById("pitchVal").textContent = p.toFixed(1);
+      document.getElementById("breathVal").textContent = b.toFixed(2);
+      document.getElementById("spaceVal").textContent = s.toFixed(2);
+
+      TFV.setMorph(m);
+      TFV.setPitch(p);
+      TFV.setBreath(b);
+      TFV.setSpace(s);
+    }
+
+    [morphEl, pitchEl, breathEl, spaceEl].forEach(el => el.addEventListener("input", sync));
+
+    document.getElementById("toggle").addEventListener("click", async (e) => {
+      const active = await TFV.toggle();
+      sync();
+      e.target.textContent = active ? "Mettre en pause" : "Reprendre TFV";
+    });
+
+    const setVowel = (idx) => {
+      morphEl.value = idx;
+      sync();
+    };
+    document.getElementById("vowelA").addEventListener("click", () => setVowel(0));
+    document.getElementById("vowelO").addEventListener("click", () => setVowel(1));
+    document.getElementById("vowelU").addEventListener("click", () => setVowel(2));
+    document.getElementById("vowelI").addEventListener("click", () => setVowel(3));
+  </script>
+</body>
+</html>
