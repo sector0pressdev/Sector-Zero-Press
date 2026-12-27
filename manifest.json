@@ -1,9 +1,11 @@
- {
-  "schemaVersion": "1.0.0",
+{
+  "schemaVersion": "1.1.0",
   "title": "La Veille des Strates — Cycle GA & TFV",
   "label": "Sector Zero Press",
   "handle": "met-aii",
   "portal": "https://www.sector0press.com",
+  "repository": "sector0pressdev/Sector-Zero-Press",
+  "branch": "principal",
   "language": "fr",
   "generatedAt": "2026-12-27",
   "architecture": {
@@ -21,13 +23,28 @@
     "durationSeconds": 180,
     "summary": "Chronique médiévale en quatre segments de 45 secondes mêlant ambiances génératives (GA), lectures miroirs (léga), antiennes courtes avec glose et dérives vocales formantielles (TFV)."
   },
+  "repoAudit": {
+    "truncatedNamesToConfirm": [
+      "Chronique-3min-ga-audio.ht...",
+      "chronique-3min-gt-ga-audi...",
+      "chronique-3min-lega-sacree...",
+      "chronique-3mn-variante-b-...",
+      "chronique-ga-audio-lega-jk...",
+      "scriptorium-cloitre et pluie d'..."
+    ],
+    "duplicateCandidates": [
+      "chronique-3min-lega-sacree... (2 entrées visibles)"
+    ],
+    "namingNotes": "Éviter majuscules initiales, espaces et apostrophes dans les URLs GitHub Pages."
+  },
   "modules": [
     {
       "id": "ga-01",
-      "code": "GA #01",
+      "code": "GA #01 (yh)",
       "category": "GA",
-      "title": "Scriptorium & Remparts",
-      "file": "medieval-ga-audio.html",
+      "title": "Scriptorium & Remparts (variante yh)",
+      "file": "medieval-ga-yh-audio.html",
+      "status": "present_variant",
       "mode": "ambient",
       "durationSeconds": null,
       "loop": true,
@@ -44,6 +61,7 @@
       "category": "GA",
       "title": "Taverne & Halte",
       "file": "taverne-ga-audio.html",
+      "status": "present",
       "mode": "ambient",
       "durationSeconds": null,
       "loop": true,
@@ -58,8 +76,9 @@
       "id": "ga-03",
       "code": "GA #03",
       "category": "GA",
-      "title": "Scriptorium & Cloître",
-      "file": "scriptorium-cloitr-ga-audio.html",
+      "title": "Scriptorium, cloître et pluie",
+      "file": "scriptorium-cloitre et pluie d'....html",
+      "status": "verify_exact_filename",
       "mode": "ambient",
       "durationSeconds": null,
       "loop": true,
@@ -72,10 +91,11 @@
     },
     {
       "id": "ga-04",
-      "code": "GA #04",
+      "code": "GA #04 (gy)",
       "category": "GA",
-      "title": "Chronique Narrative Médiévale",
-      "file": "chronique-ga-audio.html",
+      "title": "Chronique Narrative Médiévale (variante gy)",
+      "file": "chronique-gy-ga-audio.html",
+      "status": "present_variant",
       "mode": "narrative-acts",
       "durationSeconds": null,
       "loop": false,
@@ -92,7 +112,8 @@
       "code": "GA #05",
       "category": "GA",
       "title": "Chronique Narrative (3:00)",
-      "file": "chronique-3min-ga-audio.html",
+      "file": "Chronique-3min-ga-audio.html",
+      "status": "verify_exact_filename",
       "mode": "timed-narrative",
       "durationSeconds": 180,
       "loop": false,
@@ -105,11 +126,23 @@
       }
     },
     {
+      "id": "ga-05-gt",
+      "code": "GA #05 (gt)",
+      "category": "GA",
+      "title": "Chronique 3min (variante gt)",
+      "file": "chronique-3min-gt-ga-audio.html",
+      "status": "verify_exact_filename",
+      "mode": "timed-narrative",
+      "durationSeconds": 180,
+      "loop": false
+    },
+    {
       "id": "ga-06",
-      "code": "GA #06",
+      "code": "GA #06 (jk)",
       "category": "lega",
-      "title": "Chronique Léga (3:00)",
-      "file": "chronique-3min-lega-ga-audio.html",
+      "title": "Chronique Léga (variante jk)",
+      "file": "chronique-ga-audio-lega-jk.html",
+      "status": "verify_exact_filename",
       "mode": "timed-narrative-mirror",
       "durationSeconds": 180,
       "loop": false,
@@ -126,58 +159,32 @@
       "code": "GA #07",
       "category": "sacred",
       "title": "Chronique Léga & Paroles Sacrées (3:00)",
-      "file": "chronique-3min-lega-sacree-ga-audio.html",
+      "file": "chronique-3min-lega-sacree.html",
+      "status": "duplicate_check",
       "mode": "timed-sacred-office",
       "durationSeconds": 180,
       "loop": false,
-      "voiceModes": ["mixed", "sacredOnly", "frOnly"],
-      "presets": {
-        "antienne_1_reflux": { "f1": 73.42, "f2": 110.0, "f3": 146.83, "filter": 320, "bed": 0.44, "pan": 0.25, "cue": "chime" },
-        "antienne_2_veille": { "f1": 82.41, "f2": 116.54, "f3": 164.81, "filter": 450, "bed": 0.5, "pan": -0.25, "cue": "bell" },
-        "antienne_3_crypte": { "f1": 65.41, "f2": 92.5, "f3": 130.81, "filter": 230, "bed": 0.62, "pan": 0.5, "cue": "bell" },
-        "antienne_4_cloture": { "f1": 73.42, "f2": 110.0, "f3": 146.83, "filter": 280, "bed": 0.36, "pan": 0.0, "cue": "chime" }
-      }
-    },
-    {
-      "id": "ga-08",
-      "code": "GA #08",
-      "category": "sacred",
-      "title": "Variante A — Bourdon de Ré (3:00)",
-      "file": "chronique-3min-lega-sacree-a-ga-audio.html",
-      "mode": "timed-sacred-office",
-      "durationSeconds": 180,
-      "loop": false,
-      "tuning": "Ré (73,42 Hz)",
-      "presets": {
-        "var_a_reflux": { "f1": 73.42, "f2": 146.83, "f3": 220.0, "filter": 310, "bed": 0.46, "pan": 0.0, "cue": "chime" },
-        "var_a_veille": { "f1": 73.42, "f2": 146.83, "f3": 220.0, "filter": 390, "bed": 0.52, "pan": 0.0, "cue": "bell" },
-        "var_a_crypte": { "f1": 73.42, "f2": 146.83, "f3": 220.0, "filter": 250, "bed": 0.6, "pan": 0.0, "cue": "bell" },
-        "var_a_cloture": { "f1": 73.42, "f2": 146.83, "f3": 220.0, "filter": 270, "bed": 0.38, "pan": 0.0, "cue": "chime" }
-      }
+      "voiceModes": ["mixed", "sacredOnly", "frOnly"]
     },
     {
       "id": "ga-09",
       "code": "GA #09",
       "category": "sacred",
       "title": "Variante B — Pédale de La (3:00)",
-      "file": "chronique-3min-variante-b-ga-audio.html",
+      "file": "chronique-3mn-variante-b.html",
+      "status": "verify_exact_filename",
       "mode": "timed-sacred-office",
       "durationSeconds": 180,
       "loop": false,
-      "tuning": "La (110,0 Hz)",
-      "presets": {
-        "var_b_seuil": { "f1": 110.0, "f2": 164.81, "f3": 220.0, "filter": 420, "bed": 0.44, "pan": -0.18, "cue": "chime" },
-        "var_b_cloitre": { "f1": 110.0, "f2": 164.81, "f3": 261.63, "filter": 510, "bed": 0.5, "pan": 0.18, "cue": "chime" },
-        "var_b_voute": { "f1": 110.0, "f2": 146.83, "f3": 220.0, "filter": 320, "bed": 0.58, "pan": -0.12, "cue": "bell" },
-        "var_b_aube": { "f1": 110.0, "f2": 164.81, "f3": 220.0, "filter": 380, "bed": 0.36, "pan": 0.0, "cue": "chime" }
-      }
+      "tuning": "La (110,0 Hz)"
     },
     {
-      "id": "tfv-01",
-      "code": "TFV #01",
+      "id": "tfv-01-gh",
+      "code": "TFV #01 (gh)",
       "category": "TFV",
-      "title": "Texture Formantique Médiévale",
-      "file": "tfv-audio-medieval.html",
+      "title": "Texture Formantique Médiévale (gh)",
+      "file": "tfv-audio-medieval-gh.html",
+      "status": "present_variant",
       "mode": "formant-synth",
       "durationSeconds": null,
       "loop": true,
@@ -192,19 +199,23 @@
       }
     },
     {
-      "id": "tfv-02",
-      "code": "TFV #02",
+      "id": "tfv-01-hf",
+      "code": "TFV #01 (hf)",
       "category": "TFV",
-      "title": "Chronique Formantique (3:00)",
-      "file": "tfv-3min-chronique-audio.html",
-      "mode": "timed-formant-drift",
-      "durationSeconds": 180,
-      "loop": false,
+      "title": "Texture Formantique Médiévale (hf)",
+      "file": "tfv-audio-medieval-hf.html",
+      "status": "present_variant",
+      "mode": "formant-synth",
+      "durationSeconds": null,
+      "loop": true,
+      "vowels": {
+        "A": [730, 1090, 2440],
+        "O": [570, 840, 2410],
+        "U": [300, 870, 2240],
+        "I": [270, 2290, 3010]
+      },
       "presets": {
-        "acte_1_a": { "morph": 0.0, "pitch": 110.0, "breath": 0.28, "pan": -0.2 },
-        "acte_2_o": { "morph": 1.0, "pitch": 98.0, "breath": 0.36, "pan": 0.2 },
-        "acte_3_u": { "morph": 2.0, "pitch": 73.42, "breath": 0.48, "pan": -0.35 },
-        "acte_4_i": { "morph": 3.0, "pitch": 110.0, "breath": 0.18, "pan": 0.0 }
+        "default": { "morph": 1.15, "pitch": 110.0, "breath": 0.28, "space": 0.0 }
       }
     }
   ]
