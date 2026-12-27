@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GA #04 — Chronique Narrative Médiévale</title>
+  <style>
+    :root {
+      --bg: #0d0b0a;
+      --panel: #181412;
+      --ink: #ede3d3;
+      --muted: #a39583;
+      --accent: #c99242;
+      --border: #2e251f;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #241b15, var(--bg));
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .card {
+      width: min(640px, 92vw);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.65);
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      font-size: .8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 12px; font-size: 1.35rem; font-weight: 600; }
+    blockquote {
+      margin: 0 0 20px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--accent);
+      background: rgba(0,0,0,.25);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.65;
+      font-size: 1.04rem;
+      color: var(--ink);
+      min-height: 108px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 18px;
+      margin-bottom: 20px;
+      font-family: system-ui, sans-serif;
+      font-size: .88rem;
+    }
+    .row { display: grid; grid-template-columns: 112px 1fr 40px; align-items: center; gap: 8px;
