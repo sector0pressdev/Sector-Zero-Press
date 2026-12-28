@@ -1,0 +1,153 @@
+{
+  "schema": "GA-WEB-AUDIO-1.0",
+  "project": "Les Strates du Gué de Saône",
+  "label": "Sector Zero Press / MET-AII",
+  "episode": 1,
+  "title": "Le Gué des Bornes",
+  "durationSec": 720,
+  "sampleRate": 48000,
+  "segments": [
+    {
+      "id": "intro",
+      "label": "Ouverture",
+      "start": 0,
+      "end": 75,
+      "gain": 0.25
+    },
+    {
+      "id": "act1",
+      "label": "Acte I — Entrée",
+      "start": 75,
+      "end": 270,
+      "gain": 0.3
+    },
+    {
+      "id": "act2",
+      "label": "Acte II — Friction",
+      "start": 270,
+      "end": 510,
+      "gain": 0.32
+    },
+    {
+      "id": "act3",
+      "label": "Acte III — Bascule",
+      "start": 510,
+      "end": 645,
+      "gain": 0.22
+    },
+    {
+      "id": "outro",
+      "label": "Clôture & fondu",
+      "start": 645,
+      "end": 720,
+      "gain": 0.2,
+      "fadeOutSec": 20
+    }
+  ],
+  "cues": [
+    {
+      "timeSec": 0,
+      "timecode": "00:00",
+      "id": "AMB_VENT_VALLEE",
+      "type": "ambience",
+      "gain": 0.25,
+      "pan": 0.0,
+      "text": "Le brouillard monte du gué avant même que les coqs ne répondent."
+    },
+    {
+      "timeSec": 28,
+      "timecode": "00:28",
+      "id": "SFX_CORBEAU_01",
+      "type": "animal_sfx",
+      "gain": 0.45,
+      "pan": -0.4,
+      "text": "Un corbeau racle deux fois l’ardoise du clocher."
+    },
+    {
+      "timeSec": 80,
+      "timecode": "01:20",
+      "id": "VOX_ENFANT_TOBIAS",
+      "type": "dialogue",
+      "voice": "ENF_TOBIAS",
+      "gain": 0.85,
+      "pan": -0.15,
+      "text": "Maître Hugues ! La borne du saule n’est plus droite, elle penche vers l’eau !"
+    },
+    {
+      "timeSec": 92,
+      "timecode": "01:32",
+      "id": "SFX_CHIEN_LOIN",
+      "type": "animal_sfx",
+      "gain": 0.15,
+      "pan": 0.55,
+      "text": "Au-delà des noisetiers, un chien donne un aboiement bref, puis se tait."
+    },
+    {
+      "timeSec": 165,
+      "timecode": "02:45",
+      "id": "VOX_MASC_HUGUES",
+      "type": "dialogue",
+      "voice": "MASC_HUGUES",
+      "gain": 0.9,
+      "pan": 0.1,
+      "text": "Ne pose pas les mains dessus, Tobias. La pierre garde la mémoire du gel et des charrettes."
+    },
+    {
+      "timeSec": 290,
+      "timecode": "04:50",
+      "id": "VOX_FEM_ALIX",
+      "type": "dialogue",
+      "voice": "FEM_ALIX",
+      "gain": 0.9,
+      "pan": -0.05,
+      "text": "Si l’on a déplacé la borne cette nuit, ce n’est pas pour agrandir le pré. Regarde l’entaille : c’est un repère de taille."
+    },
+    {
+      "timeSec": 400,
+      "timecode": "06:40",
+      "id": "VOX_ENFANT_MIREILLE",
+      "type": "dialogue",
+      "voice": "ENF_MIREILLE",
+      "gain": 0.85,
+      "pan": 0.25,
+      "text": "Les grenouilles se sont arrêtées quand les chevaux sont passés."
+    },
+    {
+      "timeSec": 425,
+      "timecode": "07:05",
+      "id": "SFX_CHEVAUX_TROT",
+      "type": "animal_sfx",
+      "gain": 0.5,
+      "panStart": -0.85,
+      "panEnd": 0.85,
+      "durationSec": 18,
+      "text": "Sabots réguliers sur terre humide, panoramique gauche → droite."
+    },
+    {
+      "timeSec": 570,
+      "timecode": "09:30",
+      "id": "AMB_EAU_GUE",
+      "type": "ambience",
+      "gain": 0.35,
+      "pan": 0.0,
+      "text": "L’eau couvre les galets ; la voix d’Alix passe en plan rapproché, presque sans pièce."
+    },
+    {
+      "timeSec": 665,
+      "timecode": "11:05",
+      "id": "SFX_CHOUETTE_01",
+      "type": "animal_sfx",
+      "gain": 0.4,
+      "pan": 0.35,
+      "text": "Une chouette traverse la cour."
+    },
+    {
+      "timeSec": 700,
+      "timecode": "11:40",
+      "id": "MASTER_FADEOUT",
+      "type": "control",
+      "fadeOutSec": 20,
+      "text": "Le bourdon s’éteint sur la dernière syllabe."
+    }
+  ]
+}
