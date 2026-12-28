@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.2.0",
+  "schemaVersion": "2.2.1",
   "title": "La Veille des Strates — Cycle GA & TFV",
   "label": "Sector Zero Press",
   "handle": "met-aii",
@@ -33,7 +33,8 @@
       "code": "EP #01",
       "category": "GA",
       "title": "Le Gué des Bornes",
-      "file": "audio.html",
+      "file": "audio/ep01_le_gue_des_bornes_ga.json",
+      "playerFile": "audio.html",
       "durationSeconds": 720,
       "sampleRateHz": 48000,
       "assets": {
@@ -44,16 +45,9 @@
         "profile": "audio/ga_test_profile_ep01.json"
       },
       "presets": {
-        "seek_01_25": {
-          "sec": 85
-        },
-        "seek_09_30": {
-          "sec": 570
-        },
-        "fade_11_40": {
-          "sec": 700,
-          "fadeOutSec": 20
-        }
+        "seek_01_25": { "sec": 85 },
+        "seek_09_30": { "sec": 570 },
+        "fade_11_40": { "sec": 700, "fadeOutSec": 20 }
       }
     }
   ],
@@ -71,18 +65,8 @@
       "tuning": "Ré dorien",
       "trigger": "GA.bell()",
       "presets": {
-        "crypte": {
-          "wind": 0.72,
-          "fire": 0.12,
-          "drone": 0.45,
-          "space": -0.35
-        },
-        "bivouac": {
-          "wind": 0.25,
-          "fire": 0.78,
-          "drone": 0.18,
-          "space": 0.25
-        }
+        "crypte": { "wind": 0.72, "fire": 0.12, "drone": 0.45, "space": -0.35 },
+        "bivouac": { "wind": 0.25, "fire": 0.78, "drone": 0.18, "space": 0.25 }
       }
     },
     {
@@ -98,18 +82,8 @@
       "tuning": "Ré dorien",
       "trigger": "GA_Tavern.clink()",
       "presets": {
-        "soiree_calme": {
-          "crowd": 0.22,
-          "hearth": 0.65,
-          "lute": 0.28,
-          "space": -0.2
-        },
-        "banquet": {
-          "crowd": 0.85,
-          "hearth": 0.45,
-          "lute": 0.58,
-          "space": 0.15
-        }
+        "soiree_calme": { "crowd": 0.22, "hearth": 0.65, "lute": 0.28, "space": -0.2 },
+        "banquet": { "crowd": 0.85, "hearth": 0.45, "lute": 0.58, "space": 0.15 }
       }
     },
     {
@@ -125,18 +99,8 @@
       "tuning": "Ré modal",
       "trigger": "GA_Scriptorium.chime()",
       "presets": {
-        "averse": {
-          "rain": 0.88,
-          "quill": 0.15,
-          "chant": 0.25,
-          "space": -0.35
-        },
-        "matines": {
-          "rain": 0.24,
-          "quill": 0.55,
-          "chant": 0.5,
-          "space": 0.1
-        }
+        "averse": { "rain": 0.88, "quill": 0.15, "chant": 0.25, "space": -0.35 },
+        "matines": { "rain": 0.24, "quill": 0.55, "chant": 0.5, "space": 0.1 }
       }
     },
     {
@@ -151,34 +115,10 @@
       "loop": false,
       "voice": "speechSynthesis (fr-FR)",
       "presets": {
-        "acte_1_scriptorium": {
-          "baseFreq": 73.42,
-          "filterFreq": 380,
-          "bed": 0.42,
-          "pan": -0.25,
-          "cue": "chime"
-        },
-        "acte_2_crypte": {
-          "baseFreq": 65.41,
-          "filterFreq": 240,
-          "bed": 0.62,
-          "pan": -0.55,
-          "cue": "bell"
-        },
-        "acte_3_halte": {
-          "baseFreq": 98.0,
-          "filterFreq": 620,
-          "bed": 0.5,
-          "pan": 0.35,
-          "cue": "clink"
-        },
-        "acte_4_seuil": {
-          "baseFreq": 73.42,
-          "filterFreq": 310,
-          "bed": 0.26,
-          "pan": 0.0,
-          "cue": "chime"
-        }
+        "acte_1_scriptorium": { "baseFreq": 73.42, "filterFreq": 380, "bed": 0.42, "pan": -0.25, "cue": "chime" },
+        "acte_2_crypte": { "baseFreq": 65.41, "filterFreq": 240, "bed": 0.62, "pan": -0.55, "cue": "bell" },
+        "acte_3_halte": { "baseFreq": 98.0, "filterFreq": 620, "bed": 0.5, "pan": 0.35, "cue": "clink" },
+        "acte_4_seuil": { "baseFreq": 73.42, "filterFreq": 310, "bed": 0.26, "pan": 0.0, "cue": "chime" }
       }
     },
     {
@@ -193,34 +133,10 @@
       "loop": false,
       "voice": "speechSynthesis (fr-FR)",
       "presets": {
-        "acte_1_00_00_45": {
-          "freq": 73.42,
-          "filter": 360,
-          "bed": 0.42,
-          "pan": -0.25,
-          "cue": "chime"
-        },
-        "acte_2_00_45_90": {
-          "freq": 65.41,
-          "filter": 230,
-          "bed": 0.62,
-          "pan": -0.55,
-          "cue": "bell"
-        },
-        "acte_3_01_30_135": {
-          "freq": 98.0,
-          "filter": 590,
-          "bed": 0.5,
-          "pan": 0.35,
-          "cue": "clink"
-        },
-        "acte_4_02_15_180": {
-          "freq": 73.42,
-          "filter": 280,
-          "bed": 0.34,
-          "pan": 0.0,
-          "cue": "chime"
-        }
+        "acte_1_00_00_45": { "freq": 73.42, "filter": 360, "bed": 0.42, "pan": -0.25, "cue": "chime" },
+        "acte_2_00_45_90": { "freq": 65.41, "filter": 230, "bed": 0.62, "pan": -0.55, "cue": "bell" },
+        "acte_3_01_30_135": { "freq": 98.0, "filter": 590, "bed": 0.5, "pan": 0.35, "cue": "clink" },
+        "acte_4_02_15_180": { "freq": 73.42, "filter": 280, "bed": 0.34, "pan": 0.0, "cue": "chime" }
       }
     },
     {
@@ -235,38 +151,10 @@
       "loop": false,
       "voice": "speechSynthesis (fr-FR)",
       "presets": {
-        "miroir_1_fleuve": {
-          "freq": 73.42,
-          "fifth": 103.83,
-          "filter": 300,
-          "bed": 0.36,
-          "pan": 0.25,
-          "cue": "chime"
-        },
-        "miroir_2_halte": {
-          "freq": 82.41,
-          "fifth": 116.54,
-          "filter": 490,
-          "bed": 0.48,
-          "pan": -0.3,
-          "cue": "clink"
-        },
-        "miroir_3_crypte": {
-          "freq": 65.41,
-          "fifth": 92.5,
-          "filter": 220,
-          "bed": 0.62,
-          "pan": 0.55,
-          "cue": "bell"
-        },
-        "miroir_4_scriptorium": {
-          "freq": 73.42,
-          "fifth": 110.0,
-          "filter": 340,
-          "bed": 0.44,
-          "pan": 0.0,
-          "cue": "chime"
-        }
+        "miroir_1_fleuve": { "freq": 73.42, "fifth": 103.83, "filter": 300, "bed": 0.36, "pan": 0.25, "cue": "chime" },
+        "miroir_2_halte": { "freq": 82.41, "fifth": 116.54, "filter": 490, "bed": 0.48, "pan": -0.3, "cue": "clink" },
+        "miroir_3_crypte": { "freq": 65.41, "fifth": 92.5, "filter": 220, "bed": 0.62, "pan": 0.55, "cue": "bell" },
+        "miroir_4_scriptorium": { "freq": 73.42, "fifth": 110.0, "filter": 340, "bed": 0.44, "pan": 0.0, "cue": "chime" }
       }
     },
     {
@@ -279,48 +167,12 @@
       "mode": "timed-sacred-office",
       "durationSeconds": 180,
       "loop": false,
-      "voiceModes": [
-        "mixed",
-        "sacredOnly",
-        "frOnly"
-      ],
+      "voiceModes": ["mixed", "sacredOnly", "frOnly"],
       "presets": {
-        "antienne_1_reflux": {
-          "f1": 73.42,
-          "f2": 110.0,
-          "f3": 146.83,
-          "filter": 320,
-          "bed": 0.44,
-          "pan": 0.25,
-          "cue": "chime"
-        },
-        "antienne_2_veille": {
-          "f1": 82.41,
-          "f2": 116.54,
-          "f3": 164.81,
-          "filter": 450,
-          "bed": 0.5,
-          "pan": -0.25,
-          "cue": "bell"
-        },
-        "antienne_3_crypte": {
-          "f1": 65.41,
-          "f2": 92.5,
-          "f3": 130.81,
-          "filter": 230,
-          "bed": 0.62,
-          "pan": 0.5,
-          "cue": "bell"
-        },
-        "antienne_4_cloture": {
-          "f1": 73.42,
-          "f2": 110.0,
-          "f3": 146.83,
-          "filter": 280,
-          "bed": 0.36,
-          "pan": 0.0,
-          "cue": "chime"
-        }
+        "antienne_1_reflux": { "f1": 73.42, "f2": 110.0, "f3": 146.83, "filter": 320, "bed": 0.44, "pan": 0.25, "cue": "chime" },
+        "antienne_2_veille": { "f1": 82.41, "f2": 116.54, "f3": 164.81, "filter": 450, "bed": 0.5, "pan": -0.25, "cue": "bell" },
+        "antienne_3_crypte": { "f1": 65.41, "f2": 92.5, "f3": 130.81, "filter": 230, "bed": 0.62, "pan": 0.5, "cue": "bell" },
+        "antienne_4_cloture": { "f1": 73.42, "f2": 110.0, "f3": 146.83, "filter": 280, "bed": 0.36, "pan": 0.0, "cue": "chime" }
       }
     },
     {
@@ -335,42 +187,10 @@
       "loop": false,
       "tuning": "Ré (73,42 Hz)",
       "presets": {
-        "var_a_reflux": {
-          "f1": 73.42,
-          "f2": 146.83,
-          "f3": 220.0,
-          "filter": 310,
-          "bed": 0.46,
-          "pan": 0.0,
-          "cue": "chime"
-        },
-        "var_a_veille": {
-          "f1": 73.42,
-          "f2": 146.83,
-          "f3": 220.0,
-          "filter": 390,
-          "bed": 0.52,
-          "pan": 0.0,
-          "cue": "bell"
-        },
-        "var_a_crypte": {
-          "f1": 73.42,
-          "f2": 146.83,
-          "f3": 220.0,
-          "filter": 250,
-          "bed": 0.6,
-          "pan": 0.0,
-          "cue": "bell"
-        },
-        "var_a_cloture": {
-          "f1": 73.42,
-          "f2": 146.83,
-          "f3": 220.0,
-          "filter": 270,
-          "bed": 0.38,
-          "pan": 0.0,
-          "cue": "chime"
-        }
+        "var_a_reflux": { "f1": 73.42, "f2": 146.83, "f3": 220.0, "filter": 310, "bed": 0.46, "pan": 0.0, "cue": "chime" },
+        "var_a_veille": { "f1": 73.42, "f2": 146.83, "f3": 220.0, "filter": 390, "bed": 0.52, "pan": 0.0, "cue": "bell" },
+        "var_a_crypte": { "f1": 73.42, "f2": 146.83, "f3": 220.0, "filter": 250, "bed": 0.6, "pan": 0.0, "cue": "bell" },
+        "var_a_cloture": { "f1": 73.42, "f2": 146.83, "f3": 220.0, "filter": 270, "bed": 0.38, "pan": 0.0, "cue": "chime" }
       }
     },
     {
@@ -385,42 +205,10 @@
       "loop": false,
       "tuning": "La (110,0 Hz)",
       "presets": {
-        "var_b_seuil": {
-          "f1": 110.0,
-          "f2": 164.81,
-          "f3": 220.0,
-          "filter": 420,
-          "bed": 0.44,
-          "pan": -0.18,
-          "cue": "chime"
-        },
-        "var_b_cloitre": {
-          "f1": 110.0,
-          "f2": 164.81,
-          "f3": 261.63,
-          "filter": 510,
-          "bed": 0.5,
-          "pan": 0.18,
-          "cue": "chime"
-        },
-        "var_b_voute": {
-          "f1": 110.0,
-          "f2": 146.83,
-          "f3": 220.0,
-          "filter": 320,
-          "bed": 0.58,
-          "pan": -0.12,
-          "cue": "bell"
-        },
-        "var_b_aube": {
-          "f1": 110.0,
-          "f2": 164.81,
-          "f3": 220.0,
-          "filter": 380,
-          "bed": 0.36,
-          "pan": 0.0,
-          "cue": "chime"
-        }
+        "var_b_seuil": { "f1": 110.0, "f2": 164.81, "f3": 220.0, "filter": 420, "bed": 0.44, "pan": -0.18, "cue": "chime" },
+        "var_b_cloitre": { "f1": 110.0, "f2": 164.81, "f3": 261.63, "filter": 510, "bed": 0.5, "pan": 0.18, "cue": "chime" },
+        "var_b_voute": { "f1": 110.0, "f2": 146.83, "f3": 220.0, "filter": 320, "bed": 0.58, "pan": -0.12, "cue": "bell" },
+        "var_b_aube": { "f1": 110.0, "f2": 164.81, "f3": 220.0, "filter": 380, "bed": 0.36, "pan": 0.0, "cue": "chime" }
       }
     },
     {
@@ -434,34 +222,13 @@
       "durationSeconds": null,
       "loop": true,
       "vowels": {
-        "A": [
-          730,
-          1090,
-          2440
-        ],
-        "O": [
-          570,
-          840,
-          2410
-        ],
-        "U": [
-          300,
-          870,
-          2240
-        ],
-        "I": [
-          270,
-          2290,
-          3010
-        ]
+        "A": [730, 1090, 2440],
+        "O": [570, 840, 2410],
+        "U": [300, 870, 2240],
+        "I": [270, 2290, 3010]
       },
       "presets": {
-        "default": {
-          "morph": 1.15,
-          "pitch": 110.0,
-          "breath": 0.28,
-          "space": 0.0
-        }
+        "default": { "morph": 1.15, "pitch": 110.0, "breath": 0.28, "space": 0.0 }
       }
     },
     {
@@ -475,30 +242,10 @@
       "durationSeconds": 180,
       "loop": false,
       "presets": {
-        "acte_1_a": {
-          "morph": 0.0,
-          "pitch": 110.0,
-          "breath": 0.28,
-          "pan": -0.2
-        },
-        "acte_2_o": {
-          "morph": 1.0,
-          "pitch": 98.0,
-          "breath": 0.36,
-          "pan": 0.2
-        },
-        "acte_3_u": {
-          "morph": 2.0,
-          "pitch": 73.42,
-          "breath": 0.48,
-          "pan": -0.35
-        },
-        "acte_4_i": {
-          "morph": 3.0,
-          "pitch": 110.0,
-          "breath": 0.18,
-          "pan": 0.0
-        }
+        "acte_1_a": { "morph": 0.0, "pitch": 110.0, "breath": 0.28, "pan": -0.2 },
+        "acte_2_o": { "morph": 1.0, "pitch": 98.0, "breath": 0.36, "pan": 0.2 },
+        "acte_3_u": { "morph": 2.0, "pitch": 73.42, "breath": 0.48, "pan": -0.35 },
+        "acte_4_i": { "morph": 3.0, "pitch": 110.0, "breath": 0.18, "pan": 0.0 }
       }
     }
   ]
