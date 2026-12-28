@@ -8,9 +8,12 @@
     :root {
       --bg: #0b0a09;
       --panel: #151210;
+      --panel-2: #1d1814;
       --ink: #efe6d8;
       --muted: #a49482;
       --accent: #c49248;
+      --ok: #5eead4;
+      --err: #e28a7a;
       --border: #2c241d;
     }
     * { box-sizing: border-box; }
@@ -22,7 +25,7 @@
       font-family: system-ui, -apple-system, sans-serif;
       line-height: 1.5;
     }
-    .wrap { max-width: 980px; margin: 0 auto; }
+    .wrap { max-width: 1020px; margin: 0 auto; }
     header {
       display: flex;
       flex-wrap: wrap;
@@ -41,6 +44,7 @@
       font-weight: 700;
     }
     h1 { margin: 4px 0 0; font-family: Georgia, serif; font-size: 1.75rem; font-weight: 600; }
+    h2 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 1.15rem; font-weight: 600; }
     .nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav a, button {
       background: #1f1a16;
@@ -65,11 +69,13 @@
       gap: 14px;
       margin-bottom: 24px;
     }
-    .card {
+    .card, .stage, .ga-box {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
+    }
+    .card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -85,13 +91,7 @@
     }
     .title { margin: 4px 0 0; font-family: Georgia, serif; font-size: 1.12rem; }
     .file { font-size: .8rem; color: var(--accent); }
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: .75rem;
-      color: var(--muted);
-    }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; font-size: .75rem; color: var(--muted); }
     .chip {
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -99,12 +99,7 @@
       background: rgba(0, 0, 0, .25);
     }
     .actions { display: flex; gap: 8px; }
-    .stage {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
+    .stage { margin-bottom: 20px; }
     .stage-bar {
       display: flex;
       flex-wrap: wrap;
@@ -115,12 +110,44 @@
     }
     iframe {
       width: 100%;
-      height: 620px;
+      height: 540px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #09090b;
     }
-    .err { color: #e28a7a; font-size: .92rem; }
+    .ga-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .ga-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: .84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+    }
+    .status-ok { color: var(--ok); }
+    .status-err, .err { color: var(--err); font-size: .9rem; }
+    .cue-out {
+      background: var(--panel-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      min-height: 56px;
+      font-size: .9rem;
+    }
+    pre {
+      background: #090807;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: .78rem;
+      max-height: 190px;
+      overflow: auto;
+      margin: 10px 0 0;
+    }
   </style>
 </head>
 <body>
@@ -136,6 +163,34 @@
         <a href="./manifest.json">manifest.json</a>
       </nav>
     </header>
+
+    <section class="ga-box" aria-label="Moteur GA Beta-Y et TTAG" style="margin-bottom:20px;">
+      <div class="stage-bar">
+        <div>
+          <div class="kicker">Épisode 01 · Le Gué des Bornes (720 s)</div>
+          <h2>Lecteur GA sécurisé (Beta-Y / G + TTAG)</h2>
+        </div>
+        <span id="integrityBadge" class="chip">Intégrité : en attente</span>
+      </div>
+
+      <div class="ga-controls">
+        <button id="gaVerify" type="button">Vérifier Beta-Y (G)</button>
+        <button id="gaPlay" class="primary" type="button">Lecture</button>
+        <button id="gaPause" type="button">Pause</button>
+        <button id="gaSeek85" type="button">Seek 01:25</button>
+        <button id="gaSeek570" type="button">Seek 09:30</button>
+        <button id="gaSeek700" type="button">Seek 11:40</button>
+      </div>
+
+      <input id="gaScrubber" type="range" min="0" max="720" step="0.1" value="0" />
+      <div class="ga-meta">
+        <span id="gaTime">00:00.0 / 12:00.0</span>
+        <span id="gaSegment">Segment : intro</span>
+        <span id="gaDrift">Dérive : 0.0 ms</span>
+      </div>
+      <div class="cue-out" id="gaCueBox">Chargez et vérifiez <code>./audio/ep01_beta_y.g.json</code> puis cliquez sur Lecture.</div>
+      <pre id="gaLog">[]</pre>
+    </section>
 
     <div class="filters" id="filters">
       <button class="active" data-cat="all">Tous</button>
@@ -232,6 +287,211 @@
         document.getElementById("grid").innerHTML =
           `<p class="err">Impossible de charger <code>./manifest.json</code> (${err.message}).</p>`;
       });
+
+    // --- Moteur GA sécurisé (Beta-Y / G + TTAG) ---
+    let betaY = null;
+    let ttagDoc = null;
+    let profile = null;
+    let verified = false;
+    let ctx = null, masterGain = null, droneOsc = null, droneGain = null;
+    let playing = false, offsetSec = 0, audioStart = 0, perfStart = 0, rafId = null;
+    let fired = new Set();
+    const gaLogs = [];
+
+    function canonicalize(val) {
+      if (Array.isArray(val)) return val.map(canonicalize);
+      if (val && typeof val === "object") {
+        const out = {};
+        Object.keys(val).sort().forEach(k => { out[k] = canonicalize(val[k]); });
+        return out;
+      }
+      return val;
+    }
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function pushLog(tag, sec) {
+      const aEl = ctx ? ctx.currentTime - audioStart : 0;
+      const pEl = (performance.now() - perfStart) / 1000;
+      const driftMs = (aEl - pEl) * 1000;
+      gaLogs.push({ ts: new Date().toISOString(), tag, sec: Number(sec.toFixed(2)), driftMs: Number(driftMs.toFixed(2)) });
+      document.getElementById("gaDrift").textContent = `Dérive : ${driftMs.toFixed(1)} ms`;
+      document.getElementById("gaLog").textContent = JSON.stringify(gaLogs.slice(-10), null, 2);
+    }
+
+    async function verifyBetaY() {
+      const badge = document.getElementById("integrityBadge");
+      try {
+        const [rBeta, rTtag, rProf] = await Promise.all([
+          fetch("./audio/ep01_beta_y.g.json", { cache: "no-store" }),
+          fetch("./audio/ep01_t_ttag_processor.json", { cache: "no-store" }),
+          fetch("./audio/ga_test_profile_ep01.json", { cache: "no-store" })
+        ]);
+        if (!rBeta.ok) throw new Error(`Beta-Y HTTP ${rBeta.status}`);
+        betaY = await rBeta.json();
+        ttagDoc = rTtag.ok ? await rTtag.json() : null;
+        profile = rProf.ok ? await rProf.json() : null;
+
+        const expected = betaY?.security?.payloadSha256;
+        const canonStr = JSON.stringify(canonicalize(betaY.payload));
+        const actual = await sha256Hex(canonStr);
+
+        if (expected && actual !== expected) {
+          verified = false;
+          badge.textContent = "Intégrité : ÉCHEC SHA-256";
+          badge.className = "chip status-err";
+          document.getElementById("gaCueBox").textContent = "Lecture bloquée : empreinte Beta-Y (G) invalide.";
+          return false;
+        }
+        verified = true;
+        badge.textContent = "Intégrité : OK (SHA-256)";
+        badge.className = "chip status-ok";
+        const count = ttagDoc?.ttags?.length ?? betaY.payload?.cues?.length ?? 0;
+        document.getElementById("gaCueBox").textContent = `Enveloppe vérifiée (${count} TTAG/cues prêts).`;
+        pushLog("VERIFY_OK", offsetSec);
+        return true;
+      } catch (err) {
+        verified = false;
+        badge.textContent = "Intégrité : erreur";
+        badge.className = "chip status-err";
+        document.getElementById("gaCueBox").textContent = `Erreur de chargement : ${err.message}`;
+        return false;
+      }
+    }
+
+    function ensureCtx() {
+      if (ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC({ latencyHint: profile?.audioContext?.latencyHint || "interactive" });
+      masterGain = ctx.createGain();
+      masterGain.gain.value = profile?.audioContext?.masterGainDefault ?? 0.35;
+      masterGain.connect(ctx.destination);
+
+      droneOsc = ctx.createOscillator();
+      droneOsc.type = "sine";
+      droneOsc.frequency.value = 73.42;
+      droneGain = ctx.createGain();
+      droneGain.gain.value = 0.0;
+      droneOsc.connect(droneGain).connect(masterGain);
+      droneOsc.start();
+    }
+
+    function fireCue(tag) {
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      const ch = tag.channel || "";
+      osc.type = ch === "TTAG_VOX" ? "triangle" : (ch === "TTAG_SFX_BIO" ? "sawtooth" : "sine");
+      osc.frequency.setValueAtTime(tag.voice?.startsWith("ENF") ? 310 : ch === "TTAG_SFX_BIO" ? 420 : 110, now);
+      const gainVal = Math.max(0.01, (tag.envelope?.gain ?? 0.25) * 0.22);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(gainVal, now + (tag.envelope?.attackSec ?? 0.04));
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+      if (panner) {
+        const p = typeof tag.pan === "number" ? tag.pan : (tag.pan?.start ?? 0);
+        panner.pan.setValueAtTime(p, now);
+        if (tag.pan?.end !== undefined) panner.pan.linearRampToValueAtTime(tag.pan.end, now + 2.0);
+        osc.connect(g).connect(panner).connect(masterGain);
+      } else {
+        osc.connect(g).connect(masterGain);
+      }
+      osc.start(now);
+      osc.stop(now + 0.6);
+    }
+
+    function currentSec() {
+      const dur = betaY?.payload?.durationSec || 720;
+      if (!playing || !ctx) return offsetSec;
+      return Math.min(dur, offsetSec + (ctx.currentTime - audioStart));
+    }
+
+    function tickGA() {
+      const dur = betaY?.payload?.durationSec || 720;
+      const sec = currentSec();
+      document.getElementById("gaScrubber").value = sec;
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = (sec % 60).toFixed(1).padStart(4, "0");
+      document.getElementById("gaTime").textContent = `${m}:${s} / 12:00.0`;
+
+      const segs = betaY?.payload?.segments || [];
+      const seg = segs.find(x => sec >= x.start && sec < x.end) || segs.at(-1);
+      if (seg) {
+        document.getElementById("gaSegment").textContent = `Segment : ${seg.id}`;
+        if (ctx && droneGain) {
+          let target = (seg.gain ?? 0.25) * 0.18;
+          if (seg.fadeOutSec && sec >= dur - seg.fadeOutSec) {
+            target *= Math.max(0, (dur - sec) / seg.fadeOutSec);
+          }
+          droneGain.gain.setTargetAtTime(playing ? target : 0, ctx.currentTime, 0.04);
+        }
+      }
+
+      const tags = ttagDoc?.ttags || [];
+      tags.forEach((tag, i) => {
+        if (playing && sec >= tag.timeSec && !fired.has(i)) {
+          fired.add(i);
+          document.getElementById("gaCueBox").innerHTML =
+            `<strong>[${tag.timecode} · ${tag.ttagId} · ${tag.sourceCueId}]</strong> → ${tag.channel}`;
+          fireCue(tag);
+          pushLog(tag.sourceCueId, sec);
+        }
+      });
+
+      if (playing && sec >= dur) {
+        playing = false;
+        offsetSec = 0;
+        if (ctx && droneGain) droneGain.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
+      }
+      if (playing) rafId = requestAnimationFrame(tickGA);
+    }
+
+    async function playGA() {
+      if (!verified && !(await verifyBetaY())) return;
+      ensureCtx();
+      if (ctx.state === "suspended") await ctx.resume();
+      playing = true;
+      audioStart = ctx.currentTime;
+      perfStart = performance.now();
+      pushLog("PLAY", offsetSec);
+      tickGA();
+    }
+
+    function pauseGA() {
+      playing = false;
+      offsetSec = currentSec();
+      if (rafId) cancelAnimationFrame(rafId);
+      if (ctx && droneGain) droneGain.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
+      pushLog("PAUSE", offsetSec);
+    }
+
+    async function seekGA(sec) {
+      if (!verified && !(await verifyBetaY())) return;
+      ensureCtx();
+      if (ctx.state === "suspended") await ctx.resume();
+      const dur = betaY?.payload?.durationSec || 720;
+      offsetSec = Math.max(0, Math.min(dur, sec));
+      const tags = ttagDoc?.ttags || [];
+      fired = new Set(tags.map((t, i) => t.timeSec < offsetSec ? i : -1).filter(i => i >= 0));
+      audioStart = ctx.currentTime;
+      perfStart = performance.now();
+      playing = true;
+      pushLog("SEEK", offsetSec);
+      tickGA();
+    }
+
+    document.getElementById("gaVerify").addEventListener("click", verifyBetaY);
+    document.getElementById("gaPlay").addEventListener("click", playGA);
+    document.getElementById("gaPause").addEventListener("click", pauseGA);
+    document.getElementById("gaSeek85").addEventListener("click", () => seekGA(85));
+    document.getElementById("gaSeek570").addEventListener("click", () => seekGA(570));
+    document.getElementById("gaSeek700").addEventListener("click", () => seekGA(700));
+    document.getElementById("gaScrubber").addEventListener("input", (e) => seekGA(parseFloat(e.target.value)));
   </script>
 </body>
 </html>
