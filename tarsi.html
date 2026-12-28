@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GA — Audio Immersif Médiéval</title>
+  <style>
+    :root {
+      --bg: #0f0d0c;
+      --panel: #191513;
+      --ink: #e8dfd1;
+      --muted: #9f9282;
+      --accent: #c48b3f;
+      --border: #2e2621;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #211914, var(--bg));
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: min(560px, 92vw);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.25rem; letter-spacing: .04em; }
+    p  { margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+    .controls { display: grid; gap: 14px; margin-bottom: 20px; }
+    .row { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 12px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      background: #261f1a;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.primary { background: var(--accent); color: #140f0a; border-color: var(--accent); }
+    button:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>GA // Scriptorium &amp; Remparts</h1>
+    <p>Synthèse générative médiévale (mode Dorien sur Ré) — vent de crypte, foyer, bourdon et cloche.</p>
+
+    <div class="controls">
+      <div class="row">
+        <label for="wind">Vent de pierre</label>
+        <input id="wind" type="range" min="0" max="1" step="0.01" value="0.45" />
+        <span id="windVal">0.45</span>
+      </div>
+      <div class="row">
+        <label for="fire">Foyer / Torches</label>
+        <input id="fire" type="range" min="0" max="1" step="0.01" value="0.35" />
+        <span id="fireVal">0.35</span>
+      </div>
+      <div class="row">
+        <label for="drone">Bourdon modal</label>
+        <input id="drone" type="range" min="0" max="1" step="0.01" value="0.30" />
+        <span id="droneVal">0.30</span>
+      </div>
+      <div class="row">
+        <label for="space">Spatialisation</label>
+        <input id="space" type="range" min="-1" max="1" step="0.02" value="0" />
+        <span id="spaceVal">0.00</span>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button id="toggle" class="primary">Démarrer l’audio</button>
+      <button id="bell">Sonner la cloche</button>
+      <button id="presetCrypt">Preset : Crypte</button>
+      <button id="presetCamp">Preset : Bivouac</button>
+    </div>
+  </div>
+
+  <script>
+    const GA = (() => {
+      let ctx, master, panner, windGain, fireGain, droneGain, bellTimer;
+      let running = false;
+
+      function noiseBuffer(seconds = 3) {
+        const len = ctx.sampleRate * seconds;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (last + 0.02 * white) / 1.02; // teinte type bruit brun/rose
+          last = data[i];
+          data[i] *= 2.8;
+        }
+        return buf;
+      }
+
+      function init() {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain();
+        master.gain.value = 0.7;
+
+        panner = ctx.createStereoPanner();
+        panner.connect(master);
+        master.connect(ctx.destination);
+
+        // 1. Vent dans les coursives (bruit filtré + LFO)
+        const windSrc = ctx.createBufferSource();
+        windSrc.buffer = noiseBuffer(4);
+        windSrc.loop = true;
+
+        const windFilter = ctx.createBiquadFilter();
+        windFilter.type = "bandpass";
+        windFilter.frequency.value = 340;
+        windFilter.Q.value = 2.4;
+
+        const lfo = ctx.createOscillator();
+        lfo.frequency.value = 0.09;
+        const lfoGain = ctx.createGain();
+        lfoGain.gain.value = 220;
+        lfo.connect(lfoGain);
+        lfoGain.connect(windFilter.frequency);
+
+        windGain = ctx.createGain();
+        windGain.gain.value = 0.45;
+        windSrc.connect(windFilter);
+        windFilter.connect(windGain);
+        windGain.connect(panner);
+
+        // 2. Foyer / crépitement léger
+        const fireSrc = ctx.createBufferSource();
+        fireSrc.buffer = noiseBuffer(2);
+        fireSrc.loop = true;
+
+        const fireFilter = ctx.createBiquadFilter();
+        fireFilter.type = "highpass";
+        fireFilter.frequency.value = 1400;
+
+        fireGain = ctx.createGain();
+        fireGain.gain.value = 0.35;
+        fireSrc.connect(fireFilter);
+        fireFilter.connect(fireGain);
+        fireGain.connect(panner);
+
+        // 3. Bourdon médiéval (Ré + Quinte La + Octave)
+        droneGain = ctx.createGain();
+        droneGain.gain.value = 0.30;
+        [73.42, 110.0, 146.83].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          osc.type = idx === 0 ? "sawtooth" : "triangle";
+          osc.frequency.value = freq;
+
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 280 + idx * 90;
+
+          const g = ctx.createGain();
+          g.gain.value = idx === 0 ? 0.25 : 0.14;
+          osc.connect(lp);
+          lp.connect(g);
+          g.connect(droneGain);
+          osc.start();
+        });
+        droneGain.connect(panner);
+
+        windSrc.start();
+        fireSrc.start();
+        lfo.start();
+      }
+
+      function bell(panOffset = 0) {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const bellPan = ctx.createStereoPanner();
+        bellPan.pan.value = Math.max(-1, Math.min(1, (panner.pan.value || 0) + panOffset));
+        bellPan.connect(master);
+
+        // Partiels métalliques inspirés d'une cloche d'abbaye
+        [146.83, 293.66, 352.0, 440.0, 587.33].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i % 2 === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+
+          const decay = 5.5 / (1 + i * 0.65);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.18 / (i + 1), now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+          osc.connect(gain);
+          gain.connect(bellPan);
+          osc.start(now);
+          osc.stop(now + decay + 0.1);
+        });
+      }
+
+      return {
+        async toggle() {
+          if (!ctx) init();
+          if (!running) {
+            await ctx.resume();
+            running = true;
+            bellTimer = setInterval(() => {
+              if (Math.random() < 0.45) bell((Math.random() - 0.5) * 0.8);
+            }, 18000);
+          } else {
+            await ctx.suspend();
+            running = false;
+            clearInterval(bellTimer);
+          }
+          return running;
+        },
+        bell,
+        setParams({ wind, fire, drone, space }) {
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          if (wind !== undefined) windGain.gain.setTargetAtTime(wind, t, 0.08);
+          if (fire !== undefined) fireGain.gain.setTargetAtTime(fire, t, 0.08);
+          if (drone !== undefined) droneGain.gain.setTargetAtTime(drone, t, 0.08);
+          if (space !== undefined) panner.pan.setTargetAtTime(space, t, 0.08);
+        }
+      };
+    })();
+
+    const ids = ["wind", "fire", "drone", "space"];
+    const readVals = () => Object.fromEntries(ids.map(id => {
+      const el = document.getElementById(id);
+      const val = parseFloat(el.value);
+      document.getElementById(id + "Val").textContent = val.toFixed(2);
+      return [id, val];
+    }));
+
+    ids.forEach(id => document.getElementById(id).addEventListener("input", () => GA.setParams(readVals())));
+
+    document.getElementById("toggle").addEventListener("click", async (e) => {
+      const active = await GA.toggle();
+      GA.setParams(readVals());
+      e.target.textContent = active ? "Mettre en pause" : "Reprendre l’audio";
+    });
+
+    document.getElementById("bell").addEventListener("click", () => GA.bell(0));
+
+    function applyPreset(vals) {
+      Object.entries(vals).forEach(([k, v]) => { document.getElementById(k).value = v; });
+      GA.setParams(readVals());
+    }
+    document.getElementById("presetCrypt").addEventListener("click", () =>
+      applyPreset({ wind: 0.72, fire: 0.12, drone: 0.45, space: -0.35 })
+    );
+    document.getElementById("presetCamp").addEventListener("click", () =>
+      applyPreset({ wind: 0.25, fire: 0.78, drone: 0.18, space: 0.25 })
+    );
+  </script>
+</body>
+</html>
