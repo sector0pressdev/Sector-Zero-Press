@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ambiance — Sector Zero Press</title>
+  <link rel="icon" type="image/jpeg" href="ressources/logo.jpg" />
+  <style>
+    :root {
+      --bg: #0d141b;
+      --surface: #14202b;
+      --surface-deep: #0b1117;
+      --border: #263645;
+      --text: #eef3f7;
+      --muted: #9fb0bf;
+      --accent: #f0a830;
+      --accent-ink: #0d141b;
+      --badge-bg: #2b1d0b;
+      --badge-ink: #fde6b8;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1b2836, var(--bg));
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
+    }
+    .card {
+      width: min(680px, 95vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 22px 64px rgba(0, 0, 0, .55);
+    }
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .tag {
+      color: var(--accent);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1 { margin: 3px 0 0; font-family: Georgia, serif; font-size: 1.45rem; font-weight: 600; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav a {
+      padding: 6px 11px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: .84rem;
+      font-weight: 600;
+      background: var(--surface-deep);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .nav a:hover { border-color: var(--accent); }
+    p.lead { margin: 0 0 16px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .controls { display: grid; gap: 12px; margin-bottom: 20px; }
+    .row {
+      display: grid;
+      grid-template-columns: 140px 1fr 54px;
+      align-items: center;
+      gap: 12px;
+      font-size: .88rem;
+    }
+    .row span { text-align: right; font-variant-numeric: tabular-nums; color: var(--badge-ink); }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      background: var(--surface-deep);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: .88rem;
+      cursor: pointer;
+    }
+    button:hover, button.active { border-color: var(--accent); }
+    button.active { background: var(--badge-bg); color: var(--badge-ink); }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .foot {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    code {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--badge-ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="head">
+      <div>
+        <div class="tag">Sector Zero Press // Couche Ambiance</div>
+        <h1>Ambiance Générative</h1>
+      </div>
+      <nav class="nav" aria-label="Navigation">
+        <a href="index.html">Jeux</a>
+        <a href="audio.html">Archive Audio</a>
+        <a href="synopsis-ga-tfv.html">Synopsis</a>
+      </nav>
+    </div>
+
+    <p class="lead">
+      Lit continu sans dépendance externe : vent de pierre, pluie sur ardoise, foyer et bourdon modal en Ré dorien
+      (<code>73,42 Hz</code>).
+    </p>
+
+    <div class="presets" role="group" aria-label="Presets">
+      <button type="button" data-preset="crypte" class="active">Crypte</button>
+      <button type="button" data-preset="averse">Averse &amp; Cloître</button>
+      <button type="button" data-preset="bivouac">Bivouac</button>
+      <button type="button" data-preset="nuit">Veille haute</button>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <label for="wind">Vent de pierre</label>
+        <input id="wind" type="range" min="0" max="1" step="0.01" value="0.65" />
+        <span id="windVal">0.65</span>
+      </div>
+      <div class="row">
+        <label for="rain">Pluie / scriptorium</label>
+        <input id="rain" type="range" min="0" max="1" step="0.01" value="0.25" />
+        <span id="rainVal">0.25</span>
+      </div>
+      <div class="row">
+        <label for="fire">Foyer / braises</label>
+        <input id="fire" type="range" min="0" max="1" step="0.01" value="0.20" />
+        <span id="fireVal">0.20</span>
+      </div>
+      <div class="row">
+        <label for="drone">Bourdon Ré dorien</label>
+        <input id="drone" type="range" min="0" max="1" step="0.01" value="0.45" />
+        <span id="droneVal">0.45</span>
+      </div>
+      <div class="row">
+        <label for="space">Espace (L/R)</label>
+        <input id="space" type="range" min="-1" max="1" step="0.01" value="-0.20" />
+        <span id="spaceVal">-0.20</span>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button type="button" class="primary" id="toggleBtn">Démarrer</button>
+      <button type="button" id="bellBtn">Cloche d'office</button>
+      <button type="button" id="chimeBtn">Carillon</button>
+    </div>
+
+    <div class="foot">
+      <span id="status">En attente</span>
+      <span>Modules liés : <code>tarsi.html</code> · <code>tarik.html</code> · <code>tarva.html</code></span>
+    </div>
+  </main>
+
+  <script>
+    const PRESETS = {
+      crypte:  { wind: 0.65, rain: 0.25, fire: 0.20, drone: 0.45, space: -0.20 },
+      averse:  { wind: 0.42, rain: 0.88, fire: 0.08, drone: 0.35, space: -0.35 },
+      bivouac: { wind: 0.22, rain: 0.05, fire: 0.82, drone: 0.25, space:  0.25 },
+      nuit:    { wind: 0.35, rain: 0.15, fire: 0.12, drone: 0.68, space:  0.00 }
+    };
+
+    const state = { ...PRESETS.crypte };
+    let ctx = null;
+    let running = false;
+    let windGain, rainGain, fireGain, droneGain, panner, masterGain;
+
+    function makeNoiseBuffer(audioCtx, seconds = 4) {
+      const len = Math.floor(audioCtx.sampleRate * seconds);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        data[i] = (last + 0.03 * w) / 1.03;
+        last = data[i];
+        data[i] *= 2.6;
+      }
+      return buf;
+    }
+
+    function applyParams() {
+      if (!ctx || !running) return;
+      const t = ctx.currentTime;
+      windGain.gain.setTargetAtTime(state.wind * 0.34, t, 0.08);
+      rainGain.gain.setTargetAtTime(state.rain * 0.26, t, 0.08);
+      fireGain.gain.setTargetAtTime(state.fire * 0.28, t, 0.08);
+      droneGain.gain.setTargetAtTime(state.drone * 0.22, t, 0.08);
+      if (panner) panner.pan.setTargetAtTime(state.space, t, 0.08);
+    }
+
+    function syncUI(activePreset = null) {
+      for (const k of ["wind", "rain", "fire", "drone", "space"]) {
+        document.getElementById(k).value = state[k];
+        document.getElementById(k + "Val").textContent = Number(state[k]).toFixed(2);
+      }
+      if (activePreset) {
+        document.querySelectorAll("[data-preset]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.preset === activePreset);
+        });
+      }
+      applyParams();
+    }
+
+    function initAudio() {
+      if (ctx) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      ctx = new AudioCtx();
+
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.72;
+
+      if (ctx.createStereoPanner) {
+        panner = ctx.createStereoPanner();
+        panner.pan.value = state.space;
+        panner.connect(masterGain);
+        masterGain.connect(ctx.destination);
+      } else {
+        masterGain.connect(ctx.destination);
+      }
+
+      const target = panner || masterGain;
+      const noise = makeNoiseBuffer(ctx, 4);
+
+      const windSrc = ctx.createBufferSource();
+      windSrc.buffer = noise;
+      windSrc.loop = true;
+      const windFilter = ctx.createBiquadFilter();
+      windFilter.type = "bandpass";
+      windFilter.frequency.value = 390;
+      windFilter.Q.value = 1.7;
+      windGain = ctx.createGain();
+      windSrc.connect(windFilter);
+      windFilter.connect(windGain);
+      windGain.connect(target);
+      windSrc.start();
+
+      const rainSrc = ctx.createBufferSource();
+      rainSrc.buffer = noise;
+      rainSrc.loop = true;
+      const rainFilter = ctx.createBiquadFilter();
+      rainFilter.type = "highpass";
+      rainFilter.frequency.value = 2200;
+      rainGain = ctx.createGain();
+      rainSrc.connect(rainFilter);
+      rainFilter.connect(rainGain);
+      rainGain.connect(target);
+      rainSrc.start();
+
+      const fireSrc = ctx.createBufferSource();
+      fireSrc.buffer = noise;
+      fireSrc.loop = true;
+      const fireFilter = ctx.createBiquadFilter();
+      fireFilter.type = "bandpass";
+      fireFilter.frequency.value = 1050;
+      fireFilter.Q.value = 0.9;
+      fireGain = ctx.createGain();
+      fireSrc.connect(fireFilter);
+      fireFilter.connect(fireGain);
+      fireGain.connect(target);
+      fireSrc.start();
+
+      droneGain = ctx.createGain();
+      droneGain.connect(target);
+      [73.42, 110.0, 146.83].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = i === 0 ? "sawtooth" : "triangle";
+        osc.frequency.value = freq;
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 320;
+        const g = ctx.createGain();
+        g.gain.value = i === 0 ? 0.5 : 0.25;
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(droneGain);
+        osc.start();
+      });
+    }
+
+    function playToneSet(freqs, decay) {
+      initAudio();
+      if (ctx.state === "suspended") ctx.resume();
+      const now = ctx.currentTime;
+      const target = panner || masterGain;
+      freqs.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.11 / (i + 1), now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + decay - i * 0.35);
+        osc.connect(gain);
+        gain.connect(target);
+        osc.start(now);
+        osc.stop(now + decay + 0.1);
+      });
+    }
+
+    document.getElementById("toggleBtn").addEventListener("click", async () => {
+      initAudio();
+      if (!running) {
+        await ctx.resume();
+        running = true;
+        applyParams();
+        document.getElementById("toggleBtn").textContent = "Arrêter";
+        document.getElementById("status").textContent = "Lecture active";
+      } else {
+        await ctx.suspend();
+        running = false;
+        document.getElementById("toggleBtn").textContent = "Démarrer";
+        document.getElementById("status").textContent = "En pause";
+      }
+    });
+
+    document.getElementById("bellBtn").addEventListener("click", () => {
+      playToneSet([293.66, 440.0, 587.33, 880.0], 3.8);
+      document.getElementById("status").textContent = "Cloche d'office déclenchée";
+    });
+
+    document.getElementById("chimeBtn").addEventListener("click", () => {
+      playToneSet([587.33, 783.99, 1046.5], 2.2);
+      document.getElementById("status").textContent = "Carillon déclenché";
+    });
+
+    ["wind", "rain", "fire", "drone", "space"].forEach((k) => {
+      document.getElementById(k).addEventListener("input", (e) => {
+        state[k] = Number(e.target.value);
+        document.getElementById(k + "Val").textContent = state[k].toFixed(2);
+        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
+        applyParams();
+      });
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset;
+        Object.assign(state, PRESETS[key]);
+        syncUI(key);
+        document.getElementById("status").textContent = `Preset ${key} actif`;
+      });
+    });
+
+    syncUI("crypte");
+  </script>
+</body>
+</html>
