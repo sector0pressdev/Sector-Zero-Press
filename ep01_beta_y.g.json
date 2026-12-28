@@ -1,0 +1,220 @@
+{
+  "schema": "BETA-Y-G-1.0",
+  "envelope": "Beta-Y",
+  "format": "G",
+  "replacesRawAudio": true,
+  "project": "Les Strates du Gué de Saône",
+  "label": "Sector Zero Press / MET-AII",
+  "targetRepoPath": "audio/ep01_beta_y.g.json",
+  "security": {
+    "hashAlgorithm": "SHA-256",
+    "payloadSha256": "74f556e5b825ff4dec2b0ae058b51082cba0dd776dcce225c615013fb8258630",
+    "chainHeadSha256": "00daf012798a1e66f560ebf522b9edfa0b078d978e5676938f2e60a84e26d413",
+    "playbackPolicy": {
+      "requireClientIntegrityCheck": true,
+      "allowUnverifiedRawAudio": false,
+      "clockCompare": [
+        "AudioContext.currentTime",
+        "performance.now()"
+      ],
+      "maxClockDriftMs": 25.0,
+      "seekGuardEnvelopeSec": 0.04
+    }
+  },
+  "payload": {
+    "episode": 1,
+    "title": "Le Gué des Bornes",
+    "durationSec": 720,
+    "sampleRateHz": 48000,
+    "segments": [
+      {
+        "id": "intro",
+        "label": "Ouverture",
+        "start": 0,
+        "end": 75,
+        "gain": 0.25
+      },
+      {
+        "id": "act1",
+        "label": "Acte I — Entrée",
+        "start": 75,
+        "end": 270,
+        "gain": 0.3
+      },
+      {
+        "id": "act2",
+        "label": "Acte II — Friction",
+        "start": 270,
+        "end": 510,
+        "gain": 0.32
+      },
+      {
+        "id": "act3",
+        "label": "Acte III — Bascule",
+        "start": 510,
+        "end": 645,
+        "gain": 0.22
+      },
+      {
+        "id": "outro",
+        "label": "Clôture & fondu",
+        "start": 645,
+        "end": 720,
+        "gain": 0.2,
+        "fadeOutSec": 20
+      }
+    ],
+    "cues": [
+      {
+        "t": 0,
+        "id": "AMB_VENT_VALLEE",
+        "type": "ambience",
+        "gain": 0.25,
+        "pan": 0.0
+      },
+      {
+        "t": 28,
+        "id": "SFX_CORBEAU_01",
+        "type": "animal_sfx",
+        "gain": 0.45,
+        "pan": -0.4
+      },
+      {
+        "t": 80,
+        "id": "VOX_ENFANT_TOBIAS",
+        "type": "dialogue",
+        "voice": "ENF_TOBIAS",
+        "gain": 0.85,
+        "pan": -0.15
+      },
+      {
+        "t": 92,
+        "id": "SFX_CHIEN_LOIN",
+        "type": "animal_sfx",
+        "gain": 0.15,
+        "pan": 0.55
+      },
+      {
+        "t": 165,
+        "id": "VOX_MASC_HUGUES",
+        "type": "dialogue",
+        "voice": "MASC_HUGUES",
+        "gain": 0.9,
+        "pan": 0.1
+      },
+      {
+        "t": 290,
+        "id": "VOX_FEM_ALIX",
+        "type": "dialogue",
+        "voice": "FEM_ALIX",
+        "gain": 0.9,
+        "pan": -0.05
+      },
+      {
+        "t": 400,
+        "id": "VOX_ENFANT_MIREILLE",
+        "type": "dialogue",
+        "voice": "ENF_MIREILLE",
+        "gain": 0.85,
+        "pan": 0.25
+      },
+      {
+        "t": 425,
+        "id": "SFX_CHEVAUX_TROT",
+        "type": "animal_sfx",
+        "gain": 0.5,
+        "panStart": -0.85,
+        "panEnd": 0.85,
+        "dur": 18
+      },
+      {
+        "t": 570,
+        "id": "AMB_EAU_GUE",
+        "type": "ambience",
+        "gain": 0.35,
+        "pan": 0.0
+      },
+      {
+        "t": 665,
+        "id": "SFX_CHOUETTE_01",
+        "type": "animal_sfx",
+        "gain": 0.4,
+        "pan": 0.35
+      },
+      {
+        "t": 700,
+        "id": "MASTER_FADEOUT",
+        "type": "control",
+        "dur": 20
+      }
+    ]
+  },
+  "cueChain": [
+    {
+      "index": 0,
+      "t": 0,
+      "id": "AMB_VENT_VALLEE",
+      "chainSha256": "2afc16b952b6be827945d115ea0a50558bd2c6d7b278e08dbefae136a9f58ca4"
+    },
+    {
+      "index": 1,
+      "t": 28,
+      "id": "SFX_CORBEAU_01",
+      "chainSha256": "3c2f56ad6a9424bad6e7d7cbf2fd67590ef3e858fdaaf1b67b0601398c16c77f"
+    },
+    {
+      "index": 2,
+      "t": 80,
+      "id": "VOX_ENFANT_TOBIAS",
+      "chainSha256": "7f985f0549511a3933259bc2659c834da5305ca983f4e02c426284b92ac48687"
+    },
+    {
+      "index": 3,
+      "t": 92,
+      "id": "SFX_CHIEN_LOIN",
+      "chainSha256": "7ba3b19ee5692e60f5e562ef0fc559684c9ade23ef9d9a4d099f04e4455abca7"
+    },
+    {
+      "index": 4,
+      "t": 165,
+      "id": "VOX_MASC_HUGUES",
+      "chainSha256": "313f450b950b0f13e83246299554fe81e8ee6f43ad103572a4980b601598c505"
+    },
+    {
+      "index": 5,
+      "t": 290,
+      "id": "VOX_FEM_ALIX",
+      "chainSha256": "a931673e20392b3a750c491f1c527312d0f42a85578a08d60372aa8ff6d469d2"
+    },
+    {
+      "index": 6,
+      "t": 400,
+      "id": "VOX_ENFANT_MIREILLE",
+      "chainSha256": "ad6b0c55ea616d49e848aa6bb83f4974ebc10ef075a1259f4379ad2bc1243b0d"
+    },
+    {
+      "index": 7,
+      "t": 425,
+      "id": "SFX_CHEVAUX_TROT",
+      "chainSha256": "27ae733bb8b49ba28abfde4a5e861570d3feb877d9ea2574977d515b929da5b0"
+    },
+    {
+      "index": 8,
+      "t": 570,
+      "id": "AMB_EAU_GUE",
+      "chainSha256": "f5ea1eaf3aec1a1e6b992a07c494ce27d445781cb8fa0c75e57100c12f00e542"
+    },
+    {
+      "index": 9,
+      "t": 665,
+      "id": "SFX_CHOUETTE_01",
+      "chainSha256": "f4448ef6e743b64d04a37ed616c759424cce1825e14881e3353134e14fe25ea6"
+    },
+    {
+      "index": 10,
+      "t": 700,
+      "id": "MASTER_FADEOUT",
+      "chainSha256": "00daf012798a1e66f560ebf522b9edfa0b078d978e5676938f2e60a84e26d413"
+    }
+  ]
+}
