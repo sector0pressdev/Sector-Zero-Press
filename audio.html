@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive Audio — Sector Zero Press</title>
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --panel: #151210;
+      --ink: #efe6d8;
+      --muted: #a49482;
+      --accent: #c49248;
+      --border: #2c241d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: radial-gradient(circle at top, #221a14, var(--bg));
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .kicker {
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h1 { margin: 4px 0 0; font-family: Georgia, serif; font-size: 1.75rem; font-weight: 600; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav a, button {
+      background: #1f1a16;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.active, button.primary {
+      background: var(--accent);
+      color: #14100a;
+      border-color: var(--accent);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: .78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .title { margin: 4px 0 0; font-family: Georgia, serif; font-size: 1.12rem; }
+    .file { font-size: .8rem; color: var(--accent); }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: .75rem;
+      color: var(--muted);
+    }
+    .chip {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: rgba(0, 0, 0, .25);
+    }
+    .actions { display: flex; gap: 8px; }
+    .stage {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    iframe {
+      width: 100%;
+      height: 620px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #09090b;
+    }
+    .err { color: #e28a7a; font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">Sector Zero Press // Archive Audio</div>
+        <h1 id="archiveTitle">La Veille des Strates</h1>
+      </div>
+      <nav class="nav">
+        <a href="./index.html">Vitrine</a>
+        <a href="./synopsis-ga-tfv.html">Synopsis</a>
+        <a href="./manifest.json">manifest.json</a>
+      </nav>
+    </header>
+
+    <div class="filters" id="filters">
+      <button class="active" data-cat="all">Tous</button>
+      <button data-cat="GA">GA</button>
+      <button data-cat="lega">Léga</button>
+      <button data-cat="sacred">Sacré</button>
+      <button data-cat="TFV">TFV</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <section class="stage" aria-label="Lecteur de module">
+      <div class="stage-bar">
+        <strong id="stageLabel">Aucun module chargé</strong>
+        <a id="stageDirect" href="./synopsis-ga-tfv.html" target="_blank" rel="noopener">Ouvrir en plein écran</a>
+      </div>
+      <iframe id="stageFrame" src="./synopsis-ga-tfv.html" title="Lecteur GA / TFV"></iframe>
+    </section>
+  </div>
+
+  <script>
+    let modules = [];
+    let currentCat = "all";
+
+    function fmtDuration(sec) {
+      if (!sec) return "Boucle libre";
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function loadInStage(mod) {
+      document.getElementById("stageFrame").src = `./${mod.file}`;
+      document.getElementById("stageLabel").textContent = `${mod.code} — ${mod.title} (${mod.file})`;
+      const link = document.getElementById("stageDirect");
+      link.href = `./${mod.file}`;
+      document.querySelector(".stage").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      const list = currentCat === "all"
+        ? modules
+        : modules.filter(m => m.category === currentCat);
+
+      grid.innerHTML = "";
+      list.forEach(mod => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const presetKeys = Object.keys(mod.presets || {});
+        const chips = presetKeys.slice(0, 3).map(k => `<span class="chip">${k}</span>`).join("");
+
+        card.innerHTML = `
+          <div>
+            <div class="meta">
+              <span>${mod.code} · ${mod.category}</span>
+              <span>${fmtDuration(mod.durationSeconds)}</span>
+            </div>
+            <h2 class="title">${mod.title}</h2>
+            <div class="file">./${mod.file}</div>
+            <div class="presets" style="margin-top:8px">${chips}</div>
+          </div>
+          <div class="actions">
+            <button class="primary" type="button">Charger</button>
+            <a href="./${mod.file}" target="_blank" rel="noopener">Onglet</a>
+          </div>
+        `;
+
+        card.querySelector("button").addEventListener("click", () => loadInStage(mod));
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      currentCat = btn.dataset.cat;
+      document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    fetch("./manifest.json")
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then(data => {
+        if (data.title) document.getElementById("archiveTitle").textContent = data.title;
+        modules = Array.isArray(data.modules) ? data.modules : [];
+        render();
+      })
+      .catch(err => {
+        document.getElementById("grid").innerHTML =
+          `<p class="err">Impossible de charger <code>./manifest.json</code> (${err.message}).</p>`;
+      });
+  </script>
+</body>
+</html>
