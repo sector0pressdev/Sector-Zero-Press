@@ -159,6 +159,7 @@
       </div>
       <nav class="nav">
         <a href="./index.html">Vitrine</a>
+        <a href="./ambiance.html">Ambiance</a>
         <a href="./synopsis-ga-tfv.html">Synopsis</a>
         <a href="./manifest.json">manifest.json</a>
       </nav>
@@ -340,11 +341,11 @@
         const canonStr = JSON.stringify(canonicalize(betaY.payload));
         const actual = await sha256Hex(canonStr);
 
-        if (expected && actual !== expected) {
+        if (!expected || actual !== expected) {
           verified = false;
-          badge.textContent = "Intégrité : ÉCHEC SHA-256";
+          badge.textContent = !expected ? "Intégrité : empreinte absente" : "Intégrité : ÉCHEC SHA-256";
           badge.className = "chip status-err";
-          document.getElementById("gaCueBox").textContent = "Lecture bloquée : empreinte Beta-Y (G) invalide.";
+          document.getElementById("gaCueBox").textContent = "Lecture bloquée : empreinte Beta-Y (G) invalide ou absente.";
           return false;
         }
         verified = true;
@@ -455,6 +456,7 @@
       if (!verified && !(await verifyBetaY())) return;
       ensureCtx();
       if (ctx.state === "suspended") await ctx.resume();
+      if (rafId) cancelAnimationFrame(rafId);
       playing = true;
       audioStart = ctx.currentTime;
       perfStart = performance.now();
@@ -474,6 +476,7 @@
       if (!verified && !(await verifyBetaY())) return;
       ensureCtx();
       if (ctx.state === "suspended") await ctx.resume();
+      if (rafId) cancelAnimationFrame(rafId);
       const dur = betaY?.payload?.durationSec || 720;
       offsetSec = Math.max(0, Math.min(dur, sec));
       const tags = ttagDoc?.ttags || [];
@@ -491,7 +494,7 @@
     document.getElementById("gaSeek85").addEventListener("click", () => seekGA(85));
     document.getElementById("gaSeek570").addEventListener("click", () => seekGA(570));
     document.getElementById("gaSeek700").addEventListener("click", () => seekGA(700));
-    document.getElementById("gaScrubber").addEventListener("input", (e) => seekGA(parseFloat(e.target.value)));
+    document.getElementById("gaScrubber").addEventListener("change", (e) => seekGA(parseFloat(e.target.value)));
   </script>
 </body>
 </html>
