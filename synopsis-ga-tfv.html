@@ -30,14 +30,37 @@
       padding: 32px;
       box-shadow: 0 24px 64px rgba(0,0,0,.65);
     }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
     .kicker {
       font-family: system-ui, sans-serif;
       font-size: .78rem;
       letter-spacing: .12em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 8px;
     }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: system-ui, sans-serif;
+      font-size: .84rem;
+    }
+    .nav a {
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.28);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .nav a:hover { border-color: var(--accent); color: #f3dfb8; }
     h1 { margin: 0 0 8px; font-size: 1.8rem; font-weight: 600; }
     .subtitle { color: var(--muted); margin: 0 0 24px; font-style: italic; }
     h2 {
@@ -60,6 +83,13 @@
       vertical-align: top;
     }
     th { color: var(--muted); font-weight: 600; }
+    code {
+      background: rgba(0,0,0,.32);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: #f3dfb8;
+    }
     .note {
       margin-top: 22px;
       padding: 14px 16px;
@@ -71,7 +101,15 @@
 </head>
 <body>
   <main>
-    <div class="kicker">Dossier de conception // Sector Zero Press — Archive Audio</div>
+    <div class="top-bar">
+      <div class="kicker">Dossier de conception // Sector Zero Press — Archive Audio</div>
+      <nav class="nav" aria-label="Navigation">
+        <a href="./index.html">Vitrine</a>
+        <a href="./audio.html">Archive Audio</a>
+        <a href="./ambiance.html">Ambiance</a>
+        <a href="./manifest.json">manifest.json</a>
+      </nav>
+    </div>
     <h1>La Veille des Strates</h1>
     <p class="subtitle">Synopsis du cycle génératif (GA) et formantique (TFV) — Formats autonomes 03:00</p>
 
@@ -120,7 +158,7 @@
       </tbody>
     </table>
 
-    <h2>Catalogue des modules générés</h2>
+    <h2>Catalogue des modules indexés</h2>
     <table>
       <thead>
         <tr>
@@ -132,30 +170,36 @@
       <tbody>
         <tr>
           <td>GA #01–#03</td>
-          <td><code>medieval-ga-audio.html</code>, <code>taverne-ga-audio.html</code>, <code>scriptorium-cloitr-ga-audio.html</code></td>
-          <td>Ambiances génératives modulaires (crypte, taverne, cloître)</td>
+          <td><code>tarsi.html</code>, <code>tarva.html</code>, <code>tarik.html</code></td>
+          <td>Ambiances génératives modulaires (scriptorium &amp; remparts, taverne, cloître sous la pluie)</td>
         </tr>
         <tr>
           <td>GA #04–#05</td>
-          <td><code>chronique-ga-audio.html</code>, <code>chronique-3min-ga-audio.html</code></td>
+          <td><code>tarqa.html</code>, <code>tarba.html</code></td>
           <td>Chronique narrative interactive et minutée sur 3:00</td>
         </tr>
         <tr>
           <td>GA #06–#09</td>
-          <td><code>chronique-3min-lega-ga-audio.html</code>, antiennes sacrées, Variantes A (Ré) &amp; B (La)</td>
-          <td>Miroir <em>léga</em>, formules latines/grecques + glose, axes modaux</td>
+          <td><code>tarsd.html</code>, <code>tarsa.html</code>, <code>targs.html</code>, <code>tarki.html</code></td>
+          <td>Miroir <em>léga</em>, paroles sacrées, Variantes A (Ré) &amp; B (La)</td>
         </tr>
         <tr>
           <td>TFV #01–#02</td>
-          <td><code>tfv-audio-medieval.html</code>, <code>tfv-3min-chronique-audio.html</code></td>
+          <td><code>tfviy.html</code>, <code>tfvau.html</code></td>
           <td>Synthèse formantale A·O·U·I en temps réel et sur 3:00</td>
+        </tr>
+        <tr>
+          <td>EP #01</td>
+          <td><code>audio.html</code> + <code>audio/</code></td>
+          <td><em>Le Gué des Bornes</em> (720 s, enveloppe Beta-Y / G &amp; TTAG)</td>
         </tr>
       </tbody>
     </table>
 
     <div class="note">
       <strong>Usage éditorial :</strong> chaque fichier reste zéro-dépendance (HTML5, Web Audio API, <code>speechSynthesis</code>)
-      pour un lancement local, un intégrateur de fanzine ou un habillage de chapitre.
+      pour un lancement local, un intégrateur de fanzine ou un habillage de chapitre. L'index canonique est maintenu dans
+      <code>manifest.json</code>.
     </div>
   </main>
 </body>
