@@ -1,0 +1,18 @@
+{
+  "schema": "GA-TEST-PROFILE-1.0",
+  "profileId": "ga_prof_gue_saone_ep01_48k",
+  "label": "Sector Zero Press / MET-AII",
+  "durationSec": 720,
+  "sampleRateHz": 48000,
+  "clockCompare": [
+    "AudioContext.currentTime",
+    "performance.now()"
+  ],
+  "maxAcceptableDriftMs": 25.0,
+  "seekTestsSec": [
+    85,
+    570,
+    700
+  ],
+  "fadeOutTailSec": 20
+}
