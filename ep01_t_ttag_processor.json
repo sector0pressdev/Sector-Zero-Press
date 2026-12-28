@@ -1,0 +1,233 @@
+{
+  "schema": "T-TTAG-PROCESSOR-1.0",
+  "format": "T",
+  "label": "Sector Zero Press / MET-AII",
+  "project": "Les Strates du Gué de Saône",
+  "episode": 1,
+  "title": "Le Gué des Bornes",
+  "sourceManifest": "audio/ep01_le_gue_des_bornes_ga.json",
+  "sourceEnvelope": "audio/ep01_beta_y.g.json",
+  "durationSec": 720,
+  "sampleRateHz": 48000,
+  "processingRules": {
+    "sortBy": "timeSec",
+    "deduplicateBy": "sourceCueId",
+    "clockReference": [
+      "AudioContext.currentTime",
+      "performance.now()"
+    ],
+    "maxClockDriftMs": 25.0,
+    "seekEnvelopeGuardSec": 0.04,
+    "channelRouting": {
+      "TTAG_AMB": "bus_ambience",
+      "TTAG_SFX_BIO": "bus_animal_panner",
+      "TTAG_VOX": "bus_dialogue_dry",
+      "TTAG_CTRL": "bus_master_fade"
+    }
+  },
+  "ttagCount": 11,
+  "ttagHeadSha256": "ff47bc1ffe131dfff130409b6aa1cc1550393452aba616f1d48566b8d8fc919a",
+  "ttags": [
+    {
+      "ttagId": "TTAG-000",
+      "timeSec": 0,
+      "timecode": "00:00",
+      "sourceCueId": "AMB_VENT_VALLEE",
+      "channel": "TTAG_AMB",
+      "voice": null,
+      "durationSec": null,
+      "panMode": "static",
+      "pan": 0.0,
+      "envelope": {
+        "attackSec": 0.08,
+        "releaseSec": 0.04,
+        "gain": 0.25
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "1af98d7463b237802eb2d23592c7c663f6007ab7312bbb4f5265217fe5c76b4d"
+    },
+    {
+      "ttagId": "TTAG-001",
+      "timeSec": 28,
+      "timecode": "00:28",
+      "sourceCueId": "SFX_CORBEAU_01",
+      "channel": "TTAG_SFX_BIO",
+      "voice": null,
+      "durationSec": null,
+      "panMode": "static",
+      "pan": -0.4,
+      "envelope": {
+        "attackSec": 0.08,
+        "releaseSec": 0.04,
+        "gain": 0.45
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "f9d1a2ad289e9cbea55a36730da83bfa812ebceaba8224e9ff162f0afaf6b101"
+    },
+    {
+      "ttagId": "TTAG-002",
+      "timeSec": 80,
+      "timecode": "01:20",
+      "sourceCueId": "VOX_ENFANT_TOBIAS",
+      "channel": "TTAG_VOX",
+      "voice": "ENF_TOBIAS",
+      "durationSec": null,
+      "panMode": "static",
+      "pan": -0.15,
+      "envelope": {
+        "attackSec": 0.04,
+        "releaseSec": 0.04,
+        "gain": 0.85
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "a54d01748f004d083f75509fa6ad54a2adb240e10ff5c3b8849d0bc748baf9db"
+    },
+    {
+      "ttagId": "TTAG-003",
+      "timeSec": 92,
+      "timecode": "01:32",
+      "sourceCueId": "SFX_CHIEN_LOIN",
+      "channel": "TTAG_SFX_BIO",
+      "voice": null,
+      "durationSec": null,
+      "panMode": "static",
+      "pan": 0.55,
+      "envelope": {
+        "attackSec": 0.08,
+        "releaseSec": 0.04,
+        "gain": 0.15
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "82eb55c12f5792d75e8306883455375aef088d71ef021915a50d8ffbfda60413"
+    },
+    {
+      "ttagId": "TTAG-004",
+      "timeSec": 165,
+      "timecode": "02:45",
+      "sourceCueId": "VOX_MASC_HUGUES",
+      "channel": "TTAG_VOX",
+      "voice": "MASC_HUGUES",
+      "durationSec": null,
+      "panMode": "static",
+      "pan": 0.1,
+      "envelope": {
+        "attackSec": 0.04,
+        "releaseSec": 0.04,
+        "gain": 0.9
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "1e2d809a09e09997b6e1663824a9b6c4442690325fb54f31332836c478efef24"
+    },
+    {
+      "ttagId": "TTAG-005",
+      "timeSec": 290,
+      "timecode": "04:50",
+      "sourceCueId": "VOX_FEM_ALIX",
+      "channel": "TTAG_VOX",
+      "voice": "FEM_ALIX",
+      "durationSec": null,
+      "panMode": "static",
+      "pan": -0.05,
+      "envelope": {
+        "attackSec": 0.04,
+        "releaseSec": 0.04,
+        "gain": 0.9
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "48b603b8c90c72eed25aa7af6845945a5c6737050b500e6bba7c6a79f57cc53e"
+    },
+    {
+      "ttagId": "TTAG-006",
+      "timeSec": 400,
+      "timecode": "06:40",
+      "sourceCueId": "VOX_ENFANT_MIREILLE",
+      "channel": "TTAG_VOX",
+      "voice": "ENF_MIREILLE",
+      "durationSec": null,
+      "panMode": "static",
+      "pan": 0.25,
+      "envelope": {
+        "attackSec": 0.04,
+        "releaseSec": 0.04,
+        "gain": 0.85
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "da7894d9ad42447d451b67a03213e261eb02b1cff4955a3e735aed07a345add6"
+    },
+    {
+      "ttagId": "TTAG-007",
+      "timeSec": 425,
+      "timecode": "07:05",
+      "sourceCueId": "SFX_CHEVAUX_TROT",
+      "channel": "TTAG_SFX_BIO",
+      "voice": null,
+      "durationSec": 18,
+      "panMode": "dynamic",
+      "pan": {
+        "start": -0.85,
+        "end": 0.85
+      },
+      "envelope": {
+        "attackSec": 0.08,
+        "releaseSec": 0.04,
+        "gain": 0.5
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "78b686cf4df1e3f1a911716d945b0ca9c908cac29dec427542f26f848e247cb6"
+    },
+    {
+      "ttagId": "TTAG-008",
+      "timeSec": 570,
+      "timecode": "09:30",
+      "sourceCueId": "AMB_EAU_GUE",
+      "channel": "TTAG_AMB",
+      "voice": null,
+      "durationSec": null,
+      "panMode": "static",
+      "pan": 0.0,
+      "envelope": {
+        "attackSec": 0.08,
+        "releaseSec": 0.04,
+        "gain": 0.35
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "201c2425a24d43d8a430a91c3377f5ab933cc8a927a0e8cc2b5fc918e64d3569"
+    },
+    {
+      "ttagId": "TTAG-009",
+      "timeSec": 665,
+      "timecode": "11:05",
+      "sourceCueId": "SFX_CHOUETTE_01",
+      "channel": "TTAG_SFX_BIO",
+      "voice": null,
+      "durationSec": null,
+      "panMode": "static",
+      "pan": 0.35,
+      "envelope": {
+        "attackSec": 0.08,
+        "releaseSec": 0.04,
+        "gain": 0.4
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "5a2711cc8afdeed392abe5a9ecb3fee6456d66a428304c19e548f9657bbaa4b2"
+    },
+    {
+      "ttagId": "TTAG-010",
+      "timeSec": 700,
+      "timecode": "11:40",
+      "sourceCueId": "MASTER_FADEOUT",
+      "channel": "TTAG_CTRL",
+      "voice": null,
+      "durationSec": 20,
+      "panMode": "static",
+      "pan": 0.0,
+      "envelope": {
+        "attackSec": 0.08,
+        "releaseSec": 20.0,
+        "gain": 0.0
+      },
+      "seekGuardSec": 0.04,
+      "sha256": "ff47bc1ffe131dfff130409b6aa1cc1550393452aba616f1d48566b8d8fc919a"
+    }
+  ]
+}
