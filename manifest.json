@@ -1,15 +1,31 @@
 {
-  "schemaVersion": "2.2.1",
+  "schemaVersion": "2.2.2",
   "title": "La Veille des Strates — Cycle GA & TFV",
   "label": "Sector Zero Press",
   "handle": "met-aii",
+  "author": "MET-AII",
+  "location": "France, Rhône",
+  "contact": "sector0press@gmail.com",
   "portal": "https://www.sector0press.com",
   "repository": "sector0pressdev/Sector-Zero-Press",
   "branch": "principal",
   "language": "fr",
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
+  "favicon": "/ressources/faviconsector0press.jpg",
+  "portalRoutes": {
+    "home": "index.html",
+    "library": "bibliointeractive.html",
+    "audio": "audio.html",
+    "ambiance": "ambiance.html",
+    "dsr": "dsr.html",
+    "tools": "outils.html",
+    "articles": "articles.html",
+    "notes": "notes.html",
+    "synopsis": "synopsis-ga-tfv.html"
+  },
   "architecture": {
     "dependencies": "none",
+    "storageModel": "DAT",
     "apis": [
       "HTML5",
       "Web Audio API",
