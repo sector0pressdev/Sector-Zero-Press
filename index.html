@@ -118,7 +118,6 @@
           <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
           <a href="dsr.html">DSR Bureau</a>
           <a href="outils.html">Outils</a>
-          <a href="audio.html">Archive Audio</a>
           <a href="articles.html">Articles &amp; News</a>
           <a href="notes.html">Notes techniques</a>
         </nav>
@@ -236,8 +235,8 @@
           <button type="button" class="btn-copy" id="copy-email-btn">Copier l'adresse e-mail</button>
           <a class="btn-itch" href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">Profil itch.io</a>
           <a class="btn-itch" href="bibliointeractive.html">Bibliothèque interactive</a>
-          <a class="btn-itch" href="audio.html">Archive Audio</a>
           <a class="btn-itch" href="dsr.html">DSR Bureau</a>
+          <a class="btn-itch" href="outils.html">Outils</a>
           <a class="btn-itch" href="https://ko-fi.com/sector0press" target="_blank" rel="noopener noreferrer">Ko-fi</a>
         </div>
 
@@ -292,7 +291,7 @@
 
       <div class="footer-meta">
         <span>Éditeur : Sector Zero Press (MET-AII) — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-        <span><a href="bibliointeractive.html">Bibliothèque</a> · <a href="audio.html">Audio</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
+        <span><a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
       </div>
     </footer>
   </div>
@@ -323,3 +322,163 @@
       cookies: {
         title: "Cookies &amp; embeds tiers",
         html: `
+          <p>Le site n'utilise pas de bandeau publicitaire interne, mais intègre des lecteurs de jeux en <code>&lt;iframe&gt;</code> hébergés par <strong>itch.io</strong> ainsi qu'un widget de soutien flottant <strong>Ko-fi</strong>.</p>
+          <p>La vérification de version (<code>versions.json</code>) utilise un appel réseau sans cookie publicitaire.</p>
+        `
+      }
+    };
+
+    function safeHttpsUrl(url, fallback) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" ? parsed.href : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    async function initItchPatcher() {
+      let manifest;
+      try {
+        const res = await fetch(`${VERSIONS_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        manifest = await res.json();
+      } catch {
+        return;
+      }
+
+      document.querySelectorAll(".game-card[data-game]").forEach((card) => {
+        const key = card.dataset.game;
+        const embedId = card.dataset.embed;
+        const color = card.dataset.color || "333333";
+        const localVersion = card.dataset.localVersion;
+        const remote = manifest && manifest[key];
+        const iframe = card.querySelector("iframe");
+        const bar = card.querySelector(".patch-bar");
+        if (!remote || !iframe || !bar) return;
+
+        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
+        if (remote.version === localVersion) {
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
+          return;
+        }
+
+        const notes = Array.isArray(remote.notes) && remote.notes.length ? ` — ${remote.notes.join(" • ")}` : "";
+        const itchHref = safeHttpsUrl(remote.itchUrl, "https://met-aii.itch.io/");
+
+        bar.hidden = false;
+        bar.innerHTML = `
+          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
+          <button type="button" class="btn-patch">Appliquer le patch</button>
+          <a class="btn-itch" href="${itchHref}" target="_blank" rel="noopener noreferrer">itch.io</a>
+        `;
+        bar.querySelector(".btn-patch").addEventListener("click", () => {
+          card.dataset.localVersion = remote.version;
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
+          if (!remote.mandatory) bar.hidden = true;
+        });
+      });
+    }
+
+    function initContactCard() {
+      const copyBtn = document.getElementById("copy-email-btn");
+      const form = document.getElementById("direct-contact-form");
+      const statusEl = document.getElementById("contact-status");
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(CONTACT_EMAIL);
+            if (statusEl) statusEl.textContent = `Adresse ${CONTACT_EMAIL} copiée.`;
+          } catch {
+            if (statusEl) statusEl.textContent = `Écrivez à ${CONTACT_EMAIL}.`;
+          }
+        });
+      }
+
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (document.getElementById("contact-name")?.value || "").trim();
+        const reply = (document.getElementById("contact-reply")?.value || "").trim();
+        const topic = (document.getElementById("contact-topic")?.value || "Contact").trim();
+        const message = (document.getElementById("contact-message")?.value || "").trim();
+        if (!message) {
+          if (statusEl) statusEl.textContent = "Merci d'écrire un message avant d'ouvrir votre messagerie.";
+          return;
+        }
+        const subject = encodeURIComponent(`[Sector Zero Press] ${topic}`);
+        const bodyLines = [name ? `De : ${name}` : null, reply ? `Réponse : ${reply}` : null, "", message]
+          .filter((line) => line !== null).join("\n");
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+        if (statusEl) statusEl.textContent = `Messagerie ouverte vers ${CONTACT_EMAIL}.`;
+      });
+    }
+
+    function initFooterSignup() {
+      const form = document.getElementById("patch-signup-form");
+      const emailInput = document.getElementById("signup-email");
+      const consentInput = document.getElementById("signup-consent");
+      const statusEl = document.getElementById("signup-status");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim().toLowerCase();
+        if (!email || !emailInput.checkValidity()) {
+          statusEl.textContent = "Veuillez saisir une adresse e-mail valide.";
+          return;
+        }
+        if (!consentInput.checked) {
+          statusEl.textContent = "Cochez la case de consentement pour continuer.";
+          return;
+        }
+        statusEl.textContent = "Envoi en cours...";
+        try {
+          await fetch(form.action, {
+            method: form.method || "POST",
+            mode: "no-cors",
+            body: new URLSearchParams({ email, consent: "Oui", source: "Site sector0press.com" })
+          });
+          statusEl.textContent = "Inscription enregistrée. Un e-mail de confirmation vient de vous être envoyé.";
+          form.reset();
+        } catch {
+          statusEl.textContent = "Envoi impossible pour le moment.";
+        }
+      });
+    }
+
+    function initLegalPanel() {
+      const panel = document.getElementById("legal-panel");
+      if (!panel) return;
+
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = LEGAL_CONTENT[btn.dataset.legal];
+          if (!item) return;
+          panel.hidden = false;
+          panel.innerHTML = `<h3>${item.title}</h3>${item.html}<button type="button" class="legal-close" id="close-legal">Fermer</button>`;
+          panel.querySelector("#close-legal").addEventListener("click", () => { panel.hidden = true; });
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initItchPatcher();
+      initContactCard();
+      initFooterSignup();
+      initLegalPanel();
+    });
+  </script>
+
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('sector0press', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Soutenir',
+      'floating-chat.donateButton.background-color': '#323842',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+</body>
+</html>
