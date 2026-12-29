@@ -1,842 +1,489 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nocturne — Lecteur Podcast</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sector Zero Press — Jeux HTML &amp; Fanzines</title>
+  <link rel="icon" type="image/jpeg" href="/ressources/faviconsector0press.jpg" />
+  <link rel="apple-touch-icon" href="/ressources/faviconsector0press.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sector Zero Press" />
+  <meta property="og:title" content="Sector Zero Press — Jeux HTML &amp; Fanzines" />
+  <meta property="og:description" content="Micro-label et méthode DAT par MET-AII en France, dans le Rhône." />
+  <meta property="og:image" content="https://sector0press.com/ressources/faviconsector0press.jpg" />
   <style>
     :root {
-      --bg: #0f0e11;
-      --surface: #18161c;
-      --surface-hover: #221f28;
-      --border: #2c2834;
-      --text: #ece7e1;
-      --muted: #9b92a3;
-      --accent: #c89f65;
-      --accent-soft: rgba(200, 159, 101, 0.16);
-      --danger: #d96b6b;
-      --radius: 12px;
+      --bg:#0d141b; --surface:#14202b; --surface-deep:#0b1117; --border:#263645;
+      --text:#eef3f7; --muted:#9fb0bf; --accent:#f0a830; --accent-ink:#0d141b;
+      --badge-bg:#2b1d0b; --badge-ink:#fde6b8; --radius:10px;
     }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 88px; }
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:28px; }
+    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .brand-link { text-decoration:none; color:inherit; border-radius:8px; }
+    .brand-link:hover .brand-logo { outline:1px solid var(--accent); }
+    .brand-link:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
+    .brand h1 { margin:3px 0 0; font-size:1.7rem; }
+    .tag { color:var(--accent); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+    header > p { margin:12px 0 0; color:var(--muted); font-size:0.95rem; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 140px;
+    .site-nav, .top-nav { display:flex; flex-wrap:wrap; gap:8px; }
+    .top-nav { margin-top:14px; }
+    .site-nav a {
+      padding:8px 13px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
+      background:var(--surface); color:var(--text); border:1px solid var(--border);
     }
+    .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .site-nav a:hover { border-color:var(--accent); }
+    .top-nav a {
+      padding:6px 11px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;
+      background:var(--surface); color:var(--muted); border:1px solid var(--border);
+    }
+    .top-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .top-nav a:hover { color:var(--text); border-color:var(--accent); }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 14, 17, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .game-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-top:22px; }
+    .game-card.featured { border-color:var(--accent); }
+    .game-card h2 { margin:6px 0 10px; font-size:1.25rem; }
+    .patch-bar {
+      display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+      background:var(--badge-bg); border:1px solid var(--accent); color:var(--badge-ink);
+      padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:0.92rem;
     }
-    .brand {
-      font-family: Georgia, serif;
-      font-size: 1.35rem;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .patch-bar button, .patch-bar a {
+      padding:6px 12px; border-radius:6px; font-weight:600; text-decoration:none; cursor:pointer; border:0;
     }
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    button, .btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-      text-decoration: none;
-    }
-    button:hover, .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-    }
-    button.primary {
-      background: var(--accent);
-      color: #141216;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    button.primary:hover { filter: brightness(1.08); }
-    button.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .btn-patch { background:var(--accent); color:var(--accent-ink); }
+    .btn-itch { background:var(--border); color:var(--text); text-decoration:none; display:inline-flex; align-items:center; padding:7px 12px; border-radius:6px; font-size:0.88rem; font-weight:600; }
+    .btn-itch:hover { background:var(--accent); color:var(--accent-ink); }
+    .embed-wrap { position:relative; width:100%; overflow:hidden; border-radius:8px; background:var(--surface-deep); }
+    .embed-wrap iframe { max-width:100%; display:block; margin:0 auto; }
 
-    main {
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px;
-      flex: 1;
-    }
+    footer { margin-top:44px; padding-top:28px; border-top:1px solid var(--border); color:var(--muted); font-size:0.92rem; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-bottom:20px; }
+    .panel h2 { margin:4px 0 6px; font-size:1.15rem; color:var(--text); }
+    .panel > p { margin:0 0 14px; color:var(--muted); font-size:0.92rem; line-height:1.6; }
+    code { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:0.88em; color:var(--badge-ink); }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-      align-items: center;
-      justify-content: space-between;
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:16px; }
+    .contact-box { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; line-height:1.5; }
+    .contact-box strong { display:block; color:var(--accent); font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+    .contact-box a { color:var(--text); text-decoration:none; font-weight:600; word-break:break-word; }
+    .contact-box a:hover { color:var(--accent); text-decoration:underline; }
+    .contact-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px; }
+    .btn-copy {
+      padding:7px 12px; border-radius:6px; border:1px solid var(--border);
+      background:var(--border); color:var(--text); font-size:0.86rem; font-weight:600; cursor:pointer;
     }
-    .search-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 8px;
-      min-width: 220px;
-      flex: 1;
-      font-size: 0.9rem;
+    .btn-copy:hover { border-color:var(--accent); }
+    .field-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:10px; }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      width:100%; padding:10px 12px; border-radius:6px; border:1px solid var(--border);
+      background:var(--bg); color:var(--text); font-family:inherit; font-size:0.93rem;
     }
-    .search-input:focus { outline: none; border-color: var(--accent); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-size: 0.8rem;
-      padding: 6px 11px;
-      border-radius: 999px;
-    }
+    .contact-form textarea { min-height:92px; resize:vertical; margin-bottom:10px; }
+    .btn-primary { padding:10px 16px; border-radius:6px; border:0; background:var(--accent); color:var(--accent-ink); font-weight:700; cursor:pointer; }
+    .status { margin-top:10px; font-size:0.88rem; color:var(--badge-ink); min-height:1.2em; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 14px;
+    .signup-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .signup-row input[type="email"] {
+      flex:1 1 240px; min-width:0; padding:10px 12px; border-radius:6px;
+      border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:0.95rem;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.15s;
-    }
-    .card:hover { border-color: #463d52; }
-    .card.playing { border-color: var(--accent); }
-    .card-meta {
-      font-size: 0.75rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .card h3 {
-      font-family: Georgia, serif;
-      font-size: 1.05rem;
-      margin: 4px 0 6px;
-      color: var(--text);
-    }
-    .card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.45;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .card-actions { display: flex; gap: 6px; }
+    .consent-label { display:flex; align-items:flex-start; gap:8px; margin-top:10px; font-size:0.82rem; color:var(--muted); cursor:pointer; }
 
-    /* G.T.Y.U. seal */
-    .gtyu-seal {
-      margin: 28px auto 8px;
-      max-width: 960px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: #141218;
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-    .gtyu-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .gtyu-badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(200, 159, 101, 0.16);
-      color: var(--accent);
-      font-size: 0.72rem;
-    }
-    .gtyu-grid {
-      display: grid;
-      gap: 4px;
-      word-break: break-all;
-    }
-    .gtyu-key { color: var(--muted); }
-    .gtyu-foot {
-      margin-top: 10px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    /* Player bar */
-    .player {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #141218;
-      border-top: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 30;
-    }
-    .player-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .now-playing {
-      min-width: 180px;
-      flex: 1;
-    }
-    .now-title {
-      font-family: Georgia, serif;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-    .now-status {
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-top: 2px;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .ambient-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
-    select {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 0.8rem;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .modal h2 { font-family: Georgia, serif; color: var(--accent); font-size: 1.2rem; }
-    .modal label { font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
-    .modal input, .modal textarea, .modal select {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .modal textarea { min-height: 90px; resize: vertical; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .legal-links { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:14px; }
+    .legal-links button { background:none; border:0; padding:0; color:var(--accent); font-size:0.88rem; text-decoration:underline; cursor:pointer; }
+    .legal-box { color:#d7e2ec; font-size:0.88rem; line-height:1.55; }
+    .legal-box h3 { margin:0 0 8px; color:var(--text); font-size:1rem; }
+    .legal-close { margin-top:10px; padding:6px 12px; border-radius:6px; border:0; background:var(--border); color:var(--text); cursor:pointer; font-weight:600; }
+    .footer-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    .footer-meta a { color:var(--accent); text-decoration:none; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">✦ Nocturne</div>
-    <div class="header-actions">
-      <button id="btnTestAudio" title="Vérifier le son et la synthèse vocale">Test audio</button>
-      <label class="btn" style="cursor:pointer;">
-        Importer audio
-        <input id="quickAudioInput" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*" style="display:none;" />
-      </label>
-      <button id="btnAddEpisode" class="primary">+ Ajouter</button>
-    </div>
-  </header>
-
-  <main>
-    <div class="toolbar">
-      <input id="searchInput" class="search-input" type="search" placeholder="Rechercher un épisode ou une thématique..." />
-      <div class="chips" id="categoryChips"></div>
-    </div>
-    <div class="grid" id="episodeGrid"></div>
-
-    <!-- G.T.Y.U. — Sector Zero Press / IABIAM Layer Widget -->
-    <section id="gtyu-seal" class="gtyu-seal" data-gtyu-version="1.0" aria-label="Attestation GTYU">
-      <div class="gtyu-head">
-        <strong>G.T.Y.U. // SECTOR ZERO PRESS</strong>
-        <span id="gtyu-status" class="gtyu-badge">VERIFIED</span>
-      </div>
-      <div class="gtyu-grid">
-        <div><span class="gtyu-key">GAASI :</span> <code>43e3e0c3181afd704bdbc4cbf3bd40050b19a36c51c954bbf2aca1bf0a3cbf25</code></div>
-        <div><span class="gtyu-key">HANSI :</span> <code>4010df7d40ab163233fbc237b69905cd69b431d76bbd6bcbe7be2e497493d2f7</code></div>
-        <div><span class="gtyu-key">GA9A  :</span> <code>b7e5df9c7d436712b45279a6b3b7df64bd40cd5bff5f9a7427dae7159ea06d74</code></div>
-        <div><span class="gtyu-key">GAAU  :</span> <code>116820c22de37827888af2bb8f8fff232cda34910968cb01bc0904d83e068fce</code></div>
-        <div><span class="gtyu-key">GTYU  :</span> <code id="gtyu-digest">computing…</code></div>
-      </div>
-      <div class="gtyu-foot">
-        <button type="button" id="gtyu-copy">Copier GTYU</button>
-        <a class="btn" href="https://www.sector0press.com" rel="noopener noreferrer">sector0press.com</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="player">
-    <div class="player-top">
-      <div class="now-playing">
-        <div class="now-title" id="nowTitle">Aucun épisode sélectionné</div>
-        <div class="now-status" id="nowStatus">Prêt</div>
-      </div>
-
-      <div class="controls">
-        <button id="btnPlayPause" class="primary">Lire</button>
-        <button id="btnStop">Stop</button>
-        <select id="speedSelect" title="Vitesse de lecture">
-          <option value="0.75">0.75x</option>
-          <option value="1" selected>1x</option>
-          <option value="1.25">1.25x</option>
-          <option value="1.5">1.5x</option>
-          <option value="1.75">1.75x</option>
-        </select>
-        <button id="btnAmbient">Ambiance</button>
-        <div class="ambient-box">
-          <span>Vol.</span>
-          <input id="ambientVol" type="range" min="0" max="1" step="0.05" value="0.25" style="width:72px;" />
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <h2>Nouvel épisode</h2>
-      <label>Titre
-        <input id="epTitle" type="text" placeholder="Ex. Chroniques de la brume" />
-      </label>
-      <label>Catégorie
-        <select id="epCategory">
-          <option value="Histoire">Histoire</option>
-          <option value="Littérature">Littérature</option>
-          <option value="Nocturne">Nocturne</option>
-          <option value="Sciences">Sciences</option>
-        </select>
-      </label>
-      <label>Texte / Script (pour synthèse vocale)
-        <textarea id="epScript" placeholder="Saisissez le texte à lire à voix haute..."></textarea>
-      </label>
-      <label>Fichier audio local (optionnel : .mp3, .wav, .ogg, .m4a)
-        <input id="epFile" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*" />
-      </label>
-      <div class="modal-actions">
-        <button id="btnCancelModal">Annuler</button>
-        <button id="btnSaveEpisode" class="primary">Enregistrer</button>
-      </div>
-    </div>
-  </div>
-
-  <audio id="htmlAudio" preload="auto"></audio>
-
-  <script>
-    const defaultEpisodes = [
-      {
-        id: "ep-1",
-        title: "Les bibliothèques silencieuses",
-        category: "Littérature",
-        script: "Dans la pénombre d'une salle de lecture, chaque reliure conserve un écho oublié. Le silence n'y est jamais vide : il respire au rythme des pages tournées.",
-        fav: false
-      },
-      {
-        id: "ep-2",
-        title: "Routes anciennes de la vallée",
-        category: "Histoire",
-        script: "Les voies antiques reliaient les collines aux fleuves. Aujourd'hui encore, le tracé des chemins raconte la persévérance des voyageurs d'autrefois.",
-        fav: false
-      },
-      {
-        id: "ep-3",
-        title: "Carnet d'une nuit claire",
-        category: "Nocturne",
-        script: "Lorsque le bruit de la ville s'éteint, les étoiles dessinent une carte immobile. C'est l'heure propice à l'écoute patiente et aux pensées calmes.",
-        fav: false
-      }
-    ];
-
-    let episodes = JSON.parse(localStorage.getItem("nocturne_episodes") || "null") || defaultEpisodes;
-    let activeCategory = "Toutes";
-    let currentId = null;
-    let isPlaying = false;
-    const synth = window.speechSynthesis || null;
-    let audioCtx = null;
-    let ambientOn = false;
-    let ambientGain = null;
-    let fallbackTimer = null;
-    const htmlAudio = document.getElementById("htmlAudio");
-    const objectUrls = {};
-
-    function saveEpisodes() {
-      const toSave = episodes.map(({ audioUrl, ...rest }) => rest);
-      localStorage.setItem("nocturne_episodes", JSON.stringify(toSave));
-    }
-
-    function ensureAudioCtx() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function playChime() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.18);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.12, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.6);
-    }
-
-    function toggleAmbient() {
-      const btn = document.getElementById("btnAmbient");
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      if (!ambientOn) {
-        const bufferSize = 2 * ctx.sampleRate;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.997 * b0 + white * 0.029;
-          b1 = 0.985 * b1 + white * 0.032;
-          b2 = 0.950 * b2 + white * 0.048;
-          data[i] = (b0 + b1 + b2) * 0.5;
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        noise.loop = true;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.value = 600;
-
-        ambientGain = ctx.createGain();
-        ambientGain.gain.value = parseFloat(document.getElementById("ambientVol").value) * 0.35;
-
-        noise.connect(filter);
-        filter.connect(ambientGain);
-        ambientGain.connect(ctx.destination);
-        noise.start();
-
-        ambientOn = true;
-        window._ambientSource = noise;
-        btn.classList.add("active");
-      } else {
-        if (window._ambientSource) {
-          try { window._ambientSource.stop(); } catch (e) {}
-          window._ambientSource = null;
-        }
-        ambientOn = false;
-        btn.classList.remove("active");
-      }
-    }
-
-    document.getElementById("ambientVol").addEventListener("input", (e) => {
-      if (ambientGain) {
-        ambientGain.gain.value = parseFloat(e.target.value) * 0.35;
-      }
-    });
-
-    function getFrenchVoice() {
-      if (!synth) return null;
-      const voices = synth.getVoices();
-      return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr-fr"))
-          || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr"))
-          || null;
-    }
-
-    function setStatus(msg) {
-      document.getElementById("nowStatus").textContent = msg;
-    }
-
-    function stopAllAudio() {
-      if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; }
-      if (synth) { try { synth.cancel(); } catch (e) {} }
-      htmlAudio.pause();
-      htmlAudio.currentTime = 0;
-      isPlaying = false;
-      document.getElementById("btnPlayPause").textContent = "Lire";
-      setStatus("Arrêté");
-    }
-
-    function playFallbackTone() {
-      const ctx = ensureAudioCtx();
-      if (!ctx) return;
-      setStatus("Audio synthétisé (secours)");
-      const notes = [220, 261.63, 293.66, 329.63];
-      let idx = 0;
-      const step = () => {
-        if (!isPlaying) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(notes[idx % notes.length], now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.85);
-        idx++;
-      };
-      step();
-      fallbackTimer = setInterval(step, 900);
-    }
-
-    function speakText(text) {
-      if (!synth) {
-        playFallbackTone();
-        return;
-      }
-      try {
-        synth.cancel();
-        synth.resume();
-      } catch (e) {}
-
-      const chunks = (text || "").match(/[^.!?]+[.!?]*/g) || [text];
-      let i = 0;
-      const rate = parseFloat(document.getElementById("speedSelect").value) || 1;
-      const voice = getFrenchVoice();
-
-      function nextChunk() {
-        if (!isPlaying) return;
-        if (i >= chunks.length) {
-          isPlaying = false;
-          document.getElementById("btnPlayPause").textContent = "Lire";
-          setStatus("Terminé");
-          render();
-          return;
-        }
-        const u = new SpeechSynthesisUtterance(chunks[i].trim());
-        u.lang = voice ? voice.lang : "fr-FR";
-        if (voice) u.voice = voice;
-        u.rate = rate;
-        u.onstart = () => setStatus("Synthèse vocale active");
-        u.onend = () => { i++; nextChunk(); };
-        u.onerror = () => playFallbackTone();
-        synth.speak(u);
-      }
-      nextChunk();
-    }
-
-    function playEpisode(ep) {
-      ensureAudioCtx();
-      stopAllAudio();
-      currentId = ep.id;
-      isPlaying = true;
-      document.getElementById("nowTitle").textContent = ep.title;
-      document.getElementById("btnPlayPause").textContent = "Pause";
-      render();
-
-      const localUrl = objectUrls[ep.id] || ep.audioUrl;
-      if (localUrl) {
-        htmlAudio.src = localUrl;
-        htmlAudio.playbackRate = parseFloat(document.getElementById("speedSelect").value) || 1;
-        htmlAudio.play()
-          .then(() => setStatus("Fichier audio local"))
-          .catch(() => playFallbackTone());
-      } else {
-        speakText(ep.script || ep.title);
-      }
-    }
-
-    htmlAudio.addEventListener("ended", () => {
-      isPlaying = false;
-      document.getElementById("btnPlayPause").textContent = "Lire";
-      setStatus("Terminé");
-      render();
-    });
-
-    document.getElementById("btnPlayPause").addEventListener("click", () => {
-      ensureAudioCtx();
-      if (!currentId && episodes.length > 0) {
-        playEpisode(episodes[0]);
-        return;
-      }
-      const ep = episodes.find(e => e.id === currentId);
-      if (!ep) return;
-      if (isPlaying) {
-        stopAllAudio();
-        setStatus("En pause");
-        render();
-      } else {
-        playEpisode(ep);
-      }
-    });
-
-    document.getElementById("btnStop").addEventListener("click", () => {
-      stopAllAudio();
-      render();
-    });
-    document.getElementById("btnAmbient").addEventListener("click", toggleAmbient);
-
-    document.getElementById("btnTestAudio").addEventListener("click", () => {
-      ensureAudioCtx();
-      playChime();
-      setStatus("Test audio en cours…");
-      if (synth) {
-        try {
-          synth.cancel();
-          synth.resume();
-          const u = new SpeechSynthesisUtterance("Le son et la synthèse vocale fonctionnent.");
-          const v = getFrenchVoice();
-          u.lang = v ? v.lang : "fr-FR";
-          if (v) u.voice = v;
-          u.onend = () => setStatus("Test audio réussi");
-          synth.speak(u);
-        } catch (e) {
-          setStatus("Carillon joué (synthèse vocale indisponible)");
-        }
-      }
-    });
-
-    document.getElementById("speedSelect").addEventListener("change", () => {
-      htmlAudio.playbackRate = parseFloat(document.getElementById("speedSelect").value) || 1;
-    });
-
-    document.getElementById("quickAudioInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const id = "local-" + Date.now();
-      objectUrls[id] = URL.createObjectURL(file);
-      const ep = {
-        id,
-        title: file.name.replace(/\.[^/.]+$/, ""),
-        category: "Audio local",
-        script: "Fichier audio importé : " + file.name,
-        fav: false
-      };
-      episodes.unshift(ep);
-      saveEpisodes();
-      render();
-      playEpisode(ep);
-      e.target.value = "";
-    });
-
-    // Modal
-    const backdrop = document.getElementById("modalBackdrop");
-    document.getElementById("btnAddEpisode").addEventListener("click", () => backdrop.classList.add("open"));
-    document.getElementById("btnCancelModal").addEventListener("click", () => backdrop.classList.remove("open"));
-    document.getElementById("btnSaveEpisode").addEventListener("click", () => {
-      const title = document.getElementById("epTitle").value.trim() || "Épisode sans titre";
-      const category = document.getElementById("epCategory").value;
-      const script = document.getElementById("epScript").value.trim();
-      const fileInput = document.getElementById("epFile");
-      const id = "ep-" + Date.now();
-      if (fileInput.files && fileInput.files[0]) {
-        objectUrls[id] = URL.createObjectURL(fileInput.files[0]);
-      }
-      episodes.unshift({ id, title, category, script: script || title, fav: false });
-      saveEpisodes();
-      document.getElementById("epTitle").value = "";
-      document.getElementById("epScript").value = "";
-      fileInput.value = "";
-      backdrop.classList.remove("open");
-      render();
-    });
-
-    document.getElementById("searchInput").addEventListener("input", render);
-
-    function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const categories = ["Toutes", "Favoris", ...new Set(episodes.map(e => e.category))];
-      const chipsEl = document.getElementById("categoryChips");
-      chipsEl.innerHTML = "";
-      categories.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "chip" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => { activeCategory = cat; render(); };
-        chipsEl.appendChild(btn);
-      });
-
-      const grid = document.getElementById("episodeGrid");
-      grid.innerHTML = "";
-      const filtered = episodes.filter(ep => {
-        const matchCat = activeCategory === "Toutes"
-          || (activeCategory === "Favoris" && ep.fav)
-          || ep.category === activeCategory;
-        const matchQ = !q || ep.title.toLowerCase().includes(q) || (ep.script || "").toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      filtered.forEach(ep => {
-        const card = document.createElement("div");
-        card.className = "card" + (ep.id === currentId ? " playing" : "");
-        card.innerHTML = `
-          <div>
-            <div class="card-meta">${ep.category}</div>
-            <h3>${ep.title}</h3>
-            <p>${ep.script || ""}</p>
-          </div>
-          <div class="card-footer">
-            <button class="primary btn-play">${ep.id === currentId && isPlaying ? "En lecture" : "Écouter"}</button>
-            <div class="card-actions">
-              <button class="btn-fav" title="Favori">${ep.fav ? "★" : "☆"}</button>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <a class="brand-link" href="index.html" aria-label="Retour à l'accueil Sector Zero Press">
+          <div class="brand">
+            <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
+            <div>
+              <div class="tag">SZ // 00 — Micro-label</div>
+              <h1>Sector Zero Press</h1>
             </div>
           </div>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="index.html" aria-current="page">Jeux</a>
+          <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a href="dsr.html">DSR Bureau</a>
+          <a href="outils.html">Outils</a>
+          <a href="articles.html">Articles &amp; News</a>
+          <a href="notes.html">Notes techniques</a>
+        </nav>
+      </div>
+      <nav class="top-nav" aria-label="Accès rapide">
+        <a href="#jouer-vecteur-orbital">Vecteur Orbital</a>
+        <a href="#jouer-neon-drift">Neon Drift</a>
+        <a href="#jouer-neon-breaker">Néon Breaker</a>
+        <a href="#qui-sommes-nous">Qui sommes-nous ?</a>
+        <a href="#contact-fiche">Contact</a>
+        <a href="#alertes-patchs">Alertes patchs</a>
+      </nav>
+      <p>Jeux de MET-AII pour Sector Zero Press.</p>
+    </header>
+
+    <main>
+      <section id="jouer-vecteur-orbital" class="game-card featured" data-game="vecteur-orbital-09" data-embed="21822966" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-005 // Lecture directe — Nouveau</div>
+        <h2>VECTEUR ORBITAL // 09</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21822966?color=333333"><a href="https://met-aii.itch.io/orbital-vector-09">Play ORBITAL VECTOR // 09 on itch.io</a></iframe>
+        </div>
+      </section>
+
+      <section class="game-card" data-game="ctrl-c-ctrl-s" data-embed="21699491" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-003 // Lecture directe</div>
+        <h2>CTRL+C / CTRL+S : Panique au bureau !</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21699491?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section class="game-card" data-game="attrape-etoiles" data-embed="21630853" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-002 // Lecture directe</div>
+        <h2>Attrape-Étoiles</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21630853?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section id="jouer-neon-drift" class="game-card" data-game="neon-drift" data-embed="21631416" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-001 // Lecture directe</div>
+        <h2>Neon Drift</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="960" height="660"
+            src="https://itch.io/embed-upload/21631416?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section id="jouer-neon-breaker" class="game-card" data-game="neon-breaker" data-embed="21769252" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-004 // Lecture directe</div>
+        <h2>Néon Breaker</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21769252?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section class="panel" id="qui-sommes-nous" aria-labelledby="about-title" style="margin-top:24px;">
+        <div class="tag">SZ // Spécification &amp; Identité</div>
+        <h2 id="about-title">Qui sommes-nous ?</h2>
+        <p>
+          <strong>Sector Zero Press</strong> est une méthode de calcul algorithmique et un micro-label opéré par
+          <strong>MET-AII</strong> en <strong>France, dans le Rhône</strong>. Le système centralise dans un répertoire
+          <code>DAT</code> l'architecture de création (métadonnées, assets, états narratifs et manifestes), afin de
+          générer un code épuré, autonome et une incrémentation continue des jeux et publications.
+        </p>
+        <div class="contact-grid" style="margin-bottom:0;">
+          <div class="contact-box">
+            <strong>Pipeline DAT &amp; Déterminisme</strong>
+            <span>Indexation algorithmique des ressources, séparation logique/données et contrôle de version sans runtime lourd.</span>
+          </div>
+          <div class="contact-box">
+            <strong>Incrémentation &amp; Rendu</strong>
+            <span>Chaîne continue (<code>SZ-00x</code> / <code>DSR</code>), embeds HTML5 isolés, lecture interactive et alertes patchs.</span>
+          </div>
+          <div class="contact-box">
+            <strong>Ancrage &amp; Canal</strong>
+            <span>France — Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <section class="panel" id="contact-fiche" aria-labelledby="contact-title">
+        <div class="tag">SZ // Fiche Contact</div>
+        <h2 id="contact-title">Contacter Sector Zero Press</h2>
+        <p>Retours de playtest, signalement de bug, propositions éditoriales ou expositions.</p>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <strong>Édition &amp; tech</strong>
+            <span>MET-AII — Sector Zero Press</span>
+          </div>
+          <div class="contact-box">
+            <strong>Courriel direct</strong>
+            <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a>
+          </div>
+          <div class="contact-box">
+            <strong>Territoire</strong>
+            <span>France — Rhône</span>
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <button type="button" class="btn-copy" id="copy-email-btn">Copier l'adresse e-mail</button>
+          <a class="btn-itch" href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">Profil itch.io</a>
+          <a class="btn-itch" href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a class="btn-itch" href="dsr.html">DSR Bureau</a>
+          <a class="btn-itch" href="outils.html">Outils</a>
+          <a class="btn-itch" href="https://ko-fi.com/sector0press" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+        </div>
+
+        <form class="contact-form" id="direct-contact-form" novalidate>
+          <div class="field-row">
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Votre nom ou pseudo" aria-label="Votre nom ou pseudo" />
+            <input id="contact-reply" name="reply" type="email" autocomplete="email" placeholder="Votre e-mail de réponse (optionnel)" aria-label="Votre e-mail de réponse" />
+            <select id="contact-topic" name="topic" aria-label="Objet du message">
+              <option value="Playtest / Bug">Playtest / Bug</option>
+              <option value="Fanzine / Édition">Fanzine / Édition</option>
+              <option value="Outils / DSR">Outils / DSR</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <textarea id="contact-message" name="message" required placeholder="Écrivez votre message ici..." aria-label="Message"></textarea>
+          <button type="submit" class="btn-primary">Composer l'e-mail</button>
+          <div class="status" id="contact-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel" id="alertes-patchs" aria-labelledby="patchs-title">
+        <div class="tag">SZ // Alertes Patchs</div>
+        <h2 id="patchs-title">Recevoir les notes de mise à jour</h2>
+        <p>Un e-mail uniquement lors d'un patch ou d'une nouvelle sortie HTML.</p>
+
+        <form id="patch-signup-form"
+          action="https://script.google.com/macros/s/AKfycbw60r_IcwtTAmQC0htcj9vd3MX9j_1TKV9D0VVr8Bi0Ywmc6w4k7xyU5nFWNxAsmTOK1w/exec"
+          method="post" novalidate>
+          <div class="signup-row">
+            <input id="signup-email" name="email" type="email" required autocomplete="email"
+              placeholder="votre@adresse.fr" aria-label="Adresse e-mail" />
+            <button type="submit" class="btn-primary">S'inscrire</button>
+          </div>
+          <label class="consent-label">
+            <input id="signup-consent" type="checkbox" required />
+            <span>
+              J'accepte que mon adresse e-mail soit utilisée pour recevoir les alertes de patchs Sector Zero Press
+              (désinscription en 1 clic dans chaque e-mail).
+            </span>
+          </label>
+          <div class="status" id="signup-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <nav class="legal-links" aria-label="Informations légales">
+        <button type="button" data-legal="mentions">Mentions légales</button>
+        <button type="button" data-legal="confidentialite">Politique de confidentialité (RGPD)</button>
+        <button type="button" data-legal="cookies">Cookies &amp; embeds tiers</button>
+      </nav>
+
+      <div id="legal-panel" class="panel legal-box" hidden></div>
+
+      <div class="footer-meta">
+        <span>Éditeur : Sector Zero Press (MET-AII) — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+        <span><a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const VERSIONS_URL = "https://sector0press.com/patch/versions.json";
+    const CONTACT_EMAIL = "sector0press@gmail.com";
+
+    const LEGAL_CONTENT = {
+      mentions: {
+        title: "Mentions légales",
+        html: `
+          <p><strong>Éditeur :</strong> Sector Zero Press (publication de MET-AII) — Contact : <a href="mailto:sector0press@gmail.com" style="color:#f0a830;">sector0press@gmail.com</a>.</p>
+          <p><strong>Territoire :</strong> France, Rhône.</p>
+          <p><strong>Hébergement :</strong> GitHub, Inc. — Domaine sector0press.com.</p>
+        `
+      },
+      confidentialite: {
+        title: "Politique de confidentialité (RGPD)",
+        html: `
+          <p><strong>Finalité :</strong> Envoi ponctuel des notes de patch et annonces de jeux HTML Sector Zero Press.</p>
+          <p><strong>Base légale :</strong> Consentement explicite recueilli via la case à cocher du formulaire.</p>
+          <p><strong>Sous-traitants :</strong> Gestion des inscriptions via Google Sheets / Apps Script.</p>
+          <p><strong>Conservation :</strong> Jusqu'à désinscription ou inactivité prolongée de la liste.</p>
+          <p><strong>Vos droits :</strong> Accès, rectification, effacement, limitation et opposition via <a href="mailto:sector0press@gmail.com" style="color:#f0a830;">sector0press@gmail.com</a> ou le lien de désinscription. Réclamation possible auprès de la CNIL.</p>
+        `
+      },
+      cookies: {
+        title: "Cookies &amp; embeds tiers",
+        html: `
+          <p>Le site n'utilise pas de bandeau publicitaire interne, mais intègre des lecteurs de jeux en <code>&lt;iframe&gt;</code> hébergés par <strong>itch.io</strong> ainsi qu'un widget de soutien flottant <strong>Ko-fi</strong>.</p>
+          <p>La vérification de version (<code>versions.json</code>) utilise un appel réseau sans cookie publicitaire.</p>
+        `
+      }
+    };
+
+    function safeHttpsUrl(url, fallback) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" ? parsed.href : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    async function initItchPatcher() {
+      let manifest;
+      try {
+        const res = await fetch(`${VERSIONS_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        manifest = await res.json();
+      } catch {
+        return;
+      }
+
+      document.querySelectorAll(".game-card[data-game]").forEach((card) => {
+        const key = card.dataset.game;
+        const embedId = card.dataset.embed;
+        const color = card.dataset.color || "333333";
+        const localVersion = card.dataset.localVersion;
+        const remote = manifest && manifest[key];
+        const iframe = card.querySelector("iframe");
+        const bar = card.querySelector(".patch-bar");
+        if (!remote || !iframe || !bar) return;
+
+        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
+        if (remote.version === localVersion) {
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
+          return;
+        }
+
+        const notes = Array.isArray(remote.notes) && remote.notes.length ? ` — ${remote.notes.join(" • ")}` : "";
+        const itchHref = safeHttpsUrl(remote.itchUrl, "https://met-aii.itch.io/");
+
+        bar.hidden = false;
+        bar.innerHTML = `
+          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
+          <button type="button" class="btn-patch">Appliquer le patch</button>
+          <a class="btn-itch" href="${itchHref}" target="_blank" rel="noopener noreferrer">itch.io</a>
         `;
-        card.querySelector(".btn-play").onclick = () => playEpisode(ep);
-        card.querySelector(".btn-fav").onclick = () => {
-          ep.fav = !ep.fav;
-          saveEpisodes();
-          render();
-        };
-        grid.appendChild(card);
+        bar.querySelector(".btn-patch").addEventListener("click", () => {
+          card.dataset.localVersion = remote.version;
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
+          if (!remote.mandatory) bar.hidden = true;
+        });
       });
     }
 
-    // G.T.Y.U. digest computation & copy
-    (() => {
-      const payload = {
-        label: "Sector Zero Press",
-        domain: "www.sector0press.com",
-        gaasi: "43e3e0c3181afd704bdbc4cbf3bd40050b19a36c51c954bbf2aca1bf0a3cbf25",
-        hansi: "4010df7d40ab163233fbc237b69905cd69b431d76bbd6bcbe7be2e497493d2f7",
-        ga9a:  "b7e5df9c7d436712b45279a6b3b7df64bd40cd5bff5f9a7427dae7159ea06d74",
-        gaau:  "116820c22de37827888af2bb8f8fff232cda34910968cb01bc0904d83e068fce"
-      };
+    function initContactCard() {
+      const copyBtn = document.getElementById("copy-email-btn");
+      const form = document.getElementById("direct-contact-form");
+      const statusEl = document.getElementById("contact-status");
 
-      function fnv1a64Mix(str, seed) {
-        let h = BigInt(seed);
-        const prime = 0x100000001b3n;
-        const mask = 0xffffffffffffffffn;
-        for (let i = 0; i < str.length; i++) {
-          h ^= BigInt(str.charCodeAt(i));
-          h = (h * prime) & mask;
-          h ^= (h >> 29n);
-        }
-        return h.toString(16).padStart(16, "0");
-      }
-
-      async function computeGtyuDigest(obj) {
-        const canon = JSON.stringify(obj);
-        if (window.crypto && crypto.subtle) {
-          const buf = new TextEncoder().encode(canon);
-          const hash = await crypto.subtle.digest("SHA-256", buf);
-          return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
-        }
-        return [
-          fnv1a64Mix(canon, 0xcbf29ce484222325n),
-          fnv1a64Mix(canon + "|1", 0x6a09e667f3bcc908n),
-          fnv1a64Mix(canon + "|2", 0xbb67ae8584caa73bn),
-          fnv1a64Mix(canon + "|3", 0x3c6ef372fe94f82bn)
-        ].join("");
-      }
-
-      computeGtyuDigest(payload).then(digest => {
-        const el = document.getElementById("gtyu-digest");
-        const host = document.getElementById("gtyu-seal");
-        if (el) el.textContent = digest;
-        if (host) host.dataset.gtyuDigest = digest;
-      });
-
-      const btn = document.getElementById("gtyu-copy");
-      if (btn) {
-        btn.addEventListener("click", async () => {
-          const digest = document.getElementById("gtyu-digest")?.textContent || "";
-          const text = `GTYU:${digest} | GAAU:${payload.gaau}`;
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
           try {
-            await navigator.clipboard.writeText(text);
-            btn.textContent = "Copié";
-            setTimeout(() => { btn.textContent = "Copier GTYU"; }, 1500);
-          } catch (_) {}
+            await navigator.clipboard.writeText(CONTACT_EMAIL);
+            if (statusEl) statusEl.textContent = `Adresse ${CONTACT_EMAIL} copiée.`;
+          } catch {
+            if (statusEl) statusEl.textContent = `Écrivez à ${CONTACT_EMAIL}.`;
+          }
         });
       }
-    })();
 
-    render();
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (document.getElementById("contact-name")?.value || "").trim();
+        const reply = (document.getElementById("contact-reply")?.value || "").trim();
+        const topic = (document.getElementById("contact-topic")?.value || "Contact").trim();
+        const message = (document.getElementById("contact-message")?.value || "").trim();
+        if (!message) {
+          if (statusEl) statusEl.textContent = "Merci d'écrire un message avant d'ouvrir votre messagerie.";
+          return;
+        }
+        const subject = encodeURIComponent(`[Sector Zero Press] ${topic}`);
+        const bodyLines = [name ? `De : ${name}` : null, reply ? `Réponse : ${reply}` : null, "", message]
+          .filter((line) => line !== null).join("\n");
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+        if (statusEl) statusEl.textContent = `Messagerie ouverte vers ${CONTACT_EMAIL}.`;
+      });
+    }
+
+    function initFooterSignup() {
+      const form = document.getElementById("patch-signup-form");
+      const emailInput = document.getElementById("signup-email");
+      const consentInput = document.getElementById("signup-consent");
+      const statusEl = document.getElementById("signup-status");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim().toLowerCase();
+        if (!email || !emailInput.checkValidity()) {
+          statusEl.textContent = "Veuillez saisir une adresse e-mail valide.";
+          return;
+        }
+        if (!consentInput.checked) {
+          statusEl.textContent = "Cochez la case de consentement pour continuer.";
+          return;
+        }
+        statusEl.textContent = "Envoi en cours...";
+        try {
+          await fetch(form.action, {
+            method: form.method || "POST",
+            mode: "no-cors",
+            body: new URLSearchParams({ email, consent: "Oui", source: "Site sector0press.com" })
+          });
+          statusEl.textContent = "Inscription enregistrée. Un e-mail de confirmation vient de vous être envoyé.";
+          form.reset();
+        } catch {
+          statusEl.textContent = "Envoi impossible pour le moment.";
+        }
+      });
+    }
+
+    function initLegalPanel() {
+      const panel = document.getElementById("legal-panel");
+      if (!panel) return;
+
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = LEGAL_CONTENT[btn.dataset.legal];
+          if (!item) return;
+          panel.hidden = false;
+          panel.innerHTML = `<h3>${item.title}</h3>${item.html}<button type="button" class="legal-close" id="close-legal">Fermer</button>`;
+          panel.querySelector("#close-legal").addEventListener("click", () => { panel.hidden = true; });
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initItchPatcher();
+      initContactCard();
+      initFooterSignup();
+      initLegalPanel();
+    });
+  </script>
+
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('sector0press', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Soutenir',
+      'floating-chat.donateButton.background-color': '#323842',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
   </script>
 </body>
 </html>
