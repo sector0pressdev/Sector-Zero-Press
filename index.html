@@ -26,7 +26,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 130px;
+      padding-bottom: 140px;
     }
 
     header {
@@ -67,6 +67,7 @@
       font-size: 0.85rem;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
+      text-decoration: none;
     }
     button:hover, .btn:hover {
       background: var(--surface-hover);
@@ -166,6 +167,48 @@
       margin-top: 6px;
     }
     .card-actions { display: flex; gap: 6px; }
+
+    /* G.T.Y.U. seal */
+    .gtyu-seal {
+      margin: 28px auto 8px;
+      max-width: 960px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #141218;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .gtyu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .gtyu-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(200, 159, 101, 0.16);
+      color: var(--accent);
+      font-size: 0.72rem;
+    }
+    .gtyu-grid {
+      display: grid;
+      gap: 4px;
+      word-break: break-all;
+    }
+    .gtyu-key { color: var(--muted); }
+    .gtyu-foot {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
     /* Player bar */
     .player {
@@ -285,6 +328,25 @@
       <div class="chips" id="categoryChips"></div>
     </div>
     <div class="grid" id="episodeGrid"></div>
+
+    <!-- G.T.Y.U. — Sector Zero Press / IABIAM Layer Widget -->
+    <section id="gtyu-seal" class="gtyu-seal" data-gtyu-version="1.0" aria-label="Attestation GTYU">
+      <div class="gtyu-head">
+        <strong>G.T.Y.U. // SECTOR ZERO PRESS</strong>
+        <span id="gtyu-status" class="gtyu-badge">VERIFIED</span>
+      </div>
+      <div class="gtyu-grid">
+        <div><span class="gtyu-key">GAASI :</span> <code>43e3e0c3181afd704bdbc4cbf3bd40050b19a36c51c954bbf2aca1bf0a3cbf25</code></div>
+        <div><span class="gtyu-key">HANSI :</span> <code>4010df7d40ab163233fbc237b69905cd69b431d76bbd6bcbe7be2e497493d2f7</code></div>
+        <div><span class="gtyu-key">GA9A  :</span> <code>b7e5df9c7d436712b45279a6b3b7df64bd40cd5bff5f9a7427dae7159ea06d74</code></div>
+        <div><span class="gtyu-key">GAAU  :</span> <code>116820c22de37827888af2bb8f8fff232cda34910968cb01bc0904d83e068fce</code></div>
+        <div><span class="gtyu-key">GTYU  :</span> <code id="gtyu-digest">computing…</code></div>
+      </div>
+      <div class="gtyu-foot">
+        <button type="button" id="gtyu-copy">Copier GTYU</button>
+        <a class="btn" href="https://www.sector0press.com" rel="noopener noreferrer">sector0press.com</a>
+      </div>
+    </section>
   </main>
 
   <footer class="player">
@@ -371,7 +433,7 @@
     let activeCategory = "Toutes";
     let currentId = null;
     let isPlaying = false;
-    let synth = window.speechSynthesis || null;
+    const synth = window.speechSynthesis || null;
     let audioCtx = null;
     let ambientOn = false;
     let ambientGain = null;
@@ -418,7 +480,6 @@
       const ctx = ensureAudioCtx();
       if (!ctx) return;
       if (!ambientOn) {
-        // Pink-ish noise buffer
         const bufferSize = 2 * ctx.sampleRate;
         const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -534,6 +595,7 @@
           isPlaying = false;
           document.getElementById("btnPlayPause").textContent = "Lire";
           setStatus("Terminé");
+          render();
           return;
         }
         const u = new SpeechSynthesisUtterance(chunks[i].trim());
@@ -569,6 +631,13 @@
       }
     }
 
+    htmlAudio.addEventListener("ended", () => {
+      isPlaying = false;
+      document.getElementById("btnPlayPause").textContent = "Lire";
+      setStatus("Terminé");
+      render();
+    });
+
     document.getElementById("btnPlayPause").addEventListener("click", () => {
       ensureAudioCtx();
       if (!currentId && episodes.length > 0) {
@@ -580,12 +649,16 @@
       if (isPlaying) {
         stopAllAudio();
         setStatus("En pause");
+        render();
       } else {
         playEpisode(ep);
       }
     });
 
-    document.getElementById("btnStop").addEventListener("click", stopAllAudio);
+    document.getElementById("btnStop").addEventListener("click", () => {
+      stopAllAudio();
+      render();
+    });
     document.getElementById("btnAmbient").addEventListener("click", toggleAmbient);
 
     document.getElementById("btnTestAudio").addEventListener("click", () => {
@@ -703,6 +776,65 @@
         grid.appendChild(card);
       });
     }
+
+    // G.T.Y.U. digest computation & copy
+    (() => {
+      const payload = {
+        label: "Sector Zero Press",
+        domain: "www.sector0press.com",
+        gaasi: "43e3e0c3181afd704bdbc4cbf3bd40050b19a36c51c954bbf2aca1bf0a3cbf25",
+        hansi: "4010df7d40ab163233fbc237b69905cd69b431d76bbd6bcbe7be2e497493d2f7",
+        ga9a:  "b7e5df9c7d436712b45279a6b3b7df64bd40cd5bff5f9a7427dae7159ea06d74",
+        gaau:  "116820c22de37827888af2bb8f8fff232cda34910968cb01bc0904d83e068fce"
+      };
+
+      function fnv1a64Mix(str, seed) {
+        let h = BigInt(seed);
+        const prime = 0x100000001b3n;
+        const mask = 0xffffffffffffffffn;
+        for (let i = 0; i < str.length; i++) {
+          h ^= BigInt(str.charCodeAt(i));
+          h = (h * prime) & mask;
+          h ^= (h >> 29n);
+        }
+        return h.toString(16).padStart(16, "0");
+      }
+
+      async function computeGtyuDigest(obj) {
+        const canon = JSON.stringify(obj);
+        if (window.crypto && crypto.subtle) {
+          const buf = new TextEncoder().encode(canon);
+          const hash = await crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+        return [
+          fnv1a64Mix(canon, 0xcbf29ce484222325n),
+          fnv1a64Mix(canon + "|1", 0x6a09e667f3bcc908n),
+          fnv1a64Mix(canon + "|2", 0xbb67ae8584caa73bn),
+          fnv1a64Mix(canon + "|3", 0x3c6ef372fe94f82bn)
+        ].join("");
+      }
+
+      computeGtyuDigest(payload).then(digest => {
+        const el = document.getElementById("gtyu-digest");
+        const host = document.getElementById("gtyu-seal");
+        if (el) el.textContent = digest;
+        if (host) host.dataset.gtyuDigest = digest;
+      });
+
+      const btn = document.getElementById("gtyu-copy");
+      if (btn) {
+        btn.addEventListener("click", async () => {
+          const digest = document.getElementById("gtyu-digest")?.textContent || "";
+          const text = `GTYU:${digest} | GAAU:${payload.gaau}`;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "Copié";
+            setTimeout(() => { btn.textContent = "Copier GTYU"; }, 1500);
+          } catch (_) {}
+        });
+      }
+    })();
 
     render();
   </script>
