@@ -23,6 +23,9 @@
 
     header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:26px; }
     .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .brand-link { text-decoration:none; color:inherit; border-radius:8px; }
+    .brand-link:hover .brand-logo { outline:1px solid var(--accent); }
+    .brand-link:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
     .brand { display:flex; align-items:center; gap:14px; }
     .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
     .brand h1 { margin:3px 0 0; font-size:1.65rem; }
@@ -100,13 +103,15 @@
   <div class="wrap">
     <header>
       <div class="header-top">
-        <div class="brand">
-          <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
-          <div>
-            <div class="tag">SZ // Atelier — Hors jeux</div>
-            <h1>Outils &amp; Utilitaires</h1>
+        <a class="brand-link" href="index.html" aria-label="Retour à l'accueil Sector Zero Press">
+          <div class="brand">
+            <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
+            <div>
+              <div class="tag">SZ // Atelier — Hors jeux</div>
+              <h1>Outils &amp; Utilitaires</h1>
+            </div>
           </div>
-        </div>
+        </a>
         <nav class="site-nav" aria-label="Navigation principale">
           <a href="index.html">Jeux</a>
           <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
