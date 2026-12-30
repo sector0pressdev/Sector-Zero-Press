@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Article &amp; Technique — Sector Zero Press</title>
+  <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/jpeg" href="/ressources/faviconsector0press.jpg" />
   <link rel="apple-touch-icon" href="/ressources/faviconsector0press.jpg" />
   <meta property="og:type" content="website" />
@@ -37,12 +38,12 @@
       background:var(--surface); color:var(--text); border:1px solid var(--border);
     }
     .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .site-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
     .site-nav a:hover { border-color:var(--accent); }
     .top-nav a {
       padding:6px 11px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;
       background:var(--surface); color:var(--muted); border:1px solid var(--border);
     }
-    .top-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
     .top-nav a:hover { color:var(--text); border-color:var(--accent); }
 
     .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; margin-top:22px; line-height:1.65; }
@@ -78,8 +79,10 @@
           </div>
         </a>
         <nav class="site-nav" aria-label="Navigation principale">
-          <a href="index.html">Jeux</a>
+          <a href="index.html">Accueil</a>
+          <a href="jeux.html">Jeux</a>
           <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a href="demos.html">Démos</a>
           <a href="dsr.html">DSR Bureau</a>
           <a href="outils.html">Outils</a>
           <a href="articles.html">Articles &amp; News</a>
@@ -111,9 +114,9 @@
           de la première maquette jusqu'aux correctifs ciblés.
         </p>
         <p>
-          Sur le terrain, cette logique relie des prototypes HTML5 jouables sans installation, des fanzines d'enquête,
-          des gamebooks et des utilitaires bureautiques (<code>dsr.html</code>, <code>outils.html</code>) — diffusés
-          sur une base statique légère via GitHub Pages.
+          Sur le terrain, cette logique relie des prototypes HTML5 jouables sans installation, des démonstrations
+          (<code>demos.html</code>), des fanzines d'enquête, des gamebooks et des utilitaires bureautiques
+          (<code>dsr.html</code>, <code>outils.html</code>) — diffusés sur une base statique légère via GitHub Pages.
         </p>
         <div class="meta-grid">
           <div class="meta-box">
@@ -130,8 +133,10 @@
           </div>
         </div>
         <div class="card-links">
-          <a href="index.html">Jeux</a>
+          <a href="index.html">Accueil</a>
+          <a href="jeux.html">Jeux</a>
           <a href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a href="demos.html">Démos</a>
           <a href="dsr.html">DSR Bureau</a>
           <a href="outils.html">Outils</a>
           <a href="articles.html">Articles &amp; News</a>
@@ -156,14 +161,19 @@
               <td>Diffusion statique HTML/CSS/JS et domaine personnalisé.</td>
             </tr>
             <tr>
+              <td>Manifeste PWA</td>
+              <td><code>manifest.json</code></td>
+              <td>Métadonnées d'installation, icônes et raccourcis vers les pages actives.</td>
+            </tr>
+            <tr>
               <td>Répertoire DAT</td>
               <td>Architecture algorithmique</td>
               <td>Stockage structuré de la chaîne de création, code épuré et incrémentation des jeux.</td>
             </tr>
             <tr>
-              <td>Lecteurs de jeux</td>
-              <td><code>itch.io/embed-upload/&lt;id&gt;</code></td>
-              <td>Exécution en <code>&lt;iframe&gt;</code> (incluant <code>21822966</code> pour Vecteur Orbital // 09).</td>
+              <td>Jeux &amp; Démos</td>
+              <td><code>jeux.html</code> &amp; <code>demos.html</code></td>
+              <td>Catalogue HTML5 (<code>itch.io/embed-upload/&lt;id&gt;</code>) et banc d'essai des prototypes.</td>
             </tr>
             <tr>
               <td>Bibliothèque</td>
@@ -192,7 +202,7 @@
 
     <footer>
       <span>Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a> — France, Rhône</span>
-      <span><a href="index.html">Jeux</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a></span>
+      <span><a href="index.html">Accueil</a> · <a href="jeux.html">Jeux</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a></span>
     </footer>
   </div>
 
