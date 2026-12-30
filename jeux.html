@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catalogue des Jeux HTML5 — Sector Zero Press</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/jpeg" href="/ressources/faviconsector0press.jpg" />
+  <link rel="apple-touch-icon" href="/ressources/faviconsector0press.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sector Zero Press" />
+  <meta property="og:title" content="Catalogue des Jeux HTML5 — Sector Zero Press" />
+  <meta property="og:description" content="Tous les mini-jeux HTML5 de MET-AII jouables directement dans le navigateur (Sector Zero Press)." />
+  <meta property="og:image" content="https://sector0press.com/ressources/faviconsector0press.jpg" />
+  <style>
+    :root {
+      --bg:#0d141b; --surface:#14202b; --surface-deep:#0b1117; --border:#263645;
+      --text:#eef3f7; --muted:#9fb0bf; --accent:#f0a830; --accent-ink:#0d141b;
+      --badge-bg:#2b1d0b; --badge-ink:#fde6b8; --radius:10px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1020px; margin:0 auto; padding:32px 20px 88px; }
+
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:26px; }
+    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .brand-link { text-decoration:none; color:inherit; border-radius:8px; }
+    .brand-link:hover .brand-logo { outline:1px solid var(--accent); }
+    .brand-link:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
+    .brand h1 { margin:3px 0 0; font-size:1.65rem; }
+    .tag { color:var(--accent); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+    header > p { margin:12px 0 0; color:var(--muted); font-size:0.95rem; line-height:1.55; }
+
+    .site-nav, .top-nav { display:flex; flex-wrap:wrap; gap:8px; }
+    .top-nav { margin-top:14px; }
+    .site-nav a {
+      padding:8px 13px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
+      background:var(--surface); color:var(--text); border:1px solid var(--border);
+    }
+    .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .site-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .site-nav a:hover { border-color:var(--accent); }
+    .top-nav a {
+      padding:6px 11px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;
+      background:var(--surface); color:var(--muted); border:1px solid var(--border);
+    }
+    .top-nav a:hover { color:var(--text); border-color:var(--accent); }
+
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:20px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-btn {
+      padding:7px 13px; border-radius:8px; border:1px solid var(--border);
+      background:var(--surface); color:var(--muted); font-weight:600; font-size:0.88rem; cursor:pointer;
+    }
+    .filter-btn[aria-pressed="true"], .filter-btn:hover { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .search-input {
+      flex:1 1 220px; max-width:300px; padding:8px 12px; border-radius:8px;
+      border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.92rem;
+    }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:28px; }
+    .game-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      padding:18px; display:flex; flex-direction:column; gap:10px;
+    }
+    .game-card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .game-card h2 { margin:0; font-size:1.15rem; }
+    .game-card p { margin:0; color:var(--muted); font-size:0.92rem; line-height:1.55; flex:1; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:0.8rem; color:var(--badge-ink); }
+    .pill { background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:2px 9px; }
+    .card-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+    .btn {
+      padding:8px 13px; border-radius:7px; border:0; font-weight:700; font-size:0.88rem; cursor:pointer;
+      background:var(--accent); color:var(--accent-ink); text-decoration:none; display:inline-flex; align-items:center;
+    }
+    .btn.secondary { background:var(--border); color:var(--text); }
+    .btn.secondary:hover { border-color:var(--accent); }
+
+    .stage {
+      background:var(--surface); border:1px solid var(--accent); border-radius:var(--radius);
+      padding:22px; margin-bottom:24px; line-height:1.6;
+    }
+    .stage-head {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
+      border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;
+    }
+    .stage-head h2 { margin:4px 0 0; font-size:1.3rem; }
+    .patch-bar {
+      display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+      background:var(--badge-bg); border:1px solid var(--accent); color:var(--badge-ink);
+      padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:0.9rem;
+    }
+    .patch-bar button { padding:6px 12px; border-radius:6px; border:0; background:var(--accent); color:var(--accent-ink); font-weight:700; cursor:pointer; }
+    .embed-wrap {
+      position:relative; width:100%; overflow:hidden; border-radius:8px; background:var(--surface-deep);
+      border:1px solid var(--border); display:flex; align-items:center; justify-content:center;
+    }
+    .embed-wrap iframe { max-width:100%; width:100%; border:0; display:block; margin:0 auto; }
+    .spec-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-top:14px; }
+    .spec-box { background:var(--surface-deep); border:1px solid var(--border); border-radius:8px; padding:12px; }
+    .spec-box strong { display:block; color:var(--accent); font-size:0.76rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; }
+    .spec-box span { color:#d7e2ec; font-size:0.92rem; }
+    .status { margin-top:10px; font-size:0.88rem; color:var(--badge-ink); min-height:1.2em; }
+
+    footer {
+      margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+      color:var(--muted); font-size:0.88rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <a class="brand-link" href="index.html" aria-label="Retour à l'accueil Sector Zero Press">
+          <div class="brand">
+            <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
+            <div>
+              <div class="tag">SZ // ARC — Catalogue HTML5</div>
+              <h1>Jeux Sector Zero Press</h1>
+            </div>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="jeux.html" aria-current="page">Jeux</a>
+          <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a href="demos.html">Démos</a>
+          <a href="dsr.html">DSR Bureau</a>
+          <a href="outils.html">Outils</a>
+          <a href="articles.html">Articles &amp; News</a>
+          <a href="notes.html">Notes techniques</a>
+        </nav>
+      </div>
+      <nav class="top-nav" aria-label="Accès rapide">
+        <a href="#catalogue-jeux">Catalogue</a>
+        <a href="#lecteur-jeu">Lecteur direct</a>
+        <a href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">Profil itch.io</a>
+        <a href="index.html#alertes-patchs">Alertes patchs</a>
+      </nav>
+      <p>
+        Tous les mini-jeux HTML5 créés par <strong>MET-AII</strong> : lancez un titre directement dans le
+        lecteur ci-dessous ou ouvrez sa fiche complète sur <strong>itch.io</strong>.
+      </p>
+    </header>
+
+    <main>
+      <div class="controls" id="catalogue-jeux">
+        <div class="filters" role="group" aria-label="Filtrer les jeux">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">Tout</button>
+          <button type="button" class="filter-btn" data-cat="arcade" aria-pressed="false">Arcade / Action</button>
+          <button type="button" class="filter-btn" data-cat="reflexe" aria-pressed="false">Réflexion / Bureau</button>
+          <button type="button" class="filter-btn" data-cat="score" aria-pressed="false">Score / Classique</button>
+        </div>
+        <input type="search" id="search-jeux" class="search-input" placeholder="Rechercher un jeu..." aria-label="Rechercher un jeu" />
+      </div>
+
+      <section class="grid" id="jeux-grid" aria-label="Liste des jeux"></section>
+
+      <section class="stage" id="lecteur-jeu" aria-live="polite">
+        <div class="stage-head">
+          <div>
+            <div class="tag" id="stage-code">SZ-005 // LECTURE DIRECTE</div>
+            <h2 id="stage-title">Chargement...</h2>
+          </div>
+          <span class="pill" id="stage-version">v1.0.0</span>
+        </div>
+
+        <div class="patch-bar" id="stage-patch" hidden></div>
+
+        <div class="embed-wrap">
+          <iframe id="stage-iframe" allowfullscreen width="640" height="380" title="Lecteur de jeu"></iframe>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-box">
+            <strong>Genre</strong>
+            <span id="stage-genre">—</span>
+          </div>
+          <div class="spec-box">
+            <strong>Format</strong>
+            <span id="stage-format">—</span>
+          </div>
+          <div class="spec-box">
+            <strong>Résolution conseillée</strong>
+            <span id="stage-res">—</span>
+          </div>
+        </div>
+
+        <div class="card-actions" style="margin-top:14px;">
+          <a class="btn" id="stage-itch" href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">Ouvrir sur itch.io</a>
+          <button type="button" class="btn secondary" id="reload-game-btn">Recharger le jeu</button>
+        </div>
+        <div class="status" id="stage-status" role="status"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Sector Zero Press (MET-AII) — France, Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+      <span><a href="index.html">Accueil</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="outils.html">Outils</a> · <a href="notes.html">Notes</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const VERSIONS_URL = "https://sector0press.com/patch/versions.json";
+
+    const GAMES = [
+      {
+        key: "vecteur-orbital-09",
+        code: "SZ-005",
+        title: "VECTEUR ORBITAL // 09",
+        cat: "arcade",
+        badge: "Arcade / Action",
+        embedId: "21822966",
+        color: "333333",
+        width: 640,
+        height: 380,
+        localVersion: "1.0.0",
+        itchUrl: "https://met-aii.itch.io/orbital-vector-09",
+        summary: "Trajectoire orbitale et esquive nerveuse en lecture directe HTML5."
+      },
+      {
+        key: "neon-breaker",
+        code: "SZ-004",
+        title: "Néon Breaker",
+        cat: "score",
+        badge: "Score / Classique",
+        embedId: "21769252",
+        color: "333333",
+        width: 640,
+        height: 380,
+        localVersion: "1.0.0",
+        itchUrl: "https://met-aii.itch.io/",
+        summary: "Casse-briques néon rapide et lisible, idéal pour des sessions courtes."
+      },
+      {
+        key: "ctrl-c-ctrl-s",
+        code: "SZ-003",
+        title: "CTRL+C / CTRL+S : Panique au bureau !",
+        cat: "reflexe",
+        badge: "Réflexion / Bureau",
+        embedId: "21699491",
+        color: "333333",
+        width: 640,
+        height: 380,
+        localVersion: "1.0.0",
+        itchUrl: "https://met-aii.itch.io/",
+        summary: "Gérez la panique bureautique avant la perte de vos fichiers."
+      },
+      {
+        key: "attrape-etoiles",
+        code: "SZ-002",
+        title: "Attrape-Étoiles",
+        cat: "score",
+        badge: "Score / Classique",
+        embedId: "21630853",
+        color: "333333",
+        width: 640,
+        height: 380,
+        localVersion: "1.0.0",
+        itchUrl: "https://met-aii.itch.io/",
+        summary: "Attrapez un maximum d'étoiles et battez votre meilleur score."
+      },
+      {
+        key: "neon-drift",
+        code: "SZ-001",
+        title: "Neon Drift",
+        cat: "arcade",
+        badge: "Arcade / Action",
+        embedId: "21631416",
+        color: "333333",
+        width: 960,
+        height: 660,
+        localVersion: "1.0.0",
+        itchUrl: "https://met-aii.itch.io/",
+        summary: "Dérive arcade grand format à haute visibilité sur fond sombre."
+      }
+    ];
+
+    let state = { cat: "all", query: "", activeKey: GAMES[0].key };
+    let manifestCache = null;
+
+    function safeHttpsUrl(url, fallback) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" ? parsed.href : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("jeux-grid");
+      const q = state.query.trim().toLowerCase();
+      const items = GAMES.filter((g) => {
+        const catOk = state.cat === "all" || g.cat === state.cat;
+        const textOk = !q || `${g.code} ${g.title} ${g.summary} ${g.badge}`.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      grid.innerHTML = items.map((g) => `
+        <article class="game-card ${g.key === state.activeKey ? "active" : ""}">
+          <div class="meta-row">
+            <span class="tag">${g.code}</span>
+            <span class="pill">${g.badge}</span>
+          </div>
+          <h2>${g.title}</h2>
+          <p>${g.summary}</p>
+          <div class="card-actions">
+            <button type="button" class="btn play-btn" data-key="${g.key}">Jouer ici</button>
+            <a class="btn secondary" href="${g.itchUrl}" target="_blank" rel="noopener noreferrer">itch.io</a>
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted);">Aucun jeu ne correspond à ce filtre.</p>`;
+
+      grid.querySelectorAll(".play-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeKey = btn.dataset.key;
+          renderGrid();
+          renderStage();
+          document.getElementById("lecteur-jeu").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    function renderStage(forceBust = false) {
+      const game = GAMES.find((g) => g.key === state.activeKey) || GAMES[0];
+      const remote = manifestCache && manifestCache[game.key];
+      const activeVersion = remote && remote.version ? remote.version : game.localVersion;
+      const baseSrc = `https://itch.io/embed-upload/${game.embedId}?color=${game.color}`;
+      const src = forceBust
+        ? `${baseSrc}&v=${encodeURIComponent(activeVersion)}&t=${Date.now()}`
+        : `${baseSrc}&v=${encodeURIComponent(activeVersion)}`;
+
+      document.getElementById("stage-code").textContent = `${game.code} // LECTURE DIRECTE`;
+      document.getElementById("stage-title").textContent = game.title;
+      document.getElementById("stage-version").textContent = `v${game.localVersion}`;
+      document.getElementById("stage-genre").textContent = game.badge;
+      document.getElementById("stage-format").textContent = "HTML5 / Embed itch.io";
+      document.getElementById("stage-res").textContent = `${game.width} × ${game.height} px`;
+
+      const itchLink = document.getElementById("stage-itch");
+      itchLink.href = safeHttpsUrl(remote && remote.itchUrl ? remote.itchUrl : game.itchUrl, "https://met-aii.itch.io/");
+
+      const iframe = document.getElementById("stage-iframe");
+      iframe.style.height = `${Math.min(game.height, 660)}px`;
+      iframe.title = game.title;
+      iframe.src = src;
+
+      const patchBar = document.getElementById("stage-patch");
+      if (remote && remote.version && remote.version !== game.localVersion) {
+        const notes = Array.isArray(remote.notes) && remote.notes.length ? ` — ${remote.notes.join(" • ")}` : "";
+        patchBar.hidden = false;
+        patchBar.innerHTML = `
+          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
+          <button type="button" id="apply-patch-btn">Appliquer le patch</button>
+        `;
+        patchBar.querySelector("#apply-patch-btn").addEventListener("click", () => {
+          game.localVersion = remote.version;
+          renderStage(true);
+          document.getElementById("stage-status").textContent = `Patch v${remote.version} appliqué.`;
+        });
+      } else {
+        patchBar.hidden = true;
+        patchBar.innerHTML = "";
+      }
+    }
+
+    async function loadManifest() {
+      try {
+        const res = await fetch(`${VERSIONS_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        manifestCache = await res.json();
+        renderStage();
+      } catch {
+        // Silencieux si hors ligne ou manifeste absent
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cat = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderGrid();
+      });
+    });
+
+    document.getElementById("search-jeux").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("reload-game-btn").addEventListener("click", () => {
+      renderStage(true);
+      document.getElementById("stage-status").textContent = "Jeu rechargé.";
+    });
+
+    renderGrid();
+    renderStage();
+    loadManifest();
+  </script>
+
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('sector0press', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Soutenir',
+      'floating-chat.donateButton.background-color': '#323842',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+</body>
+</html>
