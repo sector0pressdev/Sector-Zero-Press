@@ -1,59 +1,64 @@
 {
-  "schemaVersion": "2.2.3",
-  "title": "La Veille des Strates — Cycle GA & TFV",
-  "label": "Sector Zero Press",
-  "handle": "met-aii",
-  "author": "MET-AII",
-  "location": "France, Rhône",
-  "contact": "sector0press@gmail.com",
-  "portal": "https://www.sector0press.com",
-  "repository": "sector0pressdev/Sector-Zero-Press",
-  "branch": "main",
-  "language": "fr",
-  "generatedAt": "2026-12-29",
-  "favicon": "/ressources/faviconsector0press.jpg",
-  "portalRoutes": {
-    "home": "index.html",
-    "library": "bibliointeractive.html",
-    "dsr": "dsr.html",
-    "tools": "outils.html",
-    "articles": "articles.html",
-    "notes": "notes.html"
-  },
-  "architecture": {
-    "dependencies": "none",
-    "storageModel": "DAT",
-    "apis": [
-      "HTML5",
-      "Web Audio API",
-      "speechSynthesis"
-    ],
-    "defaultDurationSeconds": 180,
-    "segmentCount": 4,
-    "segmentDurationSeconds": 45,
-    "fadeOutSeconds": 8
-  },
-  "episodes": [
+  "name": "Sector Zero Press",
+  "short_name": "Sector Zero Press",
+  "description": "Micro-label, jeux HTML5, bibliothèque interactive, utilitaires DSR/DAT et notes techniques par MET-AII.",
+  "lang": "fr",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d141b",
+  "theme_color": "#0d141b",
+  "orientation": "any",
+  "icons": [
     {
-      "id": "ep-01",
-      "code": "EP #01",
-      "category": "GA",
-      "title": "Le Gué des Bornes",
-      "file": "audio/ep01_le_gue_des_bornes_ga.json",
-      "durationSeconds": 720,
-      "sampleRateHz": 48000,
-      "assets": {
-        "betaY": "audio/ep01_beta_y.g.json",
-        "ttag": "audio/ep01_t_ttag_processor.json",
-        "directJu": "audio/ep01_direct_ju.json",
-        "manifest": "audio/ep01_le_gue_des_bornes_ga.json",
-        "profile": "audio/ga_test_profile_ep01.json"
-      },
-      "presets": {
-        "seek_01_25": { "sec": 85 },
-        "seek_09_30": { "sec": 570 },
-        "fade_11_40": { "sec": 700, "fadeOutSec": 20 }
-      }
+      "src": "/ressources/faviconsector0press.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/ressources/faviconsector0press.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jeux",
+      "short_name": "Jeux",
+      "url": "/index.html",
+      "icons": [{ "src": "/ressources/faviconsector0press.jpg", "sizes": "192x192", "type": "image/jpeg" }]
+    },
+    {
+      "name": "Bibliothèque interactive",
+      "short_name": "Bibliothèque",
+      "url": "/bibliointeractive.html",
+      "icons": [{ "src": "/ressources/faviconsector0press.jpg", "sizes": "192x192", "type": "image/jpeg" }]
+    },
+    {
+      "name": "DSR Bureau",
+      "short_name": "DSR",
+      "url": "/dsr.html",
+      "icons": [{ "src": "/ressources/faviconsector0press.jpg", "sizes": "192x192", "type": "image/jpeg" }]
+    },
+    {
+      "name": "Outils",
+      "short_name": "Outils",
+      "url": "/outils.html",
+      "icons": [{ "src": "/ressources/faviconsector0press.jpg", "sizes": "192x192", "type": "image/jpeg" }]
+    },
+    {
+      "name": "Articles & News",
+      "short_name": "Articles",
+      "url": "/articles.html",
+      "icons": [{ "src": "/ressources/faviconsector0press.jpg", "sizes": "192x192", "type": "image/jpeg" }]
+    },
+    {
+      "name": "Notes techniques",
+      "short_name": "Notes",
+      "url": "/notes.html",
+      "icons": [{ "src": "/ressources/faviconsector0press.jpg", "sizes": "192x192", "type": "image/jpeg" }]
     }
   ]
 }
