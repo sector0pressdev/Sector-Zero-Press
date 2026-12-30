@@ -39,12 +39,12 @@
       background:var(--surface); color:var(--text); border:1px solid var(--border);
     }
     .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .site-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
     .site-nav a:hover { border-color:var(--accent); }
     .top-nav a {
       padding:6px 11px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;
       background:var(--surface); color:var(--muted); border:1px solid var(--border);
     }
-    .top-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
     .top-nav a:hover { color:var(--text); border-color:var(--accent); }
 
     .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
@@ -91,8 +91,10 @@
           </div>
         </a>
         <nav class="site-nav" aria-label="Navigation principale">
-          <a href="index.html">Jeux</a>
+          <a href="index.html">Accueil</a>
+          <a href="jeux.html">Jeux</a>
           <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a href="demos.html">Démos</a>
           <a href="dsr.html">DSR Bureau</a>
           <a href="outils.html">Outils</a>
           <a href="articles.html" aria-current="page">Articles &amp; News</a>
@@ -123,7 +125,7 @@
           <li class="news-item" data-category="jeux">
             <span class="news-date">Déc. 2026</span>
             <span class="news-badge">Jeux &amp; Patchs</span>
-            <span class="news-text">Intégration de <strong>VECTEUR ORBITAL // 09</strong> (SZ-005) en lecture directe sur le catalogue.</span>
+            <span class="news-text">Intégration de <strong>VECTEUR ORBITAL // 09</strong> (SZ-005) sur <code>jeux.html</code> et le catalogue.</span>
           </li>
           <li class="news-item" data-category="edition">
             <span class="news-date">Déc. 2026</span>
@@ -133,7 +135,7 @@
           <li class="news-item" data-category="atelier">
             <span class="news-date">Déc. 2026</span>
             <span class="news-badge">Atelier</span>
-            <span class="news-text">Ouverture des pages <code>dsr.html</code> (DSR Bureau) et <code>outils.html</code> (hors jeux).</span>
+            <span class="news-text">Ouverture de <code>demos.html</code>, <code>dsr.html</code> (DSR Bureau) et <code>outils.html</code> (hors jeux).</span>
           </li>
         </ul>
       </section>
@@ -159,7 +161,8 @@
         </div>
         <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
         <div class="card-links">
-          <a href="index.html#jouer-vecteur-orbital">Jouer à Vecteur Orbital // 09</a>
+          <a href="jeux.html#lecteur-jeu">Jouer à Vecteur Orbital // 09</a>
+          <a href="demos.html">Voir les démos</a>
           <a href="notes.html">Notes techniques</a>
         </div>
       </article>
@@ -177,9 +180,9 @@
         </p>
         <div class="article-extra" hidden>
           <p>
-            Les pages <code>index.html</code>, <code>articles.html</code>, <code>notes.html</code>,
-            <code>bibliointeractive.html</code>, <code>dsr.html</code> et <code>outils.html</code>
-            partagent la même racine pour éviter tout décalage de chemin.
+            Les pages <code>index.html</code>, <code>jeux.html</code>, <code>demos.html</code>,
+            <code>articles.html</code>, <code>notes.html</code>, <code>bibliointeractive.html</code>,
+            <code>dsr.html</code> et <code>outils.html</code> partagent la même racine pour éviter tout décalage de chemin.
           </p>
         </div>
         <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
@@ -216,7 +219,7 @@
 
     <footer>
       <span>Sector Zero Press (MET-AII) — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span><a href="index.html">Jeux</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="notes.html">Notes</a></span>
+      <span><a href="index.html">Accueil</a> · <a href="jeux.html">Jeux</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="notes.html">Notes</a></span>
     </footer>
   </div>
 
