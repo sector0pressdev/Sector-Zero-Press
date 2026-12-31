@@ -133,7 +133,7 @@
       </nav>
       <p>
         Outils bureautiques autonomes, calculateurs et utilitaires d'atelier signés <strong>MET-AII</strong>
-        (hors catalogue ludique).
+        (hors catalogue ludique) — mise à jour du 31 décembre 2026.
       </p>
     </header>
 
@@ -172,6 +172,10 @@
             <strong>Export</strong>
             <span id="insp-export">—</span>
           </div>
+          <div class="spec-box">
+            <strong>Révision</strong>
+            <span id="insp-revision">—</span>
+          </div>
         </div>
         <div class="card-actions">
           <a class="btn" id="insp-link" href="index.html#contact-fiche">Demander l'accès / lien</a>
@@ -183,7 +187,7 @@
 
     <footer>
       <span>Sector Zero Press (MET-AII) — France, Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span><a href="index.html">Accueil</a> · <a href="jeux.html">Jeux</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
+      <span><a href="index.html">Accueil</a> · <a href="jeux.html">Jeux</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
     </footer>
   </div>
 
@@ -199,6 +203,7 @@
         format: "HTML5 / CSS / JS autonome",
         storage: "Local (navigateur, sans serveur)",
         exportMode: "Impression / PDF navigateur",
+        revision: "2026-12-31 · v1.1",
         url: "mailto:sector0press@gmail.com?subject=Acc%C3%A8s%20DSR-001%20Calculateur%20Devis%20%26%20Factures",
         cta: "Demander le fichier",
         status: "Disponible"
@@ -213,6 +218,7 @@
         format: "Schéma JSON / Manifeste",
         storage: "Répertoire DAT local",
         exportMode: "JSON / Journal texte",
+        revision: "2026-12-31 · v1.1",
         url: "notes.html#spec-technique",
         cta: "Voir l'architecture",
         status: "En atelier"
@@ -227,6 +233,7 @@
         format: "Modèle structuré",
         storage: "Export manuel",
         exportMode: "A4 / Lecture interactive",
+        revision: "2026-12-31 · v1.1",
         url: "bibliointeractive.html",
         cta: "Voir la bibliothèque",
         status: "Prototype"
@@ -278,6 +285,7 @@
       document.getElementById("insp-format").textContent = tool.format;
       document.getElementById("insp-storage").textContent = tool.storage;
       document.getElementById("insp-export").textContent = tool.exportMode;
+      document.getElementById("insp-revision").textContent = tool.revision;
       const link = document.getElementById("insp-link");
       link.href = tool.url;
       link.textContent = tool.cta;
@@ -299,7 +307,7 @@
     document.getElementById("copy-ref-btn").addEventListener("click", async () => {
       const tool = DSR_TOOLS.find((t) => t.id === state.activeId) || DSR_TOOLS[0];
       const msg = document.getElementById("insp-status-msg");
-      const text = `${tool.code} — ${tool.title} (Sector Zero Press)`;
+      const text = `${tool.code} — ${tool.title} (${tool.revision}, Sector Zero Press)`;
       try {
         await navigator.clipboard.writeText(text);
         msg.textContent = `Référence copiée : ${text}`;
