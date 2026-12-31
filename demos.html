@@ -121,7 +121,8 @@
           </div>
         </a>
         <nav class="site-nav" aria-label="Navigation principale">
-          <a href="index.html">Jeux</a>
+          <a href="index.html">Accueil</a>
+          <a href="jeux.html">Jeux</a>
           <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
           <a href="demos.html" aria-current="page">Démos</a>
           <a href="dsr.html">DSR Bureau</a>
@@ -137,9 +138,232 @@
       </nav>
       <p>
         Versions de démonstration, scènes 3D interactives et prototypes techniques en cours d'expérimentation
-        par <strong>MET-AII</strong> (Sector Zero Press).
+        par <strong>MET-AII</strong> (Sector Zero Press) — mise à jour du 31 décembre 2026.
       </p>
     </header>
 
     <main>
       <div class="controls" id="catalogue-demos">
+        <div class="filters" role="group" aria-label="Filtrer les démonstrations">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">Tout</button>
+          <button type="button" class="filter-btn" data-cat="arcade" aria-pressed="false">2D / Arcade</button>
+          <button type="button" class="filter-btn" data-cat="3d" aria-pressed="false">3D / Scènes</button>
+          <button type="button" class="filter-btn" data-cat="signal" aria-pressed="false">Audio / Signal</button>
+          <button type="button" class="filter-btn" data-cat="outil" aria-pressed="false">Outils / Prototypes</button>
+        </div>
+        <input type="search" id="search-demos" class="search-input" placeholder="Rechercher une démo..." aria-label="Rechercher une démo" />
+      </div>
+
+      <section class="grid" id="demos-grid" aria-label="Liste des démonstrations"></section>
+
+      <section class="stage" id="lecteur-demo" aria-live="polite">
+        <div class="stage-head">
+          <div>
+            <div class="tag" id="stage-code">DEMO-001 // BANC D'ESSAI</div>
+            <h2 id="stage-title">Chargement...</h2>
+          </div>
+          <span class="pill" id="stage-state">Prêt</span>
+        </div>
+
+        <div class="stage-viewer" id="stage-viewer"></div>
+
+        <div class="spec-grid">
+          <div class="spec-box">
+            <strong>Catégorie</strong>
+            <span id="stage-cat">—</span>
+          </div>
+          <div class="spec-box">
+            <strong>Stack / Format</strong>
+            <span id="stage-stack">—</span>
+          </div>
+          <div class="spec-box">
+            <strong>Version</strong>
+            <span id="stage-version">—</span>
+          </div>
+          <div class="spec-box">
+            <strong>Révision</strong>
+            <span id="stage-revision">—</span>
+          </div>
+        </div>
+
+        <div class="card-actions" style="margin-top:14px;">
+          <a class="btn" id="stage-open" href="index.html">Ouvrir la page</a>
+          <button type="button" class="btn secondary" id="copy-demo-btn">Copier la référence</button>
+        </div>
+        <div class="status" id="stage-status" role="status"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Sector Zero Press (MET-AII) — France, Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+      <span><a href="index.html">Accueil</a> · <a href="jeux.html">Jeux</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const DEMOS = [
+      {
+        id: "orbital-vector-demo",
+        code: "SZ-DEMO-01",
+        title: "Vecteur Orbital // 09 (Build web)",
+        cat: "arcade",
+        badge: "2D / Arcade",
+        stack: "HTML5 Canvas / Embed itch.io",
+        version: "v1.0.0",
+        revision: "2026-12-31 · v1.1",
+        state: "Jouable",
+        summary: "Démonstration jouable directe du mini-jeu d'esquive et de trajectoire orbitale.",
+        embedUrl: "https://itch.io/embed-upload/21822966?color=333333",
+        href: "jeux.html#lecteur-jeu",
+        cta: "Voir dans Jeux"
+      },
+      {
+        id: "gab-horizon-3d",
+        code: "SZ-DEMO-02",
+        title: "GAB Horizon 3D / Piste 3D Néon",
+        cat: "3d",
+        badge: "3D / Scènes",
+        stack: "JavaScript / Three.js",
+        version: "Prototype",
+        revision: "2026-12-31 · v1.1",
+        state: "En intégration",
+        summary: "Scène 3D exploratoire autonome à faible empreinte, pensée pour les tests navigateur.",
+        embedUrl: "",
+        href: "index.html#contact-fiche",
+        cta: "Demander le lien de test"
+      },
+      {
+        id: "bios-it-00",
+        code: "SZ-DEMO-03",
+        title: "BIOS IT 00 / IT AR U — Lecture de signal",
+        cat: "signal",
+        badge: "Audio / Signal",
+        stack: "Web Audio API / Canvas",
+        version: "Lab",
+        revision: "2026-12-31 · v1.1",
+        state: "Concept",
+        summary: "Prototype de lecture d'ondes et de traitement en temps réel lié aux recherches visuelles.",
+        embedUrl: "",
+        href: "notes.html#spec-technique",
+        cta: "Lire les notes"
+      },
+      {
+        id: "dat-generator-demo",
+        code: "SZ-DEMO-04",
+        title: "Générateur d'entrées DAT",
+        cat: "outil",
+        badge: "Outils / Prototypes",
+        stack: "HTML5 / JS autonome",
+        version: "v1.0.0",
+        revision: "2026-12-31 · v1.1",
+        state: "Disponible",
+        summary: "Démonstration de génération de cotes normalisées sans dépendance ni appel serveur.",
+        embedUrl: "",
+        href: "outils.html#generateur-dat",
+        cta: "Tester l'outil"
+      }
+    ];
+
+    let state = { cat: "all", query: "", activeId: DEMOS[0].id };
+
+    function renderGrid() {
+      const grid = document.getElementById("demos-grid");
+      const q = state.query.trim().toLowerCase();
+      const items = DEMOS.filter((d) => {
+        const catOk = state.cat === "all" || d.cat === state.cat;
+        const textOk = !q || `${d.code} ${d.title} ${d.summary} ${d.badge} ${d.stack}`.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      grid.innerHTML = items.map((d) => `
+        <article class="demo-card ${d.id === state.activeId ? "active" : ""}">
+          <div class="meta-row">
+            <span class="tag">${d.code}</span>
+            <span class="pill">${d.badge}</span>
+          </div>
+          <h2>${d.title}</h2>
+          <p>${d.summary}</p>
+          <div class="card-actions">
+            <button type="button" class="btn select-demo" data-id="${d.id}">Charger</button>
+            <a class="btn secondary" href="${d.href}">${d.cta}</a>
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted);">Aucune démonstration ne correspond à ce filtre.</p>`;
+
+      grid.querySelectorAll(".select-demo").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeId = btn.dataset.id;
+          renderGrid();
+          renderStage();
+          document.getElementById("lecteur-demo").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    function renderStage() {
+      const demo = DEMOS.find((d) => d.id === state.activeId) || DEMOS[0];
+      document.getElementById("stage-code").textContent = `${demo.code} // ${demo.badge.toUpperCase()}`;
+      document.getElementById("stage-title").textContent = demo.title;
+      document.getElementById("stage-state").textContent = demo.state;
+      document.getElementById("stage-cat").textContent = demo.badge;
+      document.getElementById("stage-stack").textContent = demo.stack;
+      document.getElementById("stage-version").textContent = demo.version;
+      document.getElementById("stage-revision").textContent = demo.revision;
+
+      const openLink = document.getElementById("stage-open");
+      openLink.href = demo.href;
+      openLink.textContent = demo.cta;
+
+      const viewer = document.getElementById("stage-viewer");
+      if (demo.embedUrl) {
+        viewer.innerHTML = `<iframe src="${demo.embedUrl}" allowfullscreen title="${demo.title}"></iframe>`;
+      } else {
+        viewer.innerHTML = `
+          <div class="stage-placeholder">
+            <p style="margin:0 0 8px;color:var(--text);font-weight:600;">Aucun lecteur intégré pour ce prototype.</p>
+            <p style="margin:0;">${demo.summary}</p>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cat = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderGrid();
+      });
+    });
+
+    document.getElementById("search-demos").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("copy-demo-btn").addEventListener("click", async () => {
+      const demo = DEMOS.find((d) => d.id === state.activeId) || DEMOS[0];
+      const msg = document.getElementById("stage-status");
+      const text = `${demo.code} — ${demo.title} (${demo.version}, ${demo.revision})`;
+      try {
+        await navigator.clipboard.writeText(text);
+        msg.textContent = `Référence copiée : ${text}`;
+      } catch {
+        msg.textContent = text;
+      }
+    });
+
+    renderGrid();
+    renderStage();
+  </script>
+
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('sector0press', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Soutenir',
+      'floating-chat.donateButton.background-color': '#323842',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+</body>
+</html>
