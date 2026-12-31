@@ -1,265 +1,130 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Articles &amp; News — Sector Zero Press</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/jpeg" href="/ressources/faviconsector0press.jpg" />
-  <link rel="apple-touch-icon" href="/ressources/faviconsector0press.jpg" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Sector Zero Press" />
-  <meta property="og:title" content="Articles &amp; News — Sector Zero Press" />
-  <meta property="og:description" content="Chroniques de développement, notes de sortie et brèves de Sector Zero Press (MET-AII, France — Rhône)." />
-  <meta property="og:image" content="https://sector0press.com/ressources/faviconsector0press.jpg" />
-  <style>
-    :root {
-      --bg:#0d141b; --surface:#14202b; --border:#263645;
-      --text:#eef3f7; --muted:#9fb0bf; --accent:#f0a830; --accent-ink:#0d141b;
-      --badge-bg:#2b1d0b; --badge-ink:#fde6b8; --radius:10px;
+{
+  "name": "Sector Zero Press",
+  "short_name": "Sector Zero Press",
+  "description": "Micro-label, jeux HTML5, bibliothèque interactive, démonstrations, utilitaires DSR/DAT et notes techniques par MET-AII.",
+  "lang": "fr",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d141b",
+  "theme_color": "#0d141b",
+  "orientation": "any",
+  "id": "/index.html",
+  "categories": [
+    "games",
+    "books",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/ressources/faviconsector0press.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/ressources/faviconsector0press.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 88px; }
-    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:28px; }
-    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
-    .brand-link { text-decoration:none; color:inherit; border-radius:8px; }
-    .brand-link:hover .brand-logo { outline:1px solid var(--accent); }
-    .brand-link:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-    .brand { display:flex; align-items:center; gap:14px; }
-    .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
-    .brand h1 { margin:3px 0 0; font-size:1.7rem; }
-    .tag { color:var(--accent); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
-    header > p { margin:12px 0 0; color:var(--muted); font-size:0.95rem; }
-
-    .site-nav, .top-nav { display:flex; flex-wrap:wrap; gap:8px; }
-    .top-nav { margin-top:14px; }
-    .site-nav a {
-      padding:8px 13px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
-      background:var(--surface); color:var(--text); border:1px solid var(--border);
+  ],
+  "shortcuts": [
+    {
+      "name": "Accueil",
+      "short_name": "Accueil",
+      "url": "/index.html",
+      "icons": [
+        {
+          "src": "/ressources/faviconsector0press.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Jeux HTML5",
+      "short_name": "Jeux",
+      "url": "/jeux.html",
+      "icons": [
+        {
+          "src": "/ressources/faviconsector0press.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Bibliothèque interactive",
+      "short_name": "Bibliothèque",
+      "url": "/bibliointeractive.html",
+      "icons": [
+        {
+          "src": "/ressources/faviconsector0press.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Démonstrations & Prototypes",
+      "short_name": "Démos",
+      "url": "/demos.html",
+      "icons": [
+        {
+          "src": "/ressources/faviconsector0press.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "DSR Bureau",
+      "short_name": "DSR",
+      "url": "/dsr.html",
+      "icons": [
+        {
+          "src": "/ressources/faviconsector0press.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Outils",
+      "short_name": "Outils",
+      "url": "/outils.html",
+      "icons": [
+        {
+          "src": "/ressources/faviconsector0press.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Articles & News",
+      "short_name": "Articles",
+      "url": "/articles.html",
+      "icons": [
+        {
+          "src": "/ressources/faviconsector0press.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Notes techniques",
+      "short_name": "Notes",
+      "url": "/notes.html",
+      "icons": [
+        {
+          "src": "/ressources/faviconsector0press.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
     }
-    .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
-    .site-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
-    .site-nav a:hover { border-color:var(--accent); }
-    .top-nav a {
-      padding:6px 11px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;
-      background:var(--surface); color:var(--muted); border:1px solid var(--border);
-    }
-    .top-nav a:hover { color:var(--text); border-color:var(--accent); }
-
-    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
-    .filter-btn {
-      padding:7px 13px; border-radius:8px; border:1px solid var(--border);
-      background:var(--surface); color:var(--muted); font-weight:600; font-size:0.88rem; cursor:pointer;
-    }
-    .filter-btn[aria-pressed="true"], .filter-btn:hover { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
-
-    .panel, .article-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin-top:20px; line-height:1.65; }
-    .panel { margin-top:0; }
-    .panel h2 { margin:4px 0 12px; font-size:1.15rem; }
-    .news-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-    .news-item { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; padding:10px 12px; border-radius:8px; background:var(--bg); border:1px solid var(--border); }
-    .news-date { color:var(--accent); font-size:0.84rem; font-weight:700; white-space:nowrap; }
-    .news-badge { font-size:0.75rem; padding:2px 8px; border-radius:999px; background:var(--border); color:var(--text); text-transform:uppercase; letter-spacing:0.05em; }
-    .news-text { color:#d7e2ec; font-size:0.93rem; }
-
-    .article-meta { display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:var(--muted); font-size:0.86rem; margin-bottom:8px; }
-    .article-card h2 { margin:4px 0 10px; font-size:1.35rem; }
-    .article-card p { margin:0 0 12px; color:#d7e2ec; }
-    .article-extra { margin-top:12px; padding-top:12px; border-top:1px solid var(--border); color:var(--muted); }
-    .btn-toggle { padding:7px 14px; border-radius:6px; border:0; background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:0.88rem; cursor:pointer; }
-    .card-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-    .card-links a { padding:7px 12px; border-radius:6px; text-decoration:none; background:var(--border); color:var(--text); font-size:0.88rem; font-weight:600; }
-    .card-links a:hover { background:var(--accent); color:var(--accent-ink); }
-    code { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:0.88em; color:var(--badge-ink); }
-
-    footer { margin-top:44px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:0.9rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
-    footer a { color:var(--accent); text-decoration:none; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="header-top">
-        <a class="brand-link" href="index.html" aria-label="Retour à l'accueil Sector Zero Press">
-          <div class="brand">
-            <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
-            <div>
-              <div class="tag">SZ // 00 — Micro-label</div>
-              <h1>Articles &amp; News</h1>
-            </div>
-          </div>
-        </a>
-        <nav class="site-nav" aria-label="Navigation principale">
-          <a href="index.html">Accueil</a>
-          <a href="jeux.html">Jeux</a>
-          <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
-          <a href="demos.html">Démos</a>
-          <a href="dsr.html">DSR Bureau</a>
-          <a href="outils.html">Outils</a>
-          <a href="articles.html" aria-current="page">Articles &amp; News</a>
-          <a href="notes.html">Notes techniques</a>
-        </nav>
-      </div>
-      <nav class="top-nav" aria-label="Accès rapide">
-        <a href="#news-title">Brèves</a>
-        <a href="index.html#qui-sommes-nous">Qui sommes-nous ?</a>
-        <a href="index.html#contact-fiche">Contact</a>
-        <a href="index.html#alertes-patchs">Alertes patchs</a>
-      </nav>
-      <p>Chroniques de développement, notes de sortie et brèves de Sector Zero Press.</p>
-    </header>
-
-    <main>
-      <div class="filter-bar" role="group" aria-label="Filtrer les articles et news">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tout</button>
-        <button type="button" class="filter-btn" data-filter="jeux" aria-pressed="false">Jeux &amp; Patchs</button>
-        <button type="button" class="filter-btn" data-filter="edition" aria-pressed="false">Édition &amp; Fanzines</button>
-        <button type="button" class="filter-btn" data-filter="atelier" aria-pressed="false">Atelier</button>
-      </div>
-
-      <section class="panel" aria-labelledby="news-title">
-        <div class="tag">Brèves // Journal</div>
-        <h2 id="news-title">Dernières news</h2>
-        <ul class="news-list">
-          <li class="news-item" data-category="jeux">
-            <span class="news-date">Déc. 2026</span>
-            <span class="news-badge">Jeux &amp; Patchs</span>
-            <span class="news-text">Intégration de <strong>VECTEUR ORBITAL // 09</strong> (SZ-005) sur <code>jeux.html</code> et le catalogue.</span>
-          </li>
-          <li class="news-item" data-category="edition">
-            <span class="news-date">Déc. 2026</span>
-            <span class="news-badge">Édition</span>
-            <span class="news-text">Bibliothèque interactive publiée sur <code>bibliointeractive.html</code>.</span>
-          </li>
-          <li class="news-item" data-category="atelier">
-            <span class="news-date">Déc. 2026</span>
-            <span class="news-badge">Atelier</span>
-            <span class="news-text">Ouverture de <code>demos.html</code>, <code>dsr.html</code> (DSR Bureau) et <code>outils.html</code> (hors jeux).</span>
-          </li>
-          <li class="news-item" data-category="atelier">
-            <span class="news-date">31 déc. 2026</span>
-            <span class="news-badge">Atelier</span>
-            <span class="news-text">Synchronisation finale du manifeste PWA (<code>manifest.json</code>) avec l'identifiant <code>/index.html</code> et toutes les routes actives.</span>
-          </li>
-        </ul>
-      </section>
-
-      <article class="article-card" data-category="jeux">
-        <div class="article-meta">
-          <span class="tag">SZ-ART-03 // Jeux &amp; Patchs</span>
-          <span>•</span>
-          <span>Vecteur Orbital // 09</span>
-        </div>
-        <h2>Mettre en orbite un mini-jeu HTML5 sans alourdir le portail</h2>
-        <p>
-          Avec <strong>VECTEUR ORBITAL // 09</strong>, l'enjeu est de proposer une prise en main immédiate dans un
-          cadre <code>640×380</code> tout en conservant la possibilité de pousser des correctifs via
-          <code>patch/versions.json</code>.
-        </p>
-        <div class="article-extra" hidden>
-          <p>
-            Chaque carte jeu déclare son identifiant d'embed <code>itch.io</code> et sa version locale
-            (<code>data-local-version</code>). Lorsqu'une mise à jour est publiée, la barre d'alerte permet de
-            recharger le lecteur ciblé sans recharger toute la page.
-          </p>
-        </div>
-        <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
-        <div class="card-links">
-          <a href="jeux.html#lecteur-jeu">Jouer à Vecteur Orbital // 09</a>
-          <a href="demos.html">Voir les démos</a>
-          <a href="notes.html">Notes techniques</a>
-        </div>
-      </article>
-
-      <article class="article-card" data-category="edition">
-        <div class="article-meta">
-          <span class="tag">SZ-ART-02 // Édition &amp; Fanzines</span>
-          <span>•</span>
-          <span>Archive &amp; narration</span>
-        </div>
-        <h2>Penser un catalogue comme une archive vivante</h2>
-        <p>
-          Le portail relie des prototypes jouables à des formats plus longs (fanzines, récits interactifs, notes
-          d'atelier) afin qu'une sortie reste consultable au-delà du lancement.
-        </p>
-        <div class="article-extra" hidden>
-          <p>
-            Les pages <code>index.html</code>, <code>jeux.html</code>, <code>demos.html</code>,
-            <code>articles.html</code>, <code>notes.html</code>, <code>bibliointeractive.html</code>,
-            <code>dsr.html</code> et <code>outils.html</code> partagent la même racine pour éviter tout décalage de chemin.
-          </p>
-        </div>
-        <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
-        <div class="card-links">
-          <a href="bibliointeractive.html">Ouvrir la bibliothèque interactive</a>
-        </div>
-      </article>
-
-      <article class="article-card" data-category="atelier">
-        <div class="article-meta">
-          <span class="tag">SZ-ART-01 // Atelier</span>
-          <span>•</span>
-          <span>France — Rhône</span>
-        </div>
-        <h2>Zéro infrastructure lourde : GitHub Pages, Apps Script et Ko-fi</h2>
-        <p>
-          Le site repose sur des fichiers statiques à la racine, un endpoint Google Apps Script pour les alertes
-          patchs et un soutien direct via Ko-fi.
-        </p>
-        <div class="article-extra" hidden>
-          <p>
-            Les retours de playtest et propositions d'exposition convergent vers
-            <a href="mailto:sector0press@gmail.com" style="color:var(--accent);">sector0press@gmail.com</a>.
-          </p>
-        </div>
-        <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
-        <div class="card-links">
-          <a href="dsr.html">DSR Bureau</a>
-          <a href="outils.html">Outils</a>
-          <a href="index.html#contact-fiche">Contact</a>
-        </div>
-      </article>
-    </main>
-
-    <footer>
-      <span>Sector Zero Press (MET-AII) — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span><a href="index.html">Accueil</a> · <a href="jeux.html">Jeux</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="notes.html">Notes</a></span>
-    </footer>
-  </div>
-
-  <script>
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        document.querySelectorAll(".news-item, .article-card").forEach((el) => {
-          el.hidden = !(filter === "all" || el.dataset.category === filter);
-        });
-      });
-    });
-
-    document.querySelectorAll(".btn-toggle").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".article-card");
-        const extra = card && card.querySelector(".article-extra");
-        if (!extra) return;
-        const isOpen = !extra.hidden;
-        extra.hidden = isOpen;
-        btn.setAttribute("aria-expanded", String(!isOpen));
-        btn.textContent = isOpen ? "Lire la suite" : "Réduire";
-      });
-    });
-  </script>
-
-  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
-  <script>
-    kofiWidgetOverlay.draw('sector0press', {
-      'type': 'floating-chat',
-      'floating-chat.donateButton.text': 'Soutenir',
-      'floating-chat.donateButton.background-color': '#323842',
-      'floating-chat.donateButton.text-color': '#fff'
-    });
-  </script>
-</body>
-</html>
+  ]
+}
