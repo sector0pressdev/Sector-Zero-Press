@@ -126,7 +126,7 @@
           <a href="notes.html">Notes techniques</a>
         </nav>
       </div>
-      <p>Fanzines d'enquête, gamebooks et archives narratives publiés par Sector Zero Press.</p>
+      <p>Fanzines d'enquête, gamebooks et archives narratives publiés par Sector Zero Press — révision du 2 janvier 2027 (<code>v1.1</code>).</p>
     </header>
 
     <main>
@@ -156,8 +156,12 @@
             <button type="button" class="btn secondary" id="prev-page">← Page précédente</button>
             <button type="button" class="btn" id="next-page">Page suivante →</button>
           </div>
-          <button type="button" class="btn secondary" id="reset-progress">Réinitialiser</button>
+          <div class="reader-nav-group">
+            <button type="button" class="btn secondary" id="copy-citation">Copier la citation</button>
+            <button type="button" class="btn secondary" id="reset-progress">Réinitialiser</button>
+          </div>
         </div>
+        <p id="reader-status" role="status" style="margin:10px 0 0;color:var(--badge-ink);font-size:0.88rem;min-height:1.2em;"></p>
       </section>
 
       <section class="about-strip" aria-label="À propos de Sector Zero Press">
@@ -165,8 +169,8 @@
         <p>
           <strong>Sector Zero Press</strong> est une méthode de calcul algorithmique portée par <strong>MET-AII</strong>
           en <strong>France, dans le Rhône</strong> : consolidation d'une architecture de création sur répertoire
-          <code>DAT</code>, code épuré sans dépendances externes, persistence locale et incrémentation totale des jeux
-          et fanzines.
+          <code>DAT</code>, code épuré sans dépendances externes, persistance locale et incrémentation totale des jeux
+          et fanzines. Révision courante : <code>2027-01-02 · v1.1</code>.
         </p>
       </section>
     </main>
@@ -178,6 +182,8 @@
   </div>
 
   <script>
+    const REVISION_TAG = "2027-01-02 · v1.1";
+
     const BOOKS = [
       {
         id: "sous-la-cendre-rouge-1",
@@ -341,6 +347,18 @@
       const book = BOOKS.find((b) => b.id === state.bookId) || BOOKS[0];
       if (state.pageIndex < book.pages.length - 1) { state.pageIndex++; saveState(); renderReader(); }
     });
+    document.getElementById("copy-citation").addEventListener("click", async () => {
+      const book = BOOKS.find((b) => b.id === state.bookId) || BOOKS[0];
+      const page = book.pages[state.pageIndex] || book.pages[0];
+      const status = document.getElementById("reader-status");
+      const citation = `${book.code} — ${book.title}, ${page.heading} (p. ${state.pageIndex + 1}/${book.pages.length}, ${REVISION_TAG}, Sector Zero Press)`;
+      try {
+        await navigator.clipboard.writeText(citation);
+        status.textContent = `Citation copiée : ${citation}`;
+      } catch {
+        status.textContent = citation;
+      }
+    });
     document.getElementById("reset-progress").addEventListener("click", () => {
       state = { type: "all", query: "", bookId: BOOKS[0].id, pageIndex: 0, bookmarks: [] };
       searchInput.value = "";
@@ -348,6 +366,7 @@
       saveState();
       renderGrid();
       renderReader();
+      document.getElementById("reader-status").textContent = "Progression réinitialisée.";
     });
 
     document.addEventListener("keydown", (e) => {
