@@ -143,7 +143,7 @@
       </nav>
       <p>
         Tous les mini-jeux HTML5 créés par <strong>MET-AII</strong> : lancez un titre directement dans le
-        lecteur ci-dessous ou ouvrez sa fiche complète sur <strong>itch.io</strong>.
+        lecteur ci-dessous ou ouvrez sa fiche complète sur <strong>itch.io</strong> — mise à jour du 2 janvier 2027.
       </p>
     </header>
 
@@ -188,11 +188,16 @@
             <strong>Résolution conseillée</strong>
             <span id="stage-res">—</span>
           </div>
+          <div class="spec-box">
+            <strong>Révision</strong>
+            <span id="stage-revision">2027-01-02 · v1.1</span>
+          </div>
         </div>
 
         <div class="card-actions" style="margin-top:14px;">
           <a class="btn" id="stage-itch" href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">Ouvrir sur itch.io</a>
           <button type="button" class="btn secondary" id="reload-game-btn">Recharger le jeu</button>
+          <button type="button" class="btn secondary" id="copy-game-ref-btn">Copier la référence</button>
         </div>
         <div class="status" id="stage-status" role="status"></div>
       </section>
@@ -200,12 +205,13 @@
 
     <footer>
       <span>Sector Zero Press (MET-AII) — France, Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span><a href="index.html">Accueil</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="outils.html">Outils</a> · <a href="notes.html">Notes</a></span>
+      <span><a href="index.html">Accueil</a> · <a href="demos.html">Démos</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="dsr.html">DSR Bureau</a> · <a href="outils.html">Outils</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
     </footer>
   </div>
 
   <script>
     const VERSIONS_URL = "https://sector0press.com/patch/versions.json";
+    const REVISION_TAG = "2027-01-02 · v1.1";
 
     const GAMES = [
       {
@@ -341,6 +347,7 @@
       document.getElementById("stage-genre").textContent = game.badge;
       document.getElementById("stage-format").textContent = "HTML5 / Embed itch.io";
       document.getElementById("stage-res").textContent = `${game.width} × ${game.height} px`;
+      document.getElementById("stage-revision").textContent = REVISION_TAG;
 
       const itchLink = document.getElementById("stage-itch");
       itchLink.href = safeHttpsUrl(remote && remote.itchUrl ? remote.itchUrl : game.itchUrl, "https://met-aii.itch.io/");
@@ -396,6 +403,18 @@
     document.getElementById("reload-game-btn").addEventListener("click", () => {
       renderStage(true);
       document.getElementById("stage-status").textContent = "Jeu rechargé.";
+    });
+
+    document.getElementById("copy-game-ref-btn").addEventListener("click", async () => {
+      const game = GAMES.find((g) => g.key === state.activeKey) || GAMES[0];
+      const msg = document.getElementById("stage-status");
+      const text = `${game.code} — ${game.title} (v${game.localVersion}, ${REVISION_TAG})`;
+      try {
+        await navigator.clipboard.writeText(text);
+        msg.textContent = `Référence copiée : ${text}`;
+      } catch {
+        msg.textContent = text;
+      }
     });
 
     renderGrid();
